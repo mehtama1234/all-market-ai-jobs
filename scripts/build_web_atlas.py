@@ -9,6 +9,7 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ANALYTICS_PATH = REPO_ROOT / "data" / "all_market_analytics.json"
+TRENDS_PATH = REPO_ROOT / "data" / "trend_deltas.json"
 DB_PATH = REPO_ROOT / "data" / "all_market_ai_jobs.sqlite"
 F1000_CANDIDATES = [
     Path(r"C:\Users\mehta\.gemini\antigravity\scratch\fortune-1000-ai-jobs\data\fortune1000_analytics.json"),
@@ -409,6 +410,7 @@ def build_payload() -> dict[str, Any]:
         )
 
     startup_ref = all_market.get("cross_market_reference", {}).get("startup_ats_baseline", {})
+    trends_data = json.loads(TRENDS_PATH.read_text(encoding="utf-8")) if TRENDS_PATH.is_file() else None
 
     return {
         "built_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
@@ -447,6 +449,7 @@ def build_payload() -> dict[str, Any]:
         },
         "profiles": enriched_profiles,
         "postings": postings,
+        "trends": trends_data,
     }
 
 
@@ -1048,6 +1051,53 @@ h2 {
 .kv-row:last-child { border-bottom: none; }
 .kv-num { font-family: var(--font-mono); font-weight: 700; font-variant-numeric: tabular-nums; }
 
+/* Longitudinal Velocity & Snapshot History */
+.velocity-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 18px;
+}
+@media (max-width: 960px) { .velocity-grid { grid-template-columns: 1fr; } }
+.delta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+@media (max-width: 820px) { .delta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.delta-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+}
+.delta-lbl {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+.delta-val {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.delta-sub {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  margin-top: 4px;
+  color: var(--ink-muted);
+}
+.delta-pos { color: var(--ok); font-weight: 700; }
+.delta-neg { color: var(--warn); font-weight: 700; }
+.delta-flat { color: var(--accent); font-weight: 700; }
+.spark-svg { width: 100%; height: auto; display: block; margin-bottom: 12px; }
+
 /* Postings Table */
 .table-controls {
   display: grid;
@@ -1213,6 +1263,7 @@ footer.site-foot {
       <a href="#overview">3-Way Census</a>
       <a href="#atlas">17-Profile Atlas</a>
       <a href="#charts">Market Telemetry</a>
+      <a href="#velocity">Velocity &amp; History</a>
       <a href="#postings">Live Postings</a>
       <a href="#coverage">Coverage &amp; Receipts</a>
       <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle color theme">Theme: Light</button>
@@ -1312,6 +1363,48 @@ footer.site-foot {
         <div id="salarySvgWrap"></div>
         <div class="mini-grid" id="salaryFamilyBoxes"></div>
       </div>
+    </div>
+  </section>
+
+  <section id="velocity">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Longitudinal Time-Series Tracker</div>
+        <h2>Longitudinal Market Velocity &amp; Snapshot History</h2>
+        <p class="sec-note">
+          Weekly dated snapshots archived under <code>data/history/YYYY-MM-DD.json</code> with deterministic
+          week-over-week deltas computed automatically on every Monday cron refresh.
+        </p>
+      </div>
+      <div id="velocityBadges" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"></div>
+    </div>
+
+    <div class="delta-grid" id="velocityDeltaGrid"></div>
+
+    <div class="velocity-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h3 class="panel-title">Recorded Snapshot Series</h3>
+          <span class="panel-sub" id="velocityScheduleSub">Every Monday at 14:00 UTC</span>
+        </div>
+        <div id="velocitySparkWrap"></div>
+        <div class="table-wrap" style="box-shadow:none">
+          <table>
+            <thead>
+              <tr>
+                <th>Snapshot Date</th>
+                <th>AI Postings</th>
+                <th>Unique Employers</th>
+                <th>Median USD</th>
+                <th>Top Stacks</th>
+              </tr>
+            </thead>
+            <tbody id="velocityHistoryTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel" id="velocityMoversPanel"></div>
     </div>
   </section>
 
@@ -1749,6 +1842,149 @@ footer.site-foot {
         }).join("") +
       '</div>'
     ].join("");
+  })();
+
+  // Longitudinal Market Velocity & Snapshot History
+  (function renderVelocity() {
+    const tr = DATA.trends;
+    const badgesEl = document.getElementById("velocityBadges");
+    const gridEl = document.getElementById("velocityDeltaGrid");
+    const schedEl = document.getElementById("velocityScheduleSub");
+    const sparkEl = document.getElementById("velocitySparkWrap");
+    const tbodyEl = document.getElementById("velocityHistoryTbody");
+    const moversEl = document.getElementById("velocityMoversPanel");
+
+    if (!tr || !tr.series || !tr.series.length) {
+      badgesEl.innerHTML = '<span class="status-pill status-err">No snapshots recorded</span>';
+      gridEl.innerHTML = "";
+      tbodyEl.innerHTML = '<tr><td colspan="5" style="color:var(--ink-muted)">Run scripts/record_snapshot.py to initialize longitudinal history.</td></tr>';
+      moversEl.innerHTML = '<div class="panel-head"><h3 class="panel-title">Week-over-Week Movers</h3></div><p class="sec-note">Awaiting initial baseline snapshot.</p>';
+      return;
+    }
+
+    const isBaseline = tr.mode === "baseline_established";
+    const deltas = tr.deltas || {};
+    const latest = tr.series[tr.series.length - 1];
+    schedEl.textContent = tr.cron_schedule || "Every Monday at 14:00 UTC (cron: 0 14 * * 1)";
+
+    function fmtSigned(n, prefix) {
+      if (n == null) return "—";
+      const sign = n > 0 ? "+" : n < 0 ? "-" : "";
+      return sign + (prefix || "") + Math.abs(Number(n)).toLocaleString("en-US");
+    }
+
+    function deltaClass(n) {
+      if (n == null || n === 0) return "delta-flat";
+      return n > 0 ? "delta-pos" : "delta-neg";
+    }
+
+    badgesEl.innerHTML = [
+      '<span class="status-pill status-ok">' + (isBaseline ? "Baseline Established" : "WoW Deltas Active") + '</span>',
+      '<span class="meta-pill" style="font-family:var(--font-mono);font-size:11.5px">Snapshots: ' + fmtNum(tr.snapshot_count) + '</span>',
+      '<span class="meta-pill" style="font-family:var(--font-mono);font-size:11.5px">' +
+        (tr.previous_date ? esc(tr.previous_date) + " &rarr; " + esc(tr.latest_date) : "Baseline: " + esc(tr.latest_date)) +
+      '</span>'
+    ].join("");
+
+    const postSub = isBaseline
+      ? '<span class="delta-flat">0 WoW · baseline anchor</span>'
+      : '<span class="' + deltaClass(deltas.postings_delta) + '">' + fmtSigned(deltas.postings_delta) +
+        (deltas.postings_delta_pct != null ? ' (' + fmtSigned(deltas.postings_delta_pct) + '%)' : '') + ' vs. ' + esc(tr.previous_date) + '</span>';
+
+    const compSub = isBaseline
+      ? '<span class="delta-flat">0 WoW · baseline anchor</span>'
+      : '<span class="' + deltaClass(deltas.companies_delta) + '">' + fmtSigned(deltas.companies_delta) +
+        (deltas.companies_delta_pct != null ? ' (' + fmtSigned(deltas.companies_delta_pct) + '%)' : '') + ' vs. ' + esc(tr.previous_date) + '</span>';
+
+    const medSub = isBaseline
+      ? '<span class="delta-flat">$0 WoW · baseline anchor</span>'
+      : '<span class="' + deltaClass(deltas.median_usd_delta) + '">' + fmtSigned(deltas.median_usd_delta, "$") + ' vs. ' + esc(tr.previous_date) + '</span>';
+
+    gridEl.innerHTML = [
+      '<div class="delta-tile"><div class="delta-lbl">Tracked AI Postings</div><div class="delta-val">' + fmtNum(latest.postings) + '</div><div class="delta-sub">' + postSub + '</div></div>',
+      '<div class="delta-tile"><div class="delta-lbl">Unique Employers</div><div class="delta-val">' + fmtNum(latest.unique_companies) + '</div><div class="delta-sub">' + compSub + '</div></div>',
+      '<div class="delta-tile"><div class="delta-lbl">Median Disclosed USD</div><div class="delta-val">' + fmtUsd(latest.median_usd) + '</div><div class="delta-sub">' + medSub + '</div></div>',
+      '<div class="delta-tile"><div class="delta-lbl">Automated Cron</div><div class="delta-val">Mon 14:00</div><div class="delta-sub"><span class="delta-flat">UTC · weekly archive</span></div></div>'
+    ].join("");
+
+    if (tr.series.length >= 2) {
+      const vals = tr.series.map(function (pt) { return pt.postings || 0; });
+      const minV = Math.min.apply(null, vals);
+      const maxV = Math.max.apply(null, vals);
+      const span = Math.max(maxV - minV, 1);
+      const pts = tr.series.map(function (pt, idx) {
+        const x = 28 + (idx / Math.max(tr.series.length - 1, 1)) * 444;
+        const y = 78 - (((pt.postings || 0) - minV) / span) * 52;
+        return { x: x.toFixed(1), y: y.toFixed(1), d: pt.date, v: pt.postings };
+      });
+      const poly = pts.map(function (p) { return p.x + "," + p.y; }).join(" ");
+      sparkEl.innerHTML = [
+        '<svg class="spark-svg" viewBox="0 0 500 100" role="img" aria-label="AI postings trend over recorded snapshots">',
+          '<polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="' + poly + '" />',
+          pts.map(function (p) {
+            return '<circle cx="' + p.x + '" cy="' + p.y + '" r="4" fill="var(--accent)" />' +
+              '<text x="' + p.x + '" y="95" text-anchor="middle" fill="var(--ink-faint)" font-family="var(--font-mono)" font-size="9.5">' + esc(p.d.slice(5)) + '</text>';
+          }).join(""),
+        '</svg>'
+      ].join("");
+    } else {
+      sparkEl.innerHTML = "";
+    }
+
+    tbodyEl.innerHTML = tr.series.slice().reverse().map(function (pt) {
+      const stacksStr = (pt.top_stacks || []).slice(0, 3).map(function (s) {
+        return esc(s.stack) + " (" + fmtNum(s.count) + ")";
+      }).join(" · ");
+      return [
+        '<tr>',
+          '<td style="font-family:var(--font-mono);font-weight:700">' + esc(pt.date) + '</td>',
+          '<td style="font-family:var(--font-mono)">' + fmtNum(pt.postings) + '</td>',
+          '<td style="font-family:var(--font-mono)">' + fmtNum(pt.unique_companies) + '</td>',
+          '<td style="font-family:var(--font-mono)">' + fmtUsd(pt.median_usd) + '</td>',
+          '<td style="font-size:12px;color:var(--ink-muted)">' + (stacksStr || "—") + '</td>',
+        '</tr>'
+      ].join("");
+    }).join("");
+
+    if (isBaseline) {
+      moversEl.innerHTML = [
+        '<div class="panel-head"><h3 class="panel-title">Week-over-Week Velocity Ledger</h3><span class="panel-sub">Baseline ready</span></div>',
+        '<p class="sec-note" style="margin-bottom:12px">Initial canonical baseline captured on <strong>' + esc(tr.latest_date) + '</strong>. Starting with the next scheduled Monday refresh (<code>0 14 * * 1</code>), this panel automatically ranks:</p>',
+        '<div class="kv-row"><span>Fastest-Rising Cloud &amp; AI Stacks</span><span class="kv-num">Armed</span></div>',
+        '<div class="kv-row"><span>Fastest-Rising Job Families</span><span class="kv-num">Armed</span></div>',
+        '<div class="kv-row"><span>New Top Hiring Companies</span><span class="kv-num">Armed</span></div>',
+        '<div class="kv-row"><span>Median USD Salary Shift</span><span class="kv-num">Armed</span></div>',
+        '<p style="margin:12px 0 0;font-size:12px;color:var(--ink-muted)">Archive path: <code>data/history/' + esc(tr.latest_date) + '.json</code> &rarr; <code>data/trend_deltas.json</code></p>'
+      ].join("");
+    } else {
+      const risingStacks = (deltas.fastest_rising_stacks || []).slice(0, 5);
+      const risingFams = (deltas.fastest_rising_families || []).slice(0, 4);
+      const newCos = (deltas.new_top_companies || []).slice(0, 5);
+      moversEl.innerHTML = [
+        '<div class="panel-head"><h3 class="panel-title">Week-over-Week Movers</h3><span class="panel-sub">' + esc(tr.previous_date) + ' &rarr; ' + esc(tr.latest_date) + '</span></div>',
+        '<div class="mini-box" style="margin-bottom:10px"><h4>Fastest-Rising Stacks</h4>' +
+          (risingStacks.length
+            ? risingStacks.map(function (m) {
+                return '<div class="kv-row"><span>' + esc(m.name) + '</span><span class="kv-num delta-pos">+' + fmtNum(m.delta) + ' (' + fmtNum(m.current) + ')</span></div>';
+              }).join("")
+            : '<div class="kv-row"><span>No positive stack shifts</span><span class="kv-num">0</span></div>') +
+        '</div>',
+        '<div class="mini-box" style="margin-bottom:10px"><h4>Fastest-Rising Job Families</h4>' +
+          (risingFams.length
+            ? risingFams.map(function (m) {
+                return '<div class="kv-row"><span>' + esc(m.name) + '</span><span class="kv-num delta-pos">+' + fmtNum(m.delta) + ' (' + fmtNum(m.current) + ')</span></div>';
+              }).join("")
+            : '<div class="kv-row"><span>No positive family shifts</span><span class="kv-num">0</span></div>') +
+        '</div>',
+        '<div class="mini-box"><h4>New Top Hiring Companies</h4>' +
+          (newCos.length
+            ? newCos.map(function (c) {
+                return '<div class="kv-row"><span>' + esc(c.company) + '</span><span class="kv-num">' + fmtNum(c.ai_postings) + ' roles</span></div>';
+              }).join("")
+            : '<div class="kv-row"><span>No new entrants in top 20</span><span class="kv-num">—</span></div>') +
+        '</div>'
+      ].join("");
+    }
   })();
 
   // Live Postings Explorer Table

@@ -1,0 +1,48 @@
+{
+  "schema": "all_market_ai_jobs.trends.v1",
+  "mode": "baseline_established",
+  "snapshot_count": 1,
+  "latest_date": "2026-12-26",
+  "previous_date": null,
+  "cron_schedule": "Every Monday at 14:00 UTC (cron: 0 14 * * 1)",
+  "series": [
+    {
+      "date": "2026-12-26",
+      "postings": 357,
+      "unique_companies": 246,
+      "median_usd": 185000,
+      "top_stacks": [
+        {
+          "stack": "Python",
+          "count": 213
+        },
+        {
+          "stack": "AWS / Bedrock",
+          "count": 94
+        },
+        {
+          "stack": "Kubernetes / Docker",
+          "count": 82
+        },
+        {
+          "stack": "TypeScript / Next.js / React",
+          "count": 81
+        },
+        {
+          "stack": "GCP / Vertex AI",
+          "count": 78
+        }
+      ]
+    }
+  ],
+  "deltas": {
+    "postings_delta": 0,
+    "postings_delta_pct": 0.0,
+    "companies_delta": 0,
+    "companies_delta_pct": 0.0,
+    "median_usd_delta": 0,
+    "fastest_rising_stacks": [],
+    "fastest_rising_families": [],
+    "new_top_companies": []
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "schema": "all_market_ai_jobs.snapshot.v1",
+  "date": "2026-12-26",
+  "coverage": {
+    "sources_audited": 8,
+    "sources_ok": 7,
+    "sources_blocked_or_error": 1,
+    "raw_items_scanned": 4254,
+    "deduplicated_ai_postings": 357,
+    "postings_with_full_jd": 357,
+    "unique_companies_hiring_ai": 246,
+    "single_role_long_tail_companies": 195,
+    "long_tail_company_share_pct": 79.3,
+    "top10_company_posting_share_pct": 17.6
+  },
+  "by_job_family": {
+    "JF03 · Applied AI, RAG & Data Science": 139,
+    "JF04 · Agents & Autonomous Coding": 54,
+    "JF11 · Forward-Deployed & AI Solutions/GTM": 50,
+    "JF09 · Security, Safety & Model Risk": 30,
+    "JF08 · Robotics & Physical AI": 26,
+    "JF05 · Inference, Serving & AI Platform": 21,
+    "JF12 · AI Product, Design & Governance Ops": 15,
+    "JF01 · Frontier Research & Pre-Training": 9,
+    "JF02 · Post-Training, RL & Alignment": 7,
+    "JF07 · AI Hardware & Custom Silicon": 3,
+    "JF06 · GPU Kernels, Compilers & Training Infra": 2,
+    "JF10 · Clinical, Bio & Regulated AI": 1
+  },
+  "cloud_ai_stack_mentions": {
+    "Python": 213,
+    "AWS / Bedrock": 94,
+    "Kubernetes / Docker": 82,
+    "TypeScript / Next.js / React": 81,
+    "GCP / Vertex AI": 78,
+    "Anthropic / Claude": 70,
+    "RAG / Vector Search": 69,
+    "LangChain / LangGraph / MCP": 63,
+    "Azure / Azure OpenAI": 54,
+    "PyTorch": 51,
+    "Databricks": 40,
+    "OpenAI / GPT": 37,
+    "AI Coding & Workflow Tools (Cursor / n8n / Zapier)": 36,
+    "TensorFlow / JAX": 34,
+    "Snowflake": 23,
+    "CUDA / Triton Kernels": 13,
+    "vLLM / SGLang / TensorRT": 11,
+    "Fine-Tuning / LoRA / RLHF": 11,
+    "Hugging Face": 10,
+    "Voice / Realtime Audio (LiveKit / Whisper)": 1
+  },
+  "by_vertical": {
+    "General / Unspecified": 76,
+    "Robotics, Mobility & Hardware": 53,
+    "DevTools, Cloud & AI Infra": 51,
+    "Enterprise SaaS & B2B": 38,
+    "Healthcare & Biotech": 34,
+    "Fintech, Banking & Insurance": 33,
+    "Commerce, Retail & Media": 26,
+    "Sales, Marketing & RevOps": 20,
+    "Cybersecurity & Trust": 18,
+    "Legal, Gov & Defense": 8
+  },
+  "salary_summary": {
+    "usd_postings_with_salary": 33,
+    "median_midpoint_usd": 185000,
+    "p25_midpoint_usd": 146250,
+    "p75_midpoint_usd": 218975
+  },
+  "top_companies": [
+    {
+      "company": "Nebius",
+      "ai_postings": 12
+    },
+    {
+      "company": "Mistral.ai",
+      "ai_postings": 11
+    },
+    {
+      "company": "Theodo",
+      "ai_postings": 7
+    },
+    {
+      "company": "isaraerospace",
+      "ai_postings": 6
+    },
+    {
+      "company": "Collaboration Betters The World GmbH",
+      "ai_postings": 5
+    },
+    {
+      "company": "SFEIR",
+      "ai_postings": 5
+    },
+    {
+      "company": "capco",
+      "ai_postings": 5
+    },
+    {
+      "company": "Jobgether",
+      "ai_postings": 4
+    },
+    {
+      "company": "Lyric",
+      "ai_postings": 4
+    },
+    {
+      "company": "MARGO",
+      "ai_postings": 4
+    },
+    {
+      "company": "Ultratendency",
+      "ai_postings": 4
+    },
+    {
+      "company": "adesso Netherlands",
+      "ai_postings": 4
+    },
+    {
+      "company": "databricks",
+      "ai_postings": 4
+    },
+    {
+      "company": "Lemon.io",
+      "ai_postings": 4
+    },
+    {
+      "company": "Proxify",
+      "ai_postings": 4
+    },
+    {
+      "company": "Agilerobotsse",
+      "ai_postings": 3
+    },
+    {
+      "company": "Batch Robotics GmbH",
+      "ai_postings": 3
+    },
+    {
+      "company": "MAIA",
+      "ai_postings": 3
+    },
+    {
+      "company": "Resonance",
+      "ai_postings": 3
+    },
+    {
+      "company": "Scalera",
+      "ai_postings": 3
+    }
+  ]
+}

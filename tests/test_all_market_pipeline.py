@@ -20,6 +20,7 @@ from all_market_ai_jobs.extractor import (
     is_ai_posting,
     strip_html,
 )
+from all_market_ai_jobs.trends import compute_trend_deltas, save_dated_snapshot
 
 
 def test_company_normalization_and_cross_source_dedup() -> None:
@@ -156,5 +157,142 @@ def test_web_atlas_html_zero_cdn_and_all_17_profiles() -> None:
     for idx in range(1, 6):
         pid = f"NE{idx:02d}"
         assert pid in html, f"Missing non-engineering profile {pid} in docs/index.html"
+    assert "Longitudinal Market Velocity" in html
+    assert 'id="velocity"' in html
     for banned in ("revolutionary", "paradigm shift", "state-of-the-art", "holistic", "unlocks", "seamless"):
         assert banned not in lower, f"Banned cliché found in docs/index.html: {banned}"
+
+
+def _sample_analytics(
+    *,
+    generated_at: str,
+    postings: int,
+    companies: int,
+    median_usd: int,
+    stacks: dict[str, int],
+    families: dict[str, int],
+    top_companies: list[dict[str, object]],
+) -> dict[str, object]:
+    return {
+        "schema": "all_market_ai_jobs.analytics.v1",
+        "generated_at_utc": generated_at,
+        "coverage": {
+            "deduplicated_ai_postings": postings,
+            "unique_companies_hiring_ai": companies,
+        },
+        "by_job_family": families,
+        "cloud_ai_stack_mentions": stacks,
+        "by_vertical": {"DevTools, Cloud & AI Infra": postings // 2, "Enterprise SaaS & B2B": postings - postings // 2},
+        "salary_summary": {
+            "usd_postings_with_salary": 25,
+            "median_midpoint_usd": median_usd,
+            "p25_midpoint_usd": median_usd - 30000,
+            "p75_midpoint_usd": median_usd + 30000,
+        },
+        "top_hiring_companies": top_companies,
+    }
+
+
+def test_save_dated_snapshot_and_baseline_mode(tmp_path: Path) -> None:
+    history_dir = tmp_path / "history"
+    analytics = _sample_analytics(
+        generated_at="2026-12-26T18:29:05+00:00",
+        postings=357,
+        companies=246,
+        median_usd=185000,
+        stacks={"Python": 213, "AWS / Bedrock": 94, "Anthropic / Claude": 70},
+        families={"JF03 · Applied AI, RAG & Data Science": 139, "JF04 · Agents & Autonomous Coding": 54},
+        top_companies=[{"company": "Nebius", "ai_postings": 12}, {"company": "Mistral.ai", "ai_postings": 11}],
+    )
+    snap_path = save_dated_snapshot(analytics, history_dir)
+    assert snap_path == history_dir / "2026-12-26.json"
+    saved = json.loads(snap_path.read_text(encoding="utf-8"))
+    assert saved["date"] == "2026-12-26"
+    for key in ("coverage", "by_job_family", "cloud_ai_stack_mentions", "by_vertical", "salary_summary", "top_companies"):
+        assert key in saved
+
+    trends = compute_trend_deltas(history_dir)
+    assert trends["mode"] == "baseline_established"
+    assert trends["snapshot_count"] == 1
+    assert trends["latest_date"] == "2026-12-26"
+    assert trends["previous_date"] is None
+    assert len(trends["series"]) == 1
+    assert trends["series"][0]["postings"] == 357
+    assert trends["series"][0]["unique_companies"] == 246
+    assert trends["series"][0]["median_usd"] == 185000
+    assert trends["deltas"]["postings_delta"] == 0
+    assert trends["deltas"]["companies_delta"] == 0
+    assert trends["deltas"]["median_usd_delta"] == 0
+    assert trends["deltas"]["fastest_rising_stacks"] == []
+
+
+def test_compute_trend_deltas_multi_snapshot_ordering_and_exact_deltas(tmp_path: Path) -> None:
+    history_dir = tmp_path / "history"
+    # Write snapshots intentionally out of chronological order to verify sorting.
+    snap_w3 = _sample_analytics(
+        generated_at="2027-01-11T14:00:00+00:00",
+        postings=420,
+        companies=280,
+        median_usd=195000,
+        stacks={"Python": 250, "Anthropic / Claude": 110, "AWS / Bedrock": 100, "vLLM / SGLang / TensorRT": 28},
+        families={"JF03 · Applied AI, RAG & Data Science": 150, "JF04 · Agents & Autonomous Coding": 82},
+        top_companies=[
+            {"company": "Nebius", "ai_postings": 15},
+            {"company": "Cursor Labs", "ai_postings": 9},
+            {"company": "Anthropic", "ai_postings": 7},
+        ],
+    )
+    snap_w1 = _sample_analytics(
+        generated_at="2026-12-28T14:00:00+00:00",
+        postings=350,
+        companies=240,
+        median_usd=180000,
+        stacks={"Python": 200, "Anthropic / Claude": 65, "AWS / Bedrock": 90, "vLLM / SGLang / TensorRT": 10},
+        families={"JF03 · Applied AI, RAG & Data Science": 135, "JF04 · Agents & Autonomous Coding": 50},
+        top_companies=[{"company": "Nebius", "ai_postings": 12}],
+    )
+    snap_w2 = _sample_analytics(
+        generated_at="2027-01-04T14:00:00+00:00",
+        postings=380,
+        companies=260,
+        median_usd=187500,
+        stacks={"Python": 225, "Anthropic / Claude": 80, "AWS / Bedrock": 95, "vLLM / SGLang / TensorRT": 16},
+        families={"JF03 · Applied AI, RAG & Data Science": 142, "JF04 · Agents & Autonomous Coding": 62},
+        top_companies=[{"company": "Nebius", "ai_postings": 13}, {"company": "Mistral.ai", "ai_postings": 10}],
+    )
+
+    save_dated_snapshot(snap_w3, history_dir)
+    save_dated_snapshot(snap_w1, history_dir)
+    save_dated_snapshot(snap_w2, history_dir)
+
+    trends = compute_trend_deltas(history_dir)
+    assert trends["mode"] == "delta_computed"
+    assert trends["snapshot_count"] == 3
+    assert [pt["date"] for pt in trends["series"]] == ["2026-12-28", "2027-01-04", "2027-01-11"]
+    assert trends["previous_date"] == "2027-01-04"
+    assert trends["latest_date"] == "2027-01-11"
+
+    deltas = trends["deltas"]
+    assert deltas["postings_delta"] == 40
+    assert deltas["companies_delta"] == 20
+    assert deltas["median_usd_delta"] == 7500
+    assert deltas["fastest_rising_stacks"][0]["name"] == "Anthropic / Claude"
+    assert deltas["fastest_rising_stacks"][0]["delta"] == 30
+    assert deltas["fastest_rising_families"][0]["name"] == "JF04 · Agents & Autonomous Coding"
+    assert deltas["fastest_rising_families"][0]["delta"] == 20
+    new_cos = [c["company"] for c in deltas["new_top_companies"]]
+    assert new_cos == ["Cursor Labs", "Anthropic"]
+
+
+def test_longitudinal_history_and_trend_deltas_files_exist() -> None:
+    history_dir = REPO_ROOT / "data" / "history"
+    deltas_path = REPO_ROOT / "data" / "trend_deltas.json"
+    assert history_dir.is_dir(), "data/history/ directory must exist"
+    snapshots = sorted(history_dir.glob("*.json"))
+    assert len(snapshots) >= 1, "At least one dated snapshot must exist in data/history/"
+    assert deltas_path.is_file(), "data/trend_deltas.json must exist"
+    trends = json.loads(deltas_path.read_text(encoding="utf-8"))
+    assert trends["schema"] == "all_market_ai_jobs.trends.v1"
+    assert trends["snapshot_count"] == len(snapshots)
+    assert trends["mode"] in {"baseline_established", "delta_computed"}
+    assert len(trends["series"]) == len(snapshots)
