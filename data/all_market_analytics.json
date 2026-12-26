@@ -1,6 +1,6 @@
 {
   "schema": "all_market_ai_jobs.analytics.v1",
-  "generated_at_utc": "2026-12-26T16:46:31.938803+00:00",
+  "generated_at_utc": "2026-12-26T18:29:05.026571+00:00",
   "coverage": {
     "sources_audited": 8,
     "sources_ok": 7,
@@ -858,7 +858,7 @@
   "cross_market_reference": {
     "fortune_1000_audit": {
       "companies_audited": 1000,
-      "ai_postings": 126,
+      "ai_postings": 129,
       "median_midpoint_usd": 209080
     },
     "startup_ats_baseline": {

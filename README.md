@@ -12,7 +12,8 @@ Zero-dependency Python pipeline that scans live AI job postings **irrespective o
 
 ## Key Artifacts
 
-- **Hand-Written Research Monograph:** [`reports/ALL_MARKET_AI_JOBS_DEEP_RESEARCH.md`](reports/ALL_MARKET_AI_JOBS_DEEP_RESEARCH.md)
+- **Unified 17-Profile Master AI Job Profiles Atlas:** [`reports/MASTER_AI_JOB_PROFILES_ATLAS.md`](reports/MASTER_AI_JOB_PROFILES_ATLAS.md)
+- **Hand-Written All-Market Research Monograph:** [`reports/ALL_MARKET_AI_JOBS_DEEP_RESEARCH.md`](reports/ALL_MARKET_AI_JOBS_DEEP_RESEARCH.md)
 - **SQLite Corpus (Receipts + Postings + Full JDs):** [`data/all_market_ai_jobs.sqlite`](data/all_market_ai_jobs.sqlite)
 - **Deterministic Analytics & 3-Way Comparison JSON:** [`data/all_market_analytics.json`](data/all_market_analytics.json)
 - **Live Sweep State:** [`STATE.json`](STATE.json)
