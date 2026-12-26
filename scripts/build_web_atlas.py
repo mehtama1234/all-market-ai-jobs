@@ -3,11 +3,22 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import sys
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT / "src"))
+
+from all_market_ai_jobs.extractor import (
+    CLOUD_AI_PATTERNS,
+    COMPLIANCE_PATTERNS,
+    LEGACY_ENTERPRISE_PATTERNS,
+)
+from all_market_ai_jobs.matcher import CATEGORY_WEIGHTS, extract_all_skill_tags
+
 ANALYTICS_PATH = REPO_ROOT / "data" / "all_market_analytics.json"
 TRENDS_PATH = REPO_ROOT / "data" / "trend_deltas.json"
 DB_PATH = REPO_ROOT / "data" / "all_market_ai_jobs.sqlite"
@@ -335,7 +346,20 @@ def load_fortune1000(all_market: dict[str, Any]) -> tuple[dict[str, Any], str]:
     return fallback, "embedded_snapshot_fallback"
 
 
-def load_postings(db_path: Path) -> list[dict[str, Any]]:
+def build_matcher_catalog() -> list[dict[str, Any]]:
+    catalog: list[dict[str, Any]] = []
+    for cat, patterns in (
+        ("cloud_ai", CLOUD_AI_PATTERNS),
+        ("legacy", LEGACY_ENTERPRISE_PATTERNS),
+        ("compliance", COMPLIANCE_PATTERNS),
+    ):
+        weight = CATEGORY_WEIGHTS[cat]
+        for name, pat in patterns.items():
+            catalog.append({"name": name, "cat": cat, "w": weight, "rx": pat.pattern, "cnt": 0})
+    return catalog
+
+
+def load_postings(db_path: Path, skill_to_idx: dict[str, int]) -> tuple[list[dict[str, Any]], Counter[int]]:
     conn = sqlite3.connect(str(db_path))
     conn.row_factory = sqlite3.Row
     rows = conn.execute(
@@ -343,7 +367,8 @@ def load_postings(db_path: Path) -> list[dict[str, Any]]:
         SELECT
             posting_hash, source_name, company_name, title, location,
             region, work_mode, vertical, job_family, seniority,
-            salary_min, salary_max, salary_currency, posted_at, url
+            salary_min, salary_max, salary_currency, posted_at, url,
+            description_text
         FROM job_postings
         ORDER BY
             CASE WHEN salary_min IS NOT NULL AND salary_max IS NOT NULL THEN 0 ELSE 1 END,
@@ -353,6 +378,7 @@ def load_postings(db_path: Path) -> list[dict[str, Any]]:
     ).fetchall()
     conn.close()
     postings: list[dict[str, Any]] = []
+    skill_counts: Counter[int] = Counter()
     for r in rows:
         sal_min = r["salary_min"]
         sal_max = r["salary_max"]
@@ -361,12 +387,18 @@ def load_postings(db_path: Path) -> list[dict[str, Any]]:
         url = (r["url"] or "").strip()
         if not (url.startswith("http://") or url.startswith("https://")):
             url = ""
+        title = r["title"] or ""
+        desc = r["description_text"] or ""
+        tags = extract_all_skill_tags(f"{title}\n{desc}")
+        sk_indices = [skill_to_idx[t] for t in tags if t in skill_to_idx]
+        for idx in sk_indices:
+            skill_counts[idx] += 1
         postings.append(
             {
                 "id": r["posting_hash"][:10],
                 "s": r["source_name"] or "",
                 "c": r["company_name"] or "",
-                "t": r["title"] or "",
+                "t": title,
                 "l": r["location"] or "",
                 "r": r["region"] or "",
                 "w": r["work_mode"] or "",
@@ -379,15 +411,20 @@ def load_postings(db_path: Path) -> list[dict[str, Any]]:
                 "md": sal_mid,
                 "d": (r["posted_at"] or "")[:10],
                 "u": url,
+                "sk": sk_indices,
             }
         )
-    return postings
+    return postings, skill_counts
 
 
 def build_payload() -> dict[str, Any]:
     all_market = json.loads(ANALYTICS_PATH.read_text(encoding="utf-8"))
     f1000, f1000_mode = load_fortune1000(all_market)
-    postings = load_postings(DB_PATH)
+    matcher_catalog = build_matcher_catalog()
+    skill_to_idx = {item["name"]: i for i, item in enumerate(matcher_catalog)}
+    postings, skill_counts = load_postings(DB_PATH, skill_to_idx)
+    for i, item in enumerate(matcher_catalog):
+        item["cnt"] = int(skill_counts.get(i, 0))
 
     am_fam = all_market.get("by_job_family", {})
     f1_fam = f1000.get("by_job_family", {})
@@ -449,6 +486,7 @@ def build_payload() -> dict[str, Any]:
         },
         "profiles": enriched_profiles,
         "postings": postings,
+        "matcher_catalog": matcher_catalog,
         "trends": trends_data,
     }
 
@@ -1098,6 +1136,153 @@ h2 {
 .delta-flat { color: var(--accent); font-weight: 700; }
 .spark-svg { width: 100%; height: auto; display: block; margin-bottom: 12px; }
 
+/* Skill & Resume Matcher */
+.matcher-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 1.25fr;
+  gap: 18px;
+  align-items: start;
+}
+@media (max-width: 980px) { .matcher-layout { grid-template-columns: 1fr; } }
+.chip-pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 14px;
+}
+.skill-chip {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+.skill-chip:hover { border-color: var(--accent); }
+.skill-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+[data-theme="dark"] .skill-chip.active { color: #0b1216; }
+.skill-chip .chip-cnt {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  opacity: 0.78;
+}
+.matcher-textarea {
+  width: 100%;
+  min-height: 92px;
+  resize: vertical;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.matcher-textarea:focus {
+  outline: 2px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-color: var(--accent);
+}
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.preset-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-muted);
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+.band-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.band-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.band-box.med {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.band-lbl {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+.band-num {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.roi-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 12.5px;
+}
+.roi-row:last-child { border-bottom: none; }
+.add-skill-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--accent);
+  border-radius: 5px;
+  padding: 2px 7px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.add-skill-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+.match-pill-ok {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--ok-soft);
+  color: var(--ok);
+  margin: 1px 3px 1px 0;
+}
+.match-pill-miss {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--warn-soft);
+  color: var(--warn);
+  margin: 1px 3px 1px 0;
+}
+
 /* Postings Table */
 .table-controls {
   display: grid;
@@ -1262,6 +1447,7 @@ footer.site-foot {
     <nav class="nav-links" aria-label="Sections">
       <a href="#overview">3-Way Census</a>
       <a href="#atlas">17-Profile Atlas</a>
+      <a href="#matcher">Skill Matcher</a>
       <a href="#charts">Market Telemetry</a>
       <a href="#velocity">Velocity &amp; History</a>
       <a href="#postings">Live Postings</a>
@@ -1308,6 +1494,85 @@ footer.site-foot {
     </div>
 
     <div class="profiles-grid" id="profilesGrid"></div>
+  </section>
+
+  <section id="matcher">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Client-Side Career Gap &amp; Salary Estimator</div>
+        <h2>Skill &amp; Resume Matcher</h2>
+        <p class="sec-note">
+          Click skill chips or paste resume text to score your profile against all 357 embedded live AI postings
+          directly in your browser — zero server calls, zero external scripts.
+        </p>
+      </div>
+      <span id="matcherDetectedCount" class="meta-pill" style="font-family:var(--font-mono);font-size:12px">0 skills active</span>
+    </div>
+
+    <div class="matcher-layout">
+      <div class="panel">
+        <div class="panel-head">
+          <h3 class="panel-title">1. Select Skills or Paste Resume</h3>
+          <span class="panel-sub">Instant client-side regex match</span>
+        </div>
+        <div class="preset-row" id="matcherPresets">
+          <button class="preset-btn" type="button" data-preset="Python, PyTorch, AWS, RAG, Kubernetes">Preset: Applied AI / RAG</button>
+          <button class="preset-btn" type="button" data-preset="Python, TypeScript, Anthropic Claude, LangGraph, MCP, AWS">Preset: Agentic Full-Stack</button>
+          <button class="preset-btn" type="button" data-preset="Python, PyTorch, vLLM, CUDA, Kubernetes, AWS">Preset: Inference &amp; GPU Infra</button>
+          <button class="preset-btn" type="button" data-preset="Python, Azure OpenAI, Databricks, SOC 2, GDPR, HIPAA">Preset: Regulated Enterprise</button>
+          <button class="preset-btn" type="button" data-preset="">Clear all</button>
+        </div>
+        <textarea id="matcherInput" class="matcher-textarea" placeholder="Paste resume bullets or comma-separated skills (e.g. Python, PyTorch, AWS Bedrock, RAG, Kubernetes, Claude, SOC 2)..." aria-label="Paste resume text or skills"></textarea>
+        <div style="margin-top:12px;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted)">
+          Toggle Corpus Skills (ordered by live posting demand)
+        </div>
+        <div class="chip-pool" id="matcherChipPool"></div>
+        <div style="border-top:1px solid var(--border);padding-top:10px;margin-top:6px">
+          <div style="font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);margin-bottom:6px">Active Detected Stack</div>
+          <div class="stack-list" id="matcherDetectedTags"></div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div class="panel">
+          <div class="panel-head">
+            <h3 class="panel-title">2. Estimated USD Base Band &amp; Top Job Families</h3>
+            <span class="panel-sub" id="matcherBandSource">Live matched postings</span>
+          </div>
+          <div class="band-row" id="matcherSalaryBand"></div>
+          <div class="bar-list" id="matcherFamilies"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3 class="panel-title">3. Highest-ROI Missing Skills</h3>
+            <span class="panel-sub">Click + Add to simulate upside</span>
+          </div>
+          <div id="matcherMissingSkills"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <div class="panel-head">
+        <h3 class="panel-title">4. Top Matching Live Postings</h3>
+        <span class="panel-sub" id="matcherJobsSub">Top 10 by weighted stack overlap</span>
+      </div>
+      <div class="table-wrap" style="box-shadow:none">
+        <table>
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Role Title</th>
+              <th>Family &amp; Region</th>
+              <th>Score / Overlap</th>
+              <th>Matched &amp; Missing Skills</th>
+            </tr>
+          </thead>
+          <tbody id="matcherJobsTbody"></tbody>
+        </table>
+      </div>
+    </div>
   </section>
 
   <section id="charts">
@@ -1678,6 +1943,298 @@ footer.site-foot {
   });
 
   renderProfiles();
+
+  // Interactive Skill & Resume Matcher (client-side over all embedded postings)
+  (function initSkillMatcher() {
+    const CATALOG = (DATA.matcher_catalog || []).map(function (item, idx) {
+      return {
+        idx: idx,
+        name: item.name,
+        cat: item.cat,
+        w: item.w || 1.0,
+        cnt: item.cnt || 0,
+        re: new RegExp(item.rx, "i")
+      };
+    });
+    const BY_DEMAND = CATALOG.slice().sort(function (a, b) {
+      return (b.cnt - a.cnt) || a.name.localeCompare(b.name);
+    });
+    const POSTINGS_LIST = DATA.postings || [];
+    const FAM_MEDIANS = (DATA.all_market.salary_summary && DATA.all_market.salary_summary.by_job_family_median_usd) || {};
+    const CORPUS_MEDIAN = DATA.all_market.salary_summary ? DATA.all_market.salary_summary.median_midpoint_usd : null;
+
+    const selectedChips = new Set();
+    const inputEl = document.getElementById("matcherInput");
+    const poolEl = document.getElementById("matcherChipPool");
+
+    // Pre-populate a representative default stack so visitors see live results immediately
+    ["Python", "PyTorch", "AWS / Bedrock", "RAG / Vector Search", "Kubernetes / Docker"].forEach(function (nm) {
+      const hit = CATALOG.find(function (c) { return c.name === nm; });
+      if (hit) selectedChips.add(hit.idx);
+    });
+
+    function renderChips(activeSet) {
+      poolEl.innerHTML = BY_DEMAND.map(function (c) {
+        const isActive = activeSet.has(c.idx);
+        return '<button type="button" class="skill-chip' + (isActive ? " active" : "") + '" data-skill-idx="' + c.idx + '">' +
+          esc(c.name) + ' <span class="chip-cnt">' + fmtNum(c.cnt) + '</span></button>';
+      }).join("");
+    }
+
+    function quantileSorted(sorted, q) {
+      if (!sorted.length) return null;
+      if (sorted.length === 1) return sorted[0];
+      const pos = (sorted.length - 1) * q;
+      const base = Math.floor(pos);
+      const rest = pos - base;
+      if (sorted[base + 1] !== undefined) {
+        return Math.round(sorted[base] + rest * (sorted[base + 1] - sorted[base]));
+      }
+      return Math.round(sorted[base]);
+    }
+
+    function computeAndRender() {
+      const rawText = inputEl.value || "";
+      const activeSet = new Set(selectedChips);
+      if (rawText.trim()) {
+        CATALOG.forEach(function (c) {
+          if (c.re.test(rawText)) activeSet.add(c.idx);
+        });
+      }
+
+      renderChips(activeSet);
+
+      const detectedList = Array.from(activeSet).map(function (i) { return CATALOG[i].name; }).sort();
+      document.getElementById("matcherDetectedCount").textContent = detectedList.length + " skills active";
+      document.getElementById("matcherDetectedTags").innerHTML = detectedList.length
+        ? detectedList.map(function (s) { return '<span class="match-pill-ok">' + esc(s) + '</span>'; }).join("")
+        : '<span style="font-size:12.5px;color:var(--ink-muted)">Select chips above or paste resume text to begin matching.</span>';
+
+      const candCount = Math.max(activeSet.size, 1);
+      const famScores = {};
+      const famUsd = {};
+      const matchedUsd = [];
+      const scored = [];
+
+      POSTINGS_LIST.forEach(function (p) {
+        const pSkills = p.sk || [];
+        const matched = [];
+        const missing = [];
+        let matchedW = 0;
+        let totalW = 0;
+
+        pSkills.forEach(function (idx) {
+          const w = CATALOG[idx] ? CATALOG[idx].w : 1.0;
+          totalW += w;
+          if (activeSet.has(idx)) {
+            matched.push(idx);
+            matchedW += w;
+          } else {
+            missing.push(idx);
+          }
+        });
+
+        let overlapPct = 0;
+        let matchScore = 0;
+        if (pSkills.length && matched.length) {
+          overlapPct = Math.round((1000 * matched.length) / pSkills.length) / 10;
+          const weightedOverlap = totalW > 0 ? matchedW / totalW : 0;
+          const candCov = matched.length / candCount;
+          matchScore = Math.round(1000 * (0.55 * weightedOverlap + 0.45 * candCov)) / 10;
+        }
+
+        const fam = p.f || "JF03 · Applied AI, RAG & Data Science";
+        if (!famScores[fam]) famScores[fam] = [];
+        famScores[fam].push(matchScore);
+
+        const isUsd = p.md && (!p.cu || p.cu.toUpperCase() === "USD");
+        if (isUsd) {
+          if (!famUsd[fam]) famUsd[fam] = [];
+          famUsd[fam].push(p.md);
+          if (matchScore > 0) matchedUsd.push(p.md);
+        }
+
+        scored.push({
+          p: p,
+          matched: matched,
+          missing: missing,
+          overlapPct: overlapPct,
+          matchScore: matchScore
+        });
+      });
+
+      // Top 4 job families
+      const famRank = Object.keys(famScores).map(function (fam) {
+        const arr = famScores[fam].slice().sort(function (a, b) { return b - a; });
+        const topSlice = arr.slice(0, 5);
+        const avgTop = topSlice.reduce(function (acc, v) { return acc + v; }, 0) / Math.max(topSlice.length, 1);
+        const matchedCnt = arr.filter(function (v) { return v > 0; }).length;
+        const score = Math.round(10 * avgTop * (0.85 + 0.15 * (matchedCnt / Math.max(arr.length, 1)))) / 10;
+        let medUsd = FAM_MEDIANS[fam] ? FAM_MEDIANS[fam].median_usd : null;
+        if (medUsd == null && famUsd[fam] && famUsd[fam].length) {
+          const sUsd = famUsd[fam].slice().sort(function (a, b) { return a - b; });
+          medUsd = quantileSorted(sUsd, 0.5);
+        }
+        return {
+          fam: fam,
+          score: score,
+          matchedCnt: matchedCnt,
+          totalCnt: arr.length,
+          medUsd: medUsd
+        };
+      }).sort(function (a, b) {
+        return (b.score - a.score) || (b.matchedCnt - a.matchedCnt) || a.fam.localeCompare(b.fam);
+      }).slice(0, 4);
+
+      // Estimated USD Band
+      let p25 = null, med = null, p75 = null, bandNote = "No matched USD postings";
+      if (matchedUsd.length >= 4) {
+        const s = matchedUsd.slice().sort(function (a, b) { return a - b; });
+        p25 = quantileSorted(s, 0.25);
+        med = quantileSorted(s, 0.5);
+        p75 = quantileSorted(s, 0.75);
+        bandNote = "Matched USD postings (n=" + matchedUsd.length + ")";
+      } else if (matchedUsd.length >= 2) {
+        const s = matchedUsd.slice().sort(function (a, b) { return a - b; });
+        p25 = s[0];
+        med = quantileSorted(s, 0.5);
+        p75 = s[s.length - 1];
+        bandNote = "Matched USD postings (n=" + matchedUsd.length + ")";
+      } else if (matchedUsd.length === 1) {
+        med = matchedUsd[0];
+        p25 = Math.round(med * 0.85);
+        p75 = Math.round(med * 1.15);
+        bandNote = "Matched USD posting (n=1, ±15% band)";
+      } else {
+        const fbFam = famRank.find(function (f) { return f.medUsd != null; });
+        const fbMed = fbFam ? fbFam.medUsd : CORPUS_MEDIAN;
+        if (fbMed != null) {
+          med = Math.round(fbMed);
+          p25 = Math.round(med * 0.85);
+          p75 = Math.round(med * 1.15);
+          bandNote = fbFam ? "Fallback: top family median" : "Fallback: corpus median";
+        }
+      }
+
+      document.getElementById("matcherBandSource").textContent = bandNote;
+      document.getElementById("matcherSalaryBand").innerHTML = [
+        '<div class="band-box"><div class="band-lbl">P25 Base</div><div class="band-num">' + fmtUsd(p25) + '</div></div>',
+        '<div class="band-box med"><div class="band-lbl">Median Base</div><div class="band-num">' + fmtUsd(med) + '</div></div>',
+        '<div class="band-box"><div class="band-lbl">P75 Base</div><div class="band-num">' + fmtUsd(p75) + '</div></div>'
+      ].join("");
+
+      document.getElementById("matcherFamilies").innerHTML = famRank.map(function (f) {
+        const w = Math.max(2, Math.min(100, f.score));
+        return [
+          '<div class="bar-row">',
+            '<div class="bar-label-line">',
+              '<span class="bar-name">' + esc(f.fam) + '</span>',
+              '<span class="bar-val">Score ' + f.score.toFixed(1) + ' · ' + f.matchedCnt + '/' + f.totalCnt + ' jobs · ' + fmtUsd(f.medUsd) + '</span>',
+            '</div>',
+            '<div class="bar-track"><div class="bar-fill" style="width:' + w.toFixed(1) + '%"></div></div>',
+          '</div>'
+        ].join("");
+      }).join("");
+
+      // Highest-ROI missing skills (top 6)
+      const denom = Math.max(POSTINGS_LIST.length, 1);
+      const missingTop = BY_DEMAND.filter(function (c) {
+        return !activeSet.has(c.idx) && c.cnt > 0;
+      }).slice(0, 6);
+
+      document.getElementById("matcherMissingSkills").innerHTML = missingTop.length
+        ? missingTop.map(function (c) {
+            const share = ((100 * c.cnt) / denom).toFixed(1);
+            return '<div class="roi-row">' +
+              '<span><strong>' + esc(c.name) + '</strong></span>' +
+              '<span style="display:inline-flex;align-items:center;gap:8px">' +
+                '<span class="kv-num">' + fmtNum(c.cnt) + ' (' + share + '%)</span>' +
+                '<button type="button" class="add-skill-btn" data-add-skill="' + c.idx + '">+ Add</button>' +
+              '</span>' +
+            '</div>';
+          }).join("")
+        : '<div style="font-size:13px;color:var(--ink-muted)">All cataloged corpus skills are already in your active stack.</div>';
+
+      // Top 10 matching live postings
+      scored.sort(function (a, b) {
+        return (b.matchScore - a.matchScore) ||
+          (b.matched.length - a.matched.length) ||
+          (b.overlapPct - a.overlapPct) ||
+          a.p.c.localeCompare(b.p.c) ||
+          a.p.t.localeCompare(b.p.t);
+      });
+      const positive = scored.filter(function (x) { return x.matchScore > 0; });
+      const topJobs = (positive.length ? positive : scored).slice(0, 10);
+      document.getElementById("matcherJobsSub").textContent = positive.length
+        ? "Showing top " + topJobs.length + " of " + fmtNum(positive.length) + " matched live postings"
+        : "Select skills or paste a resume to rank live postings";
+
+      const tbody = document.getElementById("matcherJobsTbody");
+      if (!activeSet.size) {
+        tbody.innerHTML = '<tr><td colspan="5" style="color:var(--ink-muted);padding:16px">Select at least one skill chip or paste resume text to rank matching live postings.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = topJobs.map(function (item) {
+        const p = item.p;
+        const code = (p.f || "").split("·")[0].trim();
+        const titleHtml = p.u
+          ? '<a class="job-link" href="' + esc(p.u) + '" target="_blank" rel="noopener noreferrer">' + esc(p.t) + '</a>'
+          : '<span>' + esc(p.t) + '</span>';
+        const matchedHtml = item.matched.map(function (i) {
+          return '<span class="match-pill-ok">' + esc(CATALOG[i].name) + '</span>';
+        }).join("");
+        const missingHtml = item.missing.slice(0, 4).map(function (i) {
+          return '<span class="match-pill-miss">-' + esc(CATALOG[i].name) + '</span>';
+        }).join("") + (item.missing.length > 4 ? '<span class="src-tag">+' + (item.missing.length - 4) + ' more</span>' : "");
+        return [
+          '<tr>',
+            '<td><div class="co-name">' + esc(p.c) + '</div><span class="src-tag">' + esc(p.s) + '</span></td>',
+            '<td>' + titleHtml + (p.md ? '<div class="src-tag">' + fmtUsd(p.md) + ' mid</div>' : '') + '</td>',
+            '<td><span class="fam-code">' + esc(code) + '</span><div class="src-tag">' + esc(p.r) + '</div></td>',
+            '<td class="sal-cell">' + item.matchScore.toFixed(1) + '<div class="src-tag">' + item.overlapPct.toFixed(1) + '% overlap</div></td>',
+            '<td>' + matchedHtml + missingHtml + '</td>',
+          '</tr>'
+        ].join("");
+      }).join("");
+    }
+
+    poolEl.addEventListener("click", function (e) {
+      const btn = e.target.closest("[data-skill-idx]");
+      if (!btn) return;
+      const idx = Number(btn.getAttribute("data-skill-idx"));
+      if (selectedChips.has(idx)) {
+        selectedChips.delete(idx);
+      } else {
+        selectedChips.add(idx);
+      }
+      computeAndRender();
+    });
+
+    document.getElementById("matcherMissingSkills").addEventListener("click", function (e) {
+      const btn = e.target.closest("[data-add-skill]");
+      if (!btn) return;
+      selectedChips.add(Number(btn.getAttribute("data-add-skill")));
+      computeAndRender();
+    });
+
+    document.getElementById("matcherPresets").addEventListener("click", function (e) {
+      const btn = e.target.closest("[data-preset]");
+      if (!btn) return;
+      const preset = btn.getAttribute("data-preset") || "";
+      selectedChips.clear();
+      inputEl.value = preset;
+      if (preset) {
+        CATALOG.forEach(function (c) {
+          if (c.re.test(preset)) selectedChips.add(c.idx);
+        });
+      }
+      computeAndRender();
+    });
+
+    inputEl.addEventListener("input", computeAndRender);
+    computeAndRender();
+  })();
 
   // Chart 1: Job Families Dual-Bar Comparison
   (function renderFamilyChart() {

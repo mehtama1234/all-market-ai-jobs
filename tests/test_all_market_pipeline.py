@@ -20,6 +20,7 @@ from all_market_ai_jobs.extractor import (
     is_ai_posting,
     strip_html,
 )
+from all_market_ai_jobs.matcher import match_skills_against_corpus
 from all_market_ai_jobs.trends import compute_trend_deltas, save_dated_snapshot
 
 
@@ -159,6 +160,9 @@ def test_web_atlas_html_zero_cdn_and_all_17_profiles() -> None:
         assert pid in html, f"Missing non-engineering profile {pid} in docs/index.html"
     assert "Longitudinal Market Velocity" in html
     assert 'id="velocity"' in html
+    assert "Skill &amp; Resume Matcher" in html
+    assert 'id="matcher"' in html
+    assert '"matcher_catalog":' in html
     for banned in ("revolutionary", "paradigm shift", "state-of-the-art", "holistic", "unlocks", "seamless"):
         assert banned not in lower, f"Banned cliché found in docs/index.html: {banned}"
 
@@ -296,3 +300,151 @@ def test_longitudinal_history_and_trend_deltas_files_exist() -> None:
     assert trends["snapshot_count"] == len(snapshots)
     assert trends["mode"] in {"baseline_established", "delta_computed"}
     assert len(trends["series"]) == len(snapshots)
+
+
+def test_match_skills_against_corpus_scoring_gaps_and_salary_band() -> None:
+    postings = [
+        {
+            "company_name": "VectorScale AI",
+            "title": "Senior Applied AI Engineer",
+            "job_family": "JF03 · Applied AI, RAG & Data Science",
+            "region": "United States",
+            "url": "https://example.com/jobs/1",
+            "description_text": "Build production RAG pipelines in Python with PyTorch, AWS Bedrock, and Kubernetes. Also uses TypeScript and Anthropic Claude.",
+            "salary_min": 180000,
+            "salary_max": 220000,
+            "salary_currency": "USD",
+        },
+        {
+            "company_name": "AgentForge",
+            "title": "Agentic Workflow Engineer",
+            "job_family": "JF04 · Agents & Autonomous Coding",
+            "region": "United States",
+            "url": "https://example.com/jobs/2",
+            "description_text": "Ship LangGraph and MCP agents with Anthropic Claude, TypeScript, and Python on AWS.",
+            "salary_min": 150000,
+            "salary_max": 190000,
+            "salary_currency": "USD",
+        },
+        {
+            "company_name": "InferOps Cloud",
+            "title": "AI Inference Platform Engineer",
+            "job_family": "JF05 · Inference, Serving & AI Platform",
+            "region": "Europe / UK",
+            "url": "https://example.com/jobs/3",
+            "description_text": "Serve PyTorch models on Kubernetes with vLLM, CUDA, and Python. SOC 2 compliant.",
+            "salary_min": 210000,
+            "salary_max": 250000,
+            "salary_currency": "USD",
+        },
+        {
+            "company_name": "GuardRail Sec",
+            "title": "AI Security Engineer",
+            "job_family": "JF09 · Security, Safety & Model Risk",
+            "region": "United States",
+            "url": "https://example.com/jobs/4",
+            "description_text": "Secure LLM gateways with SOC 2, GDPR, and TypeScript dashboards on GCP Vertex AI.",
+            "salary_min": 230000,
+            "salary_max": 270000,
+            "salary_currency": "USD",
+        },
+        {
+            "company_name": "EnterpriseData Corp",
+            "title": "Lead Data Platform AI Engineer",
+            "job_family": "JF11 · Forward-Deployed & AI Solutions/GTM",
+            "region": "Global / Worldwide",
+            "url": "https://example.com/jobs/5",
+            "description_text": "Integrate Databricks, Kafka, Snowflake, and TypeScript with GCP Vertex AI and Anthropic Claude.",
+            "salary_min": None,
+            "salary_max": None,
+            "salary_currency": "",
+        },
+    ]
+    analytics = {
+        "salary_summary": {
+            "median_midpoint_usd": 190000,
+            "by_job_family_median_usd": {
+                "JF03 · Applied AI, RAG & Data Science": {"count": 10, "median_usd": 195000},
+                "JF04 · Agents & Autonomous Coding": {"count": 5, "median_usd": 170000},
+                "JF05 · Inference, Serving & AI Platform": {"count": 4, "median_usd": 230000},
+                "JF09 · Security, Safety & Model Risk": {"count": 3, "median_usd": 250000},
+            },
+        }
+    }
+
+    res = match_skills_against_corpus("Python, PyTorch, AWS, RAG, Kubernetes", postings, analytics)
+
+    assert res["detected_skills"] == [
+        "AWS / Bedrock",
+        "Kubernetes / Docker",
+        "PyTorch",
+        "Python",
+        "RAG / Vector Search",
+    ]
+
+    # Top 4 job families ranked with JF03 first
+    assert len(res["recommended_families"]) == 4
+    assert res["recommended_families"][0]["job_family"] == "JF03 · Applied AI, RAG & Data Science"
+    assert res["recommended_families"][0]["observed_median_usd"] == 195000
+    assert res["recommended_families"][0]["match_score"] > res["recommended_families"][-1]["match_score"]
+
+    # Top matching jobs ordered with VectorScale AI first (5/7 skills matched)
+    assert len(res["top_matching_jobs"]) >= 3
+    top_job = res["top_matching_jobs"][0]
+    assert top_job["company"] == "VectorScale AI"
+    assert top_job["family"] == "JF03 · Applied AI, RAG & Data Science"
+    assert top_job["region"] == "United States"
+    assert top_job["url"] == "https://example.com/jobs/1"
+    assert "RAG / Vector Search" in top_job["matched_skills"]
+    assert "TypeScript / Next.js / React" in top_job["missing_skills"]
+    assert top_job["overlap_pct"] > 50.0
+
+    # Highest-ROI missing skills (top 6, none in detected_skills, TypeScript #1 appearing in 4/5 postings)
+    missing = res["highest_roi_missing_skills"]
+    assert 1 <= len(missing) <= 6
+    detected_set = set(res["detected_skills"])
+    assert all(m["skill"] not in detected_set for m in missing)
+    assert missing[0]["skill"] == "TypeScript / Next.js / React"
+    assert missing[0]["count"] == 4
+    assert missing[0]["share_pct"] == 80.0
+
+    # Estimated USD band from matched postings (midpoints: 200k, 170k, 230k)
+    band = res["estimated_usd_band"]
+    assert band["source"] == "matched_usd_postings"
+    assert band["sample_size"] == 3
+    assert band["p25"] == 170000
+    assert band["median"] == 200000
+    assert band["p75"] == 230000
+
+
+def test_match_skills_against_corpus_salary_fallback_and_compliance_resume() -> None:
+    postings = [
+        {
+            "company_name": "MedTrust AI",
+            "title": "Clinical AI Compliance Engineer",
+            "job_family": "JF10 · Clinical, Bio & Regulated AI",
+            "region": "United States",
+            "url": "https://example.com/med/1",
+            "description_text": "HIPAA compliant FHIR pipelines on Azure OpenAI with SOC 2 auditing and Python.",
+            "salary_min": None,
+            "salary_max": None,
+            "salary_currency": "",
+        }
+    ]
+    analytics = {
+        "salary_summary": {
+            "median_midpoint_usd": 185000,
+            "by_job_family_median_usd": {
+                "JF10 · Clinical, Bio & Regulated AI": {"count": 2, "median_usd": 210000},
+            },
+        }
+    }
+    resume_text = "Staff engineer shipping HIPAA and SOC 2 healthcare APIs integrated with Epic FHIR on Azure."
+    res = match_skills_against_corpus(resume_text, postings, analytics)
+    assert "HIPAA / PHI" in res["detected_skills"]
+    assert "Epic / HL7 / FHIR" in res["detected_skills"]
+    assert "SOC 2 / ISO 27001 / ISO 42001" in res["detected_skills"]
+    assert "Azure / Azure OpenAI" in res["detected_skills"]
+    assert res["estimated_usd_band"]["source"] == "top_family_median_fallback"
+    assert res["estimated_usd_band"]["median"] == 210000
+    assert res["estimated_usd_band"]["p25"] < 210000 < res["estimated_usd_band"]["p75"]
