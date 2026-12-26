@@ -1,0 +1,1942 @@
+"""Generate a self-contained, zero-CDN 3-Way AI Jobs & 17-Profile Master Atlas Web Explorer."""
+from __future__ import annotations
+
+import json
+import sqlite3
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+ANALYTICS_PATH = REPO_ROOT / "data" / "all_market_analytics.json"
+DB_PATH = REPO_ROOT / "data" / "all_market_ai_jobs.sqlite"
+F1000_CANDIDATES = [
+    Path(r"C:\Users\mehta\.gemini\antigravity\scratch\fortune-1000-ai-jobs\data\fortune1000_analytics.json"),
+    REPO_ROOT.parent / "fortune-1000-ai-jobs" / "data" / "fortune1000_analytics.json",
+]
+OUT_HTML = REPO_ROOT / "docs" / "index.html"
+
+# Canonical 17-Profile Master AI Job Profiles Atlas (12 Technical JF01-JF12 + 5 Non-Engineering NE01-NE05)
+PROFILES_CATALOG: list[dict[str, Any]] = [
+    {
+        "id": "JF01",
+        "group": "technical",
+        "family_key": "JF01 · Frontier Research & Pre-Training",
+        "title": "Frontier Research & Pre-Training",
+        "summary": "Invents new model architectures, scaling laws, multimodal representations, and pre-training recipes on large GPU clusters.",
+        "market_split": "Tiny share of total headcount (2.5% open market, 3.9% Fortune 1000), concentrated in frontier labs and select corporate research divisions.",
+        "employers": "OpenAI, Anthropic, Google DeepMind, xAI, Mistral.ai, Salesforce AI Research, Varian/Siemens Healthineers, FutureSearch",
+        "stack": ["PyTorch", "JAX", "Megatron-LM", "FSDP", "NCCL", "Custom Attention/MoE", "Distributed Data Curation"],
+        "comp": "$173k–$200k median outside frontier labs; $250k–$450k+ base + equity at frontier labs",
+        "interview": "Paper deep-dive, live PyTorch architecture implementation, scaling/math derivation, research taste.",
+        "portfolio": "Reproducible training/ablation notebooks, interpretability probes, or published benchmarks with clear negative controls.",
+    },
+    {
+        "id": "JF02",
+        "group": "technical",
+        "family_key": "JF02 · Post-Training, RL & Alignment",
+        "title": "Post-Training, RL & Alignment",
+        "summary": "Turns raw base models into reliable, domain-specialized assistants using SFT, RLHF, DPO/GRPO, synthetic data, and automated grading harnesses.",
+        "market_split": "Fast-growing niche (1.6% Fortune 1000, 2.0% open market, higher inside AI labs). Enterprise roles center on domain evals and reward modeling.",
+        "employers": "Frontier labs, Varian Medical Systems, Salesforce, applied model labs",
+        "stack": ["PyTorch", "TRL", "OpenRLHF / Verl", "LoRA / QLoRA", "Hugging Face", "LLM-as-a-Judge", "Synthetic Preferences"],
+        "comp": "$201,751 F1000 median midpoint ($155k–$260k typical senior range)",
+        "interview": "Eval harness design, reward-hacking diagnosis, preference dataset curation, live Python/PyTorch debugging.",
+        "portfolio": "Deterministic preference dataset pipeline, DPO/LoRA recipes, and regression-blocking eval harness.",
+    },
+    {
+        "id": "JF03",
+        "group": "technical",
+        "family_key": "JF03 · Applied AI, RAG & Data Science",
+        "title": "Applied AI, RAG & Data Science",
+        "summary": "Workhorse of the AI economy — builds retrieval-augmented generation (RAG), search, forecasting, classification, and LLM features shipped to users.",
+        "market_split": "#1 job family in every market (66.7% of Fortune 1000 AI roles, 38.9% of open-market roles). Open-market single-role employers often expect full-stack TypeScript + Python.",
+        "employers": "Capital One, McKesson, Reddit, CrowdStrike, Descript, Ford, Cummins, Dollar General, Hormel Foods",
+        "stack": ["Python", "AWS Bedrock", "Azure OpenAI", "GCP Vertex AI", "Claude / OpenAI", "Hybrid BM25 + Vector", "Databricks", "TypeScript / React"],
+        "comp": "$195,000 open-market median; $209,125 Fortune 1000 median",
+        "interview": "RAG failure-mode diagnosis (chunking, hallucination, reranking), SQL/Python coding, product metrics & A/B testing.",
+        "portfolio": "Hybrid retrieval system with sentence-level citation verification, abstention on unsupported claims, and deterministic evals.",
+    },
+    {
+        "id": "JF04",
+        "group": "technical",
+        "family_key": "JF04 · Agents & Autonomous Coding",
+        "title": "Agents & Autonomous Coding",
+        "summary": "Builds multi-step tool-using AI agents, execution sandboxes, context managers, and automated workflow orchestrators that act inside software, SOCs, or ERPs.",
+        "market_split": "#2 family in the open market (15.1%) and 9.3% in Fortune 1000. Splits into workflow automation (n8n/Zapier) and production agent harness engineering (MCP/LangGraph/sandboxes).",
+        "employers": "TRM Labs, Clera, Joulent, Nordstrom, McKesson, Bayer/Monsanto, Honeywell, Chubb",
+        "stack": ["Python", "TypeScript", "Anthropic Claude", "MCP", "LangGraph", "Tool Sandboxing", "Deterministic Replay", "SAP BTP / ServiceNow"],
+        "comp": "$133,750 open-market median (bimodal); $175k–$275k for senior agent harness engineers",
+        "interview": "Design a bounded tool-calling loop with retries, idempotency, permissions, cost caps, and automated trajectory evals.",
+        "portfolio": "Multi-step agent control plane with deterministic policy replay, CI release gates, and per-tenant budget guardrails.",
+    },
+    {
+        "id": "JF05",
+        "group": "technical",
+        "family_key": "JF05 · Inference, Serving & AI Platform",
+        "title": "Inference, Serving & AI Platform",
+        "summary": "Owns the hosting plane that serves models reliably at low latency and controlled GPU cost — routing, batching, caching, observability, and failover.",
+        "market_split": "5.9% open market, 9.3% Fortune 1000 — and #1 highest-paid family in the Fortune 1000 ($246,150 median base) because downtime or runaway token bills hit the P&L directly.",
+        "employers": "Capital One, Nebius, Reddit, Honeywell, Ocwen, Nordstrom",
+        "stack": ["vLLM", "SGLang", "TensorRT-LLM", "Kubernetes", "Ray", "Docker", "OpenTelemetry", "GPU FinOps Routing"],
+        "comp": "$246,150 Fortune 1000 median ($200k–$300k senior/staff range)",
+        "interview": "KV-cache math, TTFT vs. TPOT tradeoffs, continuous batching, autoscaling GPU pools, incident postmortem debugging.",
+        "portfolio": "Live TTFT/throughput benchmarking suite, quantization tradeoffs, and per-tenant FinOps guardrails.",
+    },
+    {
+        "id": "JF06",
+        "group": "technical",
+        "family_key": "JF06 · GPU Kernels, Compilers & Training Infra",
+        "title": "GPU Kernels, Compilers & Training Infra",
+        "summary": "Writes low-level CUDA, Triton, MLIR, and C++ kernels plus distributed networking (NCCL/InfiniBand) so training and inference maximize hardware utilization.",
+        "market_split": "Ultra-specialized (0.6% open market); concentrated in chipmakers, GPU clouds, inference engines, and frontier labs.",
+        "employers": "NVIDIA, Nebius, frontier labs, Modal, Fireworks, Together, Modular",
+        "stack": ["CUDA", "CUTLASS", "Triton", "C++20", "MLIR / LLVM", "PTX", "NCCL", "Nsight Compute"],
+        "comp": "$220k–$350k+ base ($400k–$800k+ total comp at NVIDIA and frontier labs)",
+        "interview": "Roofline analysis, shared-memory bank conflicts, fused FlashAttention/GEMM kernel optimization, live C++/CUDA debugging.",
+        "portfolio": "Custom Triton/CUDA kernel benchmarks with verified Nsight roofline speedups over naive PyTorch baselines.",
+    },
+    {
+        "id": "JF07",
+        "group": "technical",
+        "family_key": "JF07 · AI Hardware & Custom Silicon",
+        "title": "AI Hardware & Custom Silicon",
+        "summary": "Architects next-generation AI accelerators, chiplets, HBM memory subsystems, optical interconnects, and edge NPUs from RTL to silicon bring-up.",
+        "market_split": "0.8% open market; anchored in semiconductor leaders, hyperscaler custom-silicon teams, and European edge-AI hardware groups.",
+        "employers": "NVIDIA, AMD, Broadcom, Google TPU, AWS Annapurna, Cerebras, Groq, Tenstorrent",
+        "stack": ["SystemVerilog / RTL", "UVM Verification", "Chisel", "Thermal & Power Modeling", "HBM3e / PCIe Gen6 / UCIe", "HW-SW Co-Design"],
+        "comp": "$190k–$300k+ base",
+        "interview": "Microarchitecture design (systolic arrays, SRAM vs. HBM bandwidth), timing closure, RTL/UVM verification.",
+        "portfolio": "Open-source RTL accelerator simulation, systolic-array throughput/power estimator, or hardware-aware quantization study.",
+    },
+    {
+        "id": "JF08",
+        "group": "technical",
+        "family_key": "JF08 · Robotics & Physical AI",
+        "title": "Robotics & Physical AI",
+        "summary": "Connects perception, vision-language-action (VLA) policies, simulation, and real-time control loops to physical robots, vehicles, rockets, and medical devices.",
+        "market_split": "7.3% of open-market AI roles (strong European & industrial footprint) and 2.3% of Fortune 1000 roles (MedTech and automotive).",
+        "employers": "Varian/Siemens Healthineers, Isar Aerospace, Agile Robots SE, Batch Robotics GmbH, Chooch AI, Waymo, Figure",
+        "stack": ["C++", "Python", "ROS 2", "MuJoCo / Isaac Sim", "PyTorch", "SLAM", "Sensor Fusion", "Embedded Linux"],
+        "comp": "$202,323 Fortune 1000 median midpoint ($160k–$250k senior range)",
+        "interview": "Kinematics/control math, sim-to-real failure diagnosis, real-time C++ concurrency, perception pipeline design.",
+        "portfolio": "MuJoCo/ROS 2 closed-loop manipulation or perception controller with documented sim-to-real perturbation benchmarks.",
+    },
+    {
+        "id": "JF09",
+        "group": "technical",
+        "family_key": "JF09 · Security, Safety & Model Risk",
+        "title": "Security, Safety & Model Risk",
+        "summary": "Defends AI systems against prompt injection, data exfiltration, jailbreaks, and model drift; runs automated red-teaming and enforces SR 11-7 / zero-trust guardrails.",
+        "market_split": "8.4% of open-market AI roles — and #1 highest-paid family in the open market ($247,500 median base).",
+        "employers": "CrowdStrike, Vercel, Salesforce, Molina Healthcare, Nordstrom, Ford, ON Semiconductor",
+        "stack": ["OWASP LLM Top 10", "PII / Secrets Redaction", "BYOK Gateways", "Policy-as-Code", "Red-Teaming", "SR 11-7", "NIST AI RMF", "ISO 42001"],
+        "comp": "$247,500 open-market median ($180k–$375k senior-to-VP range)",
+        "interview": "Threat-model an agentic app with live tool access, design a defense-in-depth firewall, audit a prompt-injection incident.",
+        "portfolio": "Deterministic prompt-injection/PII firewall with cryptographic audit receipts and policy replay diffs.",
+    },
+    {
+        "id": "JF10",
+        "group": "technical",
+        "family_key": "JF10 · Clinical, Bio & Regulated AI",
+        "title": "Clinical, Bio & Regulated AI",
+        "summary": "Builds and validates AI models for clinical diagnostics, drug discovery, genomics, radiology, and hospital workflows under FDA, HIPAA, and GxP traceability.",
+        "market_split": "Specialized regulated track across medical imaging, pharma R&D, and EHR-integrated clinical decision support.",
+        "employers": "Varian/Siemens Healthineers, McKesson, Doctolib, Solace, pharma & biotech labs",
+        "stack": ["PyTorch", "MONAI", "AlphaFold / ESM / RDKit", "HL7 / FHIR / Epic", "HIPAA / PHI De-ID", "FDA 21 CFR Part 11 / SaMD"],
+        "comp": "$175k–$255k senior/staff range",
+        "interview": "Clinical sensitivity/specificity tradeoffs, bias & subgroup validation, HIPAA/FDA audit trail architecture.",
+        "portfolio": "Deterministic clinical citation audit, PHI redaction, and reproducible verification receipts.",
+    },
+    {
+        "id": "JF11",
+        "group": "technical",
+        "family_key": "JF11 · Forward-Deployed & AI Solutions/GTM",
+        "title": "Forward-Deployed & AI Solutions / GTM",
+        "summary": "Embeds directly with enterprise customers to scope high-ROI use cases, wire AI agents into CRM/ERP/VPC environments, prove value in 30–90 days, and feed gaps back to product.",
+        "market_split": "#3 family in the open market (14.0%) and 3.9% in Fortune 1000 — primary bridge between AI vendors/consultancies and non-tech enterprises.",
+        "employers": "Salesforce, Provectus, Camunda, CDW, Insight Enterprises, Theodo, SFEIR, Capco, adesso",
+        "stack": ["Python", "TypeScript", "REST / GraphQL / SSO / VPC", "Claude / Bedrock / Azure OpenAI", "Salesforce / SAP / ServiceNow", "Executive Prototyping"],
+        "comp": "$161,875 open-market median; $204,487 Fortune 1000 median (+15–25% OTE)",
+        "interview": "Ambiguous customer discovery role-play, rapid prototyping under 45 minutes, architecture whiteboard with security objections.",
+        "portfolio": "Deployed, interactive customer-ready demos with upload-your-own-doc workflows and instant audit receipts.",
+    },
+    {
+        "id": "JF12",
+        "group": "technical",
+        "family_key": "JF12 · AI Product, Design & Governance Ops",
+        "title": "AI Product, Design & Governance Ops",
+        "summary": "Decides what AI products to build, how humans interact with probabilistic outputs, and which governance gates must pass before production launch.",
+        "market_split": "4.2% open market, 1.6% Fortune 1000 — growing rapidly as enterprises replace static PRDs with eval-driven specs and risk registers.",
+        "employers": "Clean Harbors, Marriott, Squarespace, Chubb, Ford",
+        "stack": ["Eval-Driven Specs", "Precision / Recall / Latency Budgets", "EU AI Act", "NIST AI RMF", "Human-in-the-Loop UX", "Unit Economics"],
+        "comp": "$165k–$280k senior-to-director range",
+        "interview": "Define success metrics and failure modes for a probabilistic feature, prioritize build-vs.-buy, design human-override UX.",
+        "portfolio": "Product teardown, live eval scorecard, and executive architecture brief.",
+    },
+    {
+        "id": "NE01",
+        "group": "non_engineering",
+        "family_key": "",
+        "title": "Chief AI Officer (CAIO) & Enterprise AI Strategy",
+        "summary": "Reports to the CEO/CIO/CTO; sets enterprise AI capital allocation, build-vs.-buy policy, board-level risk posture, and P&L value realization across business units.",
+        "market_split": "Executive budget-owner track rarely captured in pure IC engineering filters; governs pilot-to-production discipline.",
+        "employers": "Typical titles: Chief AI Officer, VP of Enterprise AI, Head of AI Transformation, SVP AI Strategy",
+        "stack": ["Portfolio Governance", "Capital Allocation", "Vendor Consolidation", "EU AI Act / SR 11-7 Readiness", "Cross-BU Operating Models"],
+        "comp": "$280k–$500k+ base + bonus/equity in Fortune 1000 ($180k–$250k public sector)",
+        "interview": "Board-level ROI defense, killing pilot purgatory, multi-year build-vs.-buy architecture and organizational design.",
+        "portfolio": "Multi-market empirical intelligence briefings and executive P&L governance frameworks.",
+    },
+    {
+        "id": "NE02",
+        "group": "non_engineering",
+        "family_key": "",
+        "title": "AI Legal, IP, Privacy & Regulatory Counsel",
+        "summary": "Negotiates model vendor DPAs and zero-data-retention clauses, reviews training-data IP indemnification, drafts acceptable-use policies, and enforces GDPR/CCPA/HIPAA/EU AI Act compliance.",
+        "market_split": "Gatekeeper track in Fortune 1000 legal departments; controls vendor sign-off and incident privilege.",
+        "employers": "Typical titles: AI Product Counsel, Senior Counsel – AI & Data Privacy, Director of AI Regulatory Affairs",
+        "stack": ["Vendor DPA Redlining", "IP Indemnity & Training Opt-Outs", "DPIA / FRIA Assessments", "GDPR / CCPA / HIPAA", "FDA / SEC / FINRA Guidance"],
+        "comp": "$200k–$360k base in Fortune 1000 & major tech firms",
+        "interview": "Contract redlining exercise, cross-border data-transfer risk analysis, regulatory incident response.",
+        "portfolio": "Zero-leak BYOK compliance playbooks, model risk registers, and audit-receipt governance templates.",
+    },
+    {
+        "id": "NE03",
+        "group": "non_engineering",
+        "family_key": "",
+        "title": "AI Procurement, Vendor Risk & FinOps / Capacity Planning",
+        "summary": "Evaluates third-party AI vendors for lock-in and security, negotiates committed-spend token and GPU reservation contracts, and enforces per-team token/GPU budgets.",
+        "market_split": "Commercial and infrastructure-finance track protecting gross margins against runaway inference spend.",
+        "employers": "Typical titles: AI FinOps Lead, GPU Capacity & Compute Planner, Third-Party AI Risk Manager, AI Procurement Lead",
+        "stack": ["Token Unit Economics", "Reserved vs. Spot GPU Modeling", "Model-Routing Cost Optimization", "SOC 2 / ISO 42001 Audits"],
+        "comp": "$145k–$240k base",
+        "interview": "Unit-economics modeling for high-volume inference, cloud commitment negotiation, vendor lock-in stress test.",
+        "portfolio": "Per-tenant FinOps budget guardrails and latency-vs.-cost model routing benchmarks.",
+    },
+    {
+        "id": "NE04",
+        "group": "non_engineering",
+        "family_key": "",
+        "title": "AI Workforce Enablement, Change Management & AI UX Research",
+        "summary": "Drives real adoption across non-technical teams (sales, claims, legal, clinical, store ops) so paid Copilot/Agentforce/internal AI seats save measurable hours.",
+        "market_split": "Observed live in Fortune 1000 (e.g., McKesson GenAI Enablement Specialist - Everyday AI); bridges software rollout and human trust.",
+        "employers": "Typical titles: GenAI Enablement Lead, AI Change Management Manager, AI Adoption Specialist, AI UX Researcher",
+        "stack": ["Workflow Playbooks", "Safe-Use Training", "Adoption Telemetry", "Prompt & Agent Libraries", "Trust / Automation-Bias Research"],
+        "comp": "$110k–$185k base",
+        "interview": "Rollout plan for 5,000+ non-technical seats, measuring hours saved vs. vanity login metrics, handling resistance.",
+        "portfolio": "Role-specific enablement playbooks, adoption scorecards, and human-in-the-loop UX studies.",
+    },
+    {
+        "id": "NE05",
+        "group": "non_engineering",
+        "family_key": "",
+        "title": "Public Sector, Cleared Defense & National Lab AI Tracks",
+        "summary": "Deploys air-gapped, FedRAMP High / IL5–IL6, and classified AI systems for intelligence analysis, autonomous defense, cyber defense, DOE supercomputing, and federal services.",
+        "market_split": "Operates outside public commercial ATS boards; requires US citizenship, clearance eligibility, and air-gapped open-weight deployment.",
+        "employers": "USAJOBS (GS-1560/2210), DOE National Labs (LLNL, Oak Ridge, Sandia, Argonne), RTX, Northrop Grumman, Booz Allen, Anduril, Palantir",
+        "stack": ["Secret / TS-SCI", "FedRAMP High / IL5–IL6", "CMMC / ITAR", "Air-Gapped Open-Weight Models", "Deterministic Auditability"],
+        "comp": "$130k–$210k federal/national lab; $175k–$300k+ cleared defense-tech",
+        "interview": "Air-gapped deployment architecture, strict provenance/audit trail design, mission reliability under adversarial conditions.",
+        "portfolio": "Zero-external-CDN, air-gapped inference and deterministic cryptographic audit prototypes.",
+    },
+]
+
+# Fallback Fortune 1000 snapshot used only if sibling repo file is absent (e.g., GitHub Actions CI)
+F1000_FALLBACK: dict[str, Any] = {
+    "coverage": {
+        "total_companies_audited": 1000,
+        "companies_with_verified_public_ats": 95,
+        "companies_with_ai_postings": 25,
+        "companies_zero_ai_roles": 70,
+        "companies_blocked_antibot": 188,
+        "companies_unsupported_ats": 174,
+        "companies_no_public_ats_found": 543,
+        "total_ai_postings": 129,
+        "postings_with_full_jd": 80,
+    },
+    "by_job_family": {
+        "JF03 · Applied AI, RAG & Data Science": 86,
+        "JF05 · Inference, Serving & AI Platform": 12,
+        "JF04 · Agents & Autonomous Coding": 12,
+        "JF01 · Frontier Research & Pre-Training": 5,
+        "JF11 · Forward-Deployed & AI Solutions/GTM": 5,
+        "JF08 · Robotics & Physical AI": 3,
+        "JF12 · AI Product, Design & Governance Ops": 2,
+        "JF02 · Post-Training, RL & Alignment": 2,
+        "JF09 · Security, Safety & Model Risk": 1,
+        "JF10 · Clinical, Bio & Regulated AI": 1,
+    },
+    "cloud_ai_stack_mentions": {
+        "Azure / Azure OpenAI": 29,
+        "GCP / Vertex AI": 23,
+        "PyTorch": 23,
+        "AWS / Bedrock": 22,
+        "RAG / Vector Search": 20,
+        "TensorFlow / JAX": 14,
+        "LangChain / LangGraph / MCP": 11,
+        "Hugging Face": 11,
+        "Kubernetes / Docker": 10,
+        "Databricks": 9,
+        "CUDA / Triton Kernels": 8,
+        "Fine-Tuning / LoRA / RLHF": 5,
+        "OpenAI / GPT": 4,
+        "Snowflake": 3,
+        "Anthropic / Claude": 2,
+        "vLLM / SGLang / TensorRT": 1,
+    },
+    "legacy_enterprise_mentions": {
+        "Salesforce": 11,
+        "SAP / S4HANA": 4,
+        "Kafka / Spark / Airflow": 4,
+        "ServiceNow": 3,
+        "SharePoint / M365": 3,
+        "SCADA / PLC / OT": 1,
+        "Epic / HL7 / FHIR": 1,
+    },
+    "compliance_mandate_mentions": {
+        "GDPR / CCPA / Privacy": 14,
+        "FedRAMP / Clearance / CMMC": 12,
+        "FDA / 21 CFR Part 11 / GxP": 2,
+        "HIPAA / PHI": 1,
+        "SR 11-7 / Model Risk": 1,
+        "EU AI Act": 1,
+        "SOC 2 / ISO 27001": 1,
+    },
+    "salary_summary": {
+        "postings_with_salary": 34,
+        "median_midpoint_usd": 209080,
+        "p25_midpoint_usd": 169235,
+        "p75_midpoint_usd": 220764,
+        "by_job_family_median_usd": {
+            "JF03 · Applied AI, RAG & Data Science": {"count": 14, "median_usd": 209125},
+            "JF05 · Inference, Serving & AI Platform": {"count": 5, "median_usd": 246150},
+            "JF01 · Frontier Research & Pre-Training": {"count": 4, "median_usd": 172995},
+            "JF08 · Robotics & Physical AI": {"count": 3, "median_usd": 202323},
+            "JF04 · Agents & Autonomous Coding": {"count": 2, "median_usd": 115600},
+            "JF11 · Forward-Deployed & AI Solutions/GTM": {"count": 2, "median_usd": 204487},
+            "JF02 · Post-Training, RL & Alignment": {"count": 2, "median_usd": 201751},
+        },
+    },
+}
+
+
+def load_fortune1000(all_market: dict[str, Any]) -> tuple[dict[str, Any], str]:
+    for cand in F1000_CANDIDATES:
+        if cand.is_file():
+            return json.loads(cand.read_text(encoding="utf-8")), "live_sibling_file"
+    # Merge any summary metrics present in all_market cross_market_reference
+    fallback = json.loads(json.dumps(F1000_FALLBACK))
+    ref = all_market.get("cross_market_reference", {}).get("fortune_1000_audit", {})
+    if ref.get("ai_postings"):
+        fallback["coverage"]["total_ai_postings"] = ref["ai_postings"]
+    if ref.get("median_midpoint_usd"):
+        fallback["salary_summary"]["median_midpoint_usd"] = ref["median_midpoint_usd"]
+    return fallback, "embedded_snapshot_fallback"
+
+
+def load_postings(db_path: Path) -> list[dict[str, Any]]:
+    conn = sqlite3.connect(str(db_path))
+    conn.row_factory = sqlite3.Row
+    rows = conn.execute(
+        """
+        SELECT
+            posting_hash, source_name, company_name, title, location,
+            region, work_mode, vertical, job_family, seniority,
+            salary_min, salary_max, salary_currency, posted_at, url
+        FROM job_postings
+        ORDER BY
+            CASE WHEN salary_min IS NOT NULL AND salary_max IS NOT NULL THEN 0 ELSE 1 END,
+            company_name COLLATE NOCASE ASC,
+            title COLLATE NOCASE ASC
+        """
+    ).fetchall()
+    conn.close()
+    postings: list[dict[str, Any]] = []
+    for r in rows:
+        sal_min = r["salary_min"]
+        sal_max = r["salary_max"]
+        sal_cur = (r["salary_currency"] or "").strip()
+        sal_mid = (int(sal_min) + int(sal_max)) // 2 if sal_min and sal_max else None
+        url = (r["url"] or "").strip()
+        if not (url.startswith("http://") or url.startswith("https://")):
+            url = ""
+        postings.append(
+            {
+                "id": r["posting_hash"][:10],
+                "s": r["source_name"] or "",
+                "c": r["company_name"] or "",
+                "t": r["title"] or "",
+                "l": r["location"] or "",
+                "r": r["region"] or "",
+                "w": r["work_mode"] or "",
+                "v": r["vertical"] or "",
+                "f": r["job_family"] or "",
+                "n": r["seniority"] or "",
+                "mn": sal_min,
+                "mx": sal_max,
+                "cu": sal_cur,
+                "md": sal_mid,
+                "d": (r["posted_at"] or "")[:10],
+                "u": url,
+            }
+        )
+    return postings
+
+
+def build_payload() -> dict[str, Any]:
+    all_market = json.loads(ANALYTICS_PATH.read_text(encoding="utf-8"))
+    f1000, f1000_mode = load_fortune1000(all_market)
+    postings = load_postings(DB_PATH)
+
+    am_fam = all_market.get("by_job_family", {})
+    f1_fam = f1000.get("by_job_family", {})
+    am_total = max(int(all_market.get("coverage", {}).get("deduplicated_ai_postings", 1)), 1)
+    f1_total = max(int(f1000.get("coverage", {}).get("total_ai_postings", 1)), 1)
+
+    enriched_profiles = []
+    for p in PROFILES_CATALOG:
+        fk = p["family_key"]
+        am_cnt = int(am_fam.get(fk, 0)) if fk else None
+        f1_cnt = int(f1_fam.get(fk, 0)) if fk else None
+        enriched_profiles.append(
+            {
+                **p,
+                "am_count": am_cnt,
+                "am_pct": round(100.0 * am_cnt / am_total, 1) if am_cnt is not None else None,
+                "f1_count": f1_cnt,
+                "f1_pct": round(100.0 * f1_cnt / f1_total, 1) if f1_cnt is not None else None,
+            }
+        )
+
+    startup_ref = all_market.get("cross_market_reference", {}).get("startup_ats_baseline", {})
+
+    return {
+        "built_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "analytics_generated_at": all_market.get("generated_at_utc", ""),
+        "f1000_source_mode": f1000_mode,
+        "all_market": {
+            "coverage": all_market.get("coverage", {}),
+            "source_receipts": all_market.get("source_receipts", []),
+            "by_source": all_market.get("by_source", {}),
+            "by_job_family": am_fam,
+            "by_seniority": all_market.get("by_seniority", {}),
+            "by_work_mode": all_market.get("by_work_mode", {}),
+            "by_region": all_market.get("by_region", {}),
+            "by_vertical": all_market.get("by_vertical", {}),
+            "cloud_ai_stack_mentions": all_market.get("cloud_ai_stack_mentions", {}),
+            "legacy_enterprise_mentions": all_market.get("legacy_enterprise_mentions", {}),
+            "compliance_mandate_mentions": all_market.get("compliance_mandate_mentions", {}),
+            "salary_summary": all_market.get("salary_summary", {}),
+            "top_hiring_companies": all_market.get("top_hiring_companies", [])[:15],
+        },
+        "fortune_1000": {
+            "coverage": f1000.get("coverage", {}),
+            "by_job_family": f1_fam,
+            "cloud_ai_stack_mentions": f1000.get("cloud_ai_stack_mentions", {}),
+            "legacy_enterprise_mentions": f1000.get("legacy_enterprise_mentions", {}),
+            "compliance_mandate_mentions": f1000.get("compliance_mandate_mentions", {}),
+            "salary_summary": f1000.get("salary_summary", {}),
+        },
+        "startup_ats": {
+            "baseline_postings": startup_ref.get("baseline_postings", 3341),
+            "baseline_companies": startup_ref.get("baseline_companies", 389),
+            "wave5_live_postings": startup_ref.get("wave5_live_postings", 21328),
+            "wave5_boards": startup_ref.get("wave5_boards", 346),
+            "expansion_sqlite_sha256": startup_ref.get("expansion_sqlite_sha256", ""),
+            "expansion_sqlite_unmodified": startup_ref.get("expansion_sqlite_unmodified", False),
+        },
+        "profiles": enriched_profiles,
+        "postings": postings,
+    }
+
+
+HTML_TEMPLATE = r"""<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Desk · 3-Way AI Jobs Census &amp; 17-Profile Master Atlas</title>
+<meta name="description" content="Zero-CDN empirical explorer comparing the All-Market AI Jobs Census, Fortune 1000 Live Audit, and Startup ATS Universe across all 17 AI job profiles.">
+<style>
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --surface-2: #efece4;
+  --ink: #16181d;
+  --ink-muted: #525966;
+  --ink-faint: #78808f;
+  --border: #dcd7cc;
+  --border-strong: #bfb8a8;
+  --accent: #0f4c5c;
+  --accent-soft: #e3eff2;
+  --accent-2: #b85028;
+  --accent-2-soft: #f9eae3;
+  --accent-3: #3b5249;
+  --accent-3-soft: #e6efe9;
+  --ok: #1f6f43;
+  --ok-soft: #e4f3ea;
+  --warn: #9a3412;
+  --warn-soft: #fceae3;
+  --shadow: 0 1px 2px rgba(22, 24, 29, 0.05), 0 8px 24px rgba(22, 24, 29, 0.04);
+  --radius: 10px;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #0f1217;
+  --surface: #171b22;
+  --surface-2: #1f252f;
+  --ink: #eceff4;
+  --ink-muted: #a6b0bf;
+  --ink-faint: #768193;
+  --border: #2a313d;
+  --border-strong: #3d4656;
+  --accent: #56b4c9;
+  --accent-soft: #162e36;
+  --accent-2: #e3855d;
+  --accent-2-soft: #332019;
+  --accent-3: #78b79d;
+  --accent-3-soft: #1a2d26;
+  --ok: #5ec287;
+  --ok-soft: #162d20;
+  --warn: #f08a65;
+  --warn-soft: #351d17;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.25);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 22px; }
+
+/* Top Masthead */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 58px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+[data-theme="dark"] .brand-mark { color: #0b1216; }
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  border-left: 1px solid var(--border-strong);
+  padding-left: 10px;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 600;
+}
+.nav-links a { color: var(--ink-muted); }
+.nav-links a:hover { color: var(--ink); text-decoration: none; }
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-mono);
+}
+.theme-btn:hover { border-color: var(--accent); }
+
+/* Hero */
+.hero {
+  padding: 38px 0 28px;
+  border-bottom: 1px solid var(--border);
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+  display: inline-block;
+}
+h1 {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+.lede {
+  margin: 0 0 22px;
+  max-width: 78ch;
+  color: var(--ink-muted);
+  font-size: 16px;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.meta-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 11px;
+}
+
+/* Sections */
+section {
+  padding: 34px 0;
+  border-bottom: 1px solid var(--border);
+}
+.sec-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.sec-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+}
+.sec-note {
+  margin: 4px 0 0;
+  color: var(--ink-muted);
+  font-size: 14px;
+  max-width: 72ch;
+}
+
+/* 3-Way KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+@media (max-width: 920px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.kpi-card.f1000 { border-top-color: var(--accent-2); }
+.kpi-card.startup { border-top-color: var(--accent-3); }
+
+.kpi-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.kpi-title {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+.kpi-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+.kpi-card.f1000 .kpi-tag { background: var(--accent-2-soft); color: var(--accent-2); }
+.kpi-card.startup .kpi-tag { background: var(--accent-3-soft); color: var(--accent-3); }
+
+.kpi-big {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-big-label {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-top: 3px;
+}
+.kpi-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.stat-item .stat-val {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.stat-item .stat-lbl {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+/* Controls & Tabs */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.seg-group {
+  display: inline-flex;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.seg-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+.input, .select {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13.5px;
+  font-family: var(--font-sans);
+}
+.input:focus, .select:focus {
+  outline: 2px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-color: var(--accent);
+}
+.search-grow { flex: 1 1 240px; min-width: 200px; }
+
+/* 17-Profile Atlas Grid */
+.profiles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+.profile-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.profile-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.profile-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.pid-badge {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.profile-card.non-eng .pid-badge {
+  background: var(--accent-2-soft);
+  color: var(--accent-2);
+}
+.track-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+.profile-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.24;
+}
+.profile-summary {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+.profile-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+.metric-chip {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px 8px;
+  color: var(--ink);
+}
+.stack-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.stack-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--ink-muted);
+}
+.profile-details {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+.profile-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink);
+  user-select: none;
+}
+.profile-details p { margin: 7px 0 0; }
+.profile-details strong { color: var(--ink); }
+.profile-foot {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+}
+.comp-text {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 11.5px;
+}
+.jump-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.jump-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Charts Grid */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+@media (max-width: 960px) { .charts-grid { grid-template-columns: 1fr; } }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.panel-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+}
+.panel-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-bottom: 12px;
+}
+.leg-item { display: inline-flex; align-items: center; gap: 6px; }
+.leg-swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+
+.bar-list { display: flex; flex-direction: column; gap: 10px; }
+.bar-row { display: flex; flex-direction: column; gap: 4px; }
+.bar-label-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+}
+.bar-name { font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-val {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.bar-track {
+  height: 9px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.bar-fill.f1000 { background: var(--accent-2); }
+.bar-fill.vert { background: var(--accent-3); }
+
+.dual-tracks { display: flex; flex-direction: column; gap: 3px; }
+.bar-track.slim { height: 7px; }
+
+/* Salary SVG Panel */
+.salary-svg { width: 100%; height: auto; display: block; }
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+@media (max-width: 640px) { .mini-grid { grid-template-columns: 1fr; } }
+.mini-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.mini-box h4 {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+.kv-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  padding: 3px 0;
+  border-bottom: 1px dashed var(--border);
+}
+.kv-row:last-child { border-bottom: none; }
+.kv-num { font-family: var(--font-mono); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Postings Table */
+.table-controls {
+  display: grid;
+  grid-template-columns: 2fr repeat(4, minmax(130px, 1fr)) auto;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+@media (max-width: 1024px) {
+  .table-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .table-controls { grid-template-columns: 1fr; }
+}
+.check-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 7px 11px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.table-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  box-shadow: var(--shadow);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+th, td {
+  text-align: left;
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+th:hover { color: var(--ink); }
+tbody tr:hover { background: color-mix(in srgb, var(--accent-soft) 35%, transparent); }
+.co-name { font-weight: 700; color: var(--ink); }
+.src-tag {
+  display: inline-block;
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-faint);
+}
+.job-link { font-weight: 600; color: var(--accent); }
+.fam-code {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 2px;
+}
+.sal-cell {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.sal-empty { color: var(--ink-faint); font-weight: 400; }
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.btn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Coverage & Negative Evidence Footer */
+.receipt-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 18px;
+}
+@media (max-width: 960px) { .receipt-grid { grid-template-columns: 1fr; } }
+
+.status-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  display: inline-block;
+}
+.status-ok { background: var(--ok-soft); color: var(--ok); }
+.status-err { background: var(--warn-soft); color: var(--warn); }
+
+footer.site-foot {
+  padding: 28px 0 44px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.sha-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  word-break: break-all;
+  background: var(--surface-2);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">SD</span>
+      <span>Signal Desk</span>
+      <span class="brand-sub">AI Jobs Census · 17-Profile Atlas</span>
+    </div>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#overview">3-Way Census</a>
+      <a href="#atlas">17-Profile Atlas</a>
+      <a href="#charts">Market Telemetry</a>
+      <a href="#postings">Live Postings</a>
+      <a href="#coverage">Coverage &amp; Receipts</a>
+      <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle color theme">Theme: Light</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="overview">
+    <div class="eyebrow"><span class="dot"></span> Live Empirical Intelligence · Zero External CDNs</div>
+    <h1>3-Way AI Jobs Census &amp; 17-Profile Master Atlas</h1>
+    <p class="lede">
+      Side-by-side telemetry across the company-agnostic All-Market Open Census, the Fortune 1000 Live ATS Audit,
+      and the Startup ATS Universe — mapped onto all 17 AI career tracks (12 technical engineering families and 5 executive,
+      legal, FinOps, enablement, and cleared public-sector tracks), with every deduplicated live posting searchable below.
+    </p>
+    <div class="hero-meta" id="heroMeta"></div>
+
+    <div class="kpi-grid" style="margin-top:24px" id="kpiGrid"></div>
+  </section>
+
+  <section id="atlas">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Part I &amp; II · Unified Taxonomy</div>
+        <h2>Interactive 17-Profile Master Atlas</h2>
+        <p class="sec-note">
+          Filter between the 12 directly measured Technical &amp; Engineering families (<code>JF01</code>–<code>JF12</code>)
+          and the 5 Non-Engineering, Executive &amp; Public-Sector tracks (<code>NE01</code>–<code>NE05</code>).
+        </p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="seg-group" role="tablist" aria-label="Profile group filter">
+        <button class="seg-btn active" type="button" data-group="all">All 17 Profiles</button>
+        <button class="seg-btn" type="button" data-group="technical">Technical (JF01–JF12)</button>
+        <button class="seg-btn" type="button" data-group="non_engineering">Non-Engineering &amp; Exec (NE01–NE05)</button>
+      </div>
+      <input id="profileSearch" class="input search-grow" type="search" placeholder="Filter profiles by ID, skill, employer, or compliance term (e.g. vLLM, SR 11-7, MCP, NE05)..." aria-label="Search profiles">
+      <span id="profileCount" class="meta-pill" style="font-family:var(--font-mono);font-size:12px">17 / 17 shown</span>
+    </div>
+
+    <div class="profiles-grid" id="profilesGrid"></div>
+  </section>
+
+  <section id="charts">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Empirical Telemetry</div>
+        <h2>Families, Stacks, Verticals &amp; Disclosed USD Compensation</h2>
+        <p class="sec-note">
+          Pure CSS and inline SVG charts generated deterministically from verified SQLite receipts and analytics JSON.
+        </p>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h3 class="panel-title">Job Families Share: Open Market vs. Fortune 1000</h3>
+          <span class="panel-sub">% of AI postings</span>
+        </div>
+        <div class="legend">
+          <span class="leg-item"><span class="leg-swatch" style="background:var(--accent)"></span>All-Market Open Census</span>
+          <span class="leg-item"><span class="leg-swatch" style="background:var(--accent-2)"></span>Fortune 1000 Live Audit</span>
+        </div>
+        <div class="bar-list" id="familyChart"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3 class="panel-title">Cloud &amp; AI Stack Mentions</h3>
+          <span class="panel-sub">Toggle corpus view</span>
+        </div>
+        <div class="seg-group" style="margin-bottom:14px" id="stackSwitch">
+          <button class="seg-btn active" type="button" data-corpus="all_market">All-Market (n=357 JDs)</button>
+          <button class="seg-btn" type="button" data-corpus="fortune_1000">Fortune 1000 (n=80 JDs)</button>
+        </div>
+        <div class="bar-list" id="stackChart"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3 class="panel-title">All-Market Industry Verticals</h3>
+          <span class="panel-sub">Deduplicated AI postings</span>
+        </div>
+        <div class="bar-list" id="verticalChart"></div>
+        <div class="mini-grid" id="enterpriseGovernanceBoxes"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3 class="panel-title">Disclosed USD Base Salary Midpoints</h3>
+          <span class="panel-sub">P25 · Median · P75 (USD)</span>
+        </div>
+        <div id="salarySvgWrap"></div>
+        <div class="mini-grid" id="salaryFamilyBoxes"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="postings">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Verified Corpus Explorer</div>
+        <h2>Live Searchable AI Postings</h2>
+        <p class="sec-note">
+          Every deduplicated live AI role captured in <code>data/all_market_ai_jobs.sqlite</code> with direct source links.
+        </p>
+      </div>
+    </div>
+
+    <div class="table-controls">
+      <input id="jobSearch" class="input" type="search" placeholder="Search company, title, location, or source..." aria-label="Search live postings">
+      <select id="filterFamily" class="select" aria-label="Filter by job family"><option value="">All Job Families</option></select>
+      <select id="filterVertical" class="select" aria-label="Filter by vertical"><option value="">All Verticals</option></select>
+      <select id="filterRegion" class="select" aria-label="Filter by region"><option value="">All Regions</option></select>
+      <select id="filterWorkMode" class="select" aria-label="Filter by work mode"><option value="">All Work Modes</option></select>
+      <label class="check-toggle"><input id="filterSalaryOnly" type="checkbox"> Salary only</label>
+    </div>
+
+    <div class="table-meta">
+      <span id="tableCount">Loading postings...</span>
+      <button id="resetFilters" class="btn" type="button" style="padding:4px 10px;font-size:12px">Reset filters</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-sort="c">Company / Source</th>
+            <th data-sort="t">Role Title</th>
+            <th data-sort="f">Job Family</th>
+            <th data-sort="v">Vertical</th>
+            <th data-sort="r">Region &amp; Mode</th>
+            <th data-sort="md">Disclosed Salary</th>
+          </tr>
+        </thead>
+        <tbody id="jobsTbody"></tbody>
+      </table>
+    </div>
+
+    <div class="pager">
+      <span id="pagerInfo" class="panel-sub"></span>
+      <div style="display:flex;gap:8px">
+        <button id="prevPage" class="btn" type="button">Previous</button>
+        <button id="nextPage" class="btn" type="button">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="coverage">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Auditability &amp; Methodological Honesty</div>
+        <h2>Coverage Receipts &amp; Negative Evidence</h2>
+        <p class="sec-note">
+          Every source probed is logged verbatim — including HTTP 403 anti-bot blocks, unsupported enterprise ATS platforms,
+          and verified zero-AI-role companies. No blocked source is silently omitted.
+        </p>
+      </div>
+    </div>
+
+    <div class="receipt-grid">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Public Source API</th>
+              <th>Status</th>
+              <th>Scanned</th>
+              <th>AI Matched</th>
+              <th>Full JDs</th>
+              <th>Latency</th>
+            </tr>
+          </thead>
+          <tbody id="receiptsTbody"></tbody>
+        </table>
+      </div>
+
+      <div class="panel" id="negativeEvidencePanel"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap site-foot">
+  <div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center">
+    <div>
+      <strong>All-Market AI Jobs Census</strong> · Self-contained static HTML (zero external scripts, stylesheets, or font CDNs).
+    </div>
+    <div id="footerBuildInfo" style="font-family:var(--font-mono);font-size:11.5px"></div>
+  </div>
+</footer>
+
+<script id="atlas-data" type="application/json">__ATLAS_JSON__</script>
+<script>
+(function () {
+  "use strict";
+
+  const DATA = JSON.parse(document.getElementById("atlas-data").textContent);
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function fmtNum(n) {
+    return n == null ? "—" : Number(n).toLocaleString("en-US");
+  }
+
+  function fmtUsd(n) {
+    return n == null ? "—" : "$" + Number(n).toLocaleString("en-US");
+  }
+
+  // Theme toggle
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("themeToggle");
+  function applyTheme(t) {
+    root.setAttribute("data-theme", t);
+    themeBtn.textContent = t === "dark" ? "Theme: Dark" : "Theme: Light";
+    try { localStorage.setItem("signal_desk_theme", t); } catch (_) {}
+  }
+  const savedTheme = (function () {
+    try { return localStorage.getItem("signal_desk_theme"); } catch (_) { return null; }
+  })();
+  if (savedTheme === "dark" || savedTheme === "light") {
+    applyTheme(savedTheme);
+  }
+  themeBtn.addEventListener("click", function () {
+    applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+
+  // Hero meta & 3-Way KPI Cards
+  const amCov = DATA.all_market.coverage;
+  const amSal = DATA.all_market.salary_summary;
+  const f1Cov = DATA.fortune_1000.coverage;
+  const f1Sal = DATA.fortune_1000.salary_summary;
+  const st = DATA.startup_ats;
+
+  document.getElementById("heroMeta").innerHTML = [
+    '<span class="meta-pill">Built: ' + esc(DATA.built_at_utc) + '</span>',
+    '<span class="meta-pill">Open Census: ' + fmtNum(amCov.deduplicated_ai_postings) + ' live AI roles</span>',
+    '<span class="meta-pill">Fortune 1000: ' + fmtNum(f1Cov.total_companies_audited) + ' audited</span>',
+    '<span class="meta-pill">Startup ATS: ' + fmtNum(st.wave5_live_postings) + ' Wave 5 roles</span>',
+    '<span class="meta-pill">17 Canonical Profiles (JF01–JF12 · NE01–NE05)</span>'
+  ].join("");
+
+  document.getElementById("kpiGrid").innerHTML = [
+    '<article class="kpi-card">',
+      '<div class="kpi-header"><span class="kpi-title">All-Market Open Census</span><span class="kpi-tag">8 Public APIs</span></div>',
+      '<div><div class="kpi-big">' + fmtNum(amCov.deduplicated_ai_postings) + '</div><div class="kpi-big-label">Deduplicated live AI postings (100% full JDs)</div></div>',
+      '<div class="kpi-stats">',
+        '<div class="stat-item"><div class="stat-val">' + fmtNum(amCov.unique_companies_hiring_ai) + '</div><div class="stat-lbl">Unique employers</div></div>',
+        '<div class="stat-item"><div class="stat-val">' + esc(amCov.long_tail_company_share_pct) + '%</div><div class="stat-lbl">Single-role long tail</div></div>',
+        '<div class="stat-item"><div class="stat-val">' + fmtUsd(amSal.median_midpoint_usd) + '</div><div class="stat-lbl">Median USD base (n=' + fmtNum(amSal.usd_postings_with_salary) + ')</div></div>',
+        '<div class="stat-item"><div class="stat-val">' + fmtNum(amCov.raw_items_scanned) + '</div><div class="stat-lbl">Raw live jobs scanned</div></div>',
+      '</div>',
+    '</article>',
+
+    '<article class="kpi-card f1000">',
+      '<div class="kpi-header"><span class="kpi-title">Fortune 1000 Live Audit</span><span class="kpi-tag">Enterprise ATS</span></div>',
+      '<div><div class="kpi-big">' + fmtNum(f1Cov.total_ai_postings) + '</div><div class="kpi-big-label">Live AI postings across ' + fmtNum(f1Cov.companies_with_verified_public_ats) + ' verified public ATS boards</div></div>',
+      '<div class="kpi-stats">',
+        '<div class="stat-item"><div class="stat-val">' + fmtNum(f1Cov.total_companies_audited) + '</div><div class="stat-lbl">F1000 companies audited</div></div>',
+        '<div class="stat-item"><div class="stat-val">' + fmtNum(f1Cov.companies_with_ai_postings) + ' / ' + fmtNum(f1Cov.companies_zero_ai_roles) + '</div><div class="stat-lbl">Hiring AI / Verified 0 AI</div></div>',
+        '<div class="stat-item"><div class="stat-val">' + fmtUsd(f1Sal.median_midpoint_usd) + '</div><div class="stat-lbl">Median USD base (n=' + fmtNum(f1Sal.postings_with_salary) + ')</div></div>',
+        '<div class="stat-item"><div class="stat-val">' + fmtNum(f1Cov.postings_with_full_jd) + '</div><div class="stat-lbl">Postings with full JD</div></div>',
+      '</div>',
+    '</article>',
+
+    '<article class="kpi-card startup">',
+      '<div class="kpi-header"><span class="kpi-title">Startup ATS Universe</span><span class="kpi-tag">Ashby · GH · Lever</span></div>',
+      '<div><div class="kpi-big">' + fmtNum(st.wave5_live_postings) + '</div><div class="kpi-big-label">Wave 5 live ATS postings across ' + fmtNum(st.wave5_boards) + ' boards</div></div>',
+      '<div class="kpi-stats">',
+        '<div class="stat-item"><div class="stat-val">' + fmtNum(st.baseline_postings) + '</div><div class="stat-lbl">Baseline canonical roles</div></div>',
+        '<div class="stat-item"><div class="stat-val">' + fmtNum(st.baseline_companies) + '</div><div class="stat-lbl">Baseline startup boards</div></div>',
+        '<div class="stat-item"><div class="stat-val">' + (st.expansion_sqlite_unmodified ? "Verified" : "Baseline") + '</div><div class="stat-lbl">SHA-256 DB integrity</div></div>',
+        '<div class="stat-item"><div class="stat-val">17 Tracks</div><div class="stat-lbl">Unified career taxonomy</div></div>',
+      '</div>',
+    '</article>'
+  ].join("");
+
+  // 17-Profile Atlas
+  let activeProfileGroup = "all";
+  let profileQuery = "";
+
+  function renderProfiles() {
+    const q = profileQuery.trim().toLowerCase();
+    const filtered = DATA.profiles.filter(function (p) {
+      if (activeProfileGroup !== "all" && p.group !== activeProfileGroup) return false;
+      if (!q) return true;
+      const hay = [
+        p.id, p.title, p.summary, p.market_split, p.employers,
+        p.comp, p.interview, p.portfolio, (p.stack || []).join(" ")
+      ].join(" ").toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+
+    document.getElementById("profileCount").textContent = filtered.length + " / " + DATA.profiles.length + " shown";
+    const grid = document.getElementById("profilesGrid");
+    if (!filtered.length) {
+      grid.innerHTML = '<div class="panel" style="grid-column:1/-1;color:var(--ink-muted)">No profiles match that filter.</div>';
+      return;
+    }
+
+    grid.innerHTML = filtered.map(function (p) {
+      const isTech = p.group === "technical";
+      const metricsHtml = isTech
+        ? '<span class="metric-chip">Open Market: ' + fmtNum(p.am_count) + ' (' + esc(p.am_pct) + '%)</span>' +
+          '<span class="metric-chip">Fortune 1000: ' + fmtNum(p.f1_count) + ' (' + esc(p.f1_pct) + '%)</span>'
+        : '<span class="metric-chip">Executive / Governance / Public Track</span>';
+
+      const jumpHtml = (isTech && p.am_count > 0)
+        ? '<button class="jump-btn" type="button" data-jump-family="' + esc(p.family_key) + '">View ' + fmtNum(p.am_count) + ' live jobs &rarr;</button>'
+        : '<span class="track-pill">' + (isTech ? "0 open-market rows" : "Non-ATS / Exec") + '</span>';
+
+      return [
+        '<article class="profile-card ' + (isTech ? "" : "non-eng") + '" id="profile-' + esc(p.id) + '">',
+          '<div class="profile-top">',
+            '<span class="pid-badge">' + esc(p.id) + '</span>',
+            '<span class="track-pill">' + (isTech ? "Technical Engineering" : "Non-Engineering / Exec") + '</span>',
+          '</div>',
+          '<h3 class="profile-title">' + esc(p.title) + '</h3>',
+          '<p class="profile-summary">' + esc(p.summary) + '</p>',
+          '<div class="profile-metrics">' + metricsHtml + '</div>',
+          '<div class="stack-list">' + p.stack.map(function (s) { return '<span class="stack-tag">' + esc(s) + '</span>'; }).join("") + '</div>',
+          '<details class="profile-details">',
+            '<summary>Market split, employers, interview &amp; proof</summary>',
+            '<p><strong>Market Split:</strong> ' + esc(p.market_split) + '</p>',
+            '<p><strong>Employers / Titles:</strong> ' + esc(p.employers) + '</p>',
+            '<p><strong>Interview Loop:</strong> ' + esc(p.interview) + '</p>',
+            '<p><strong>Portfolio Proof:</strong> ' + esc(p.portfolio) + '</p>',
+          '</details>',
+          '<div class="profile-foot">',
+            '<span class="comp-text">' + esc(p.comp) + '</span>',
+            jumpHtml,
+          '</div>',
+        '</article>'
+      ].join("");
+    }).join("");
+  }
+
+  document.querySelectorAll("[data-group]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("[data-group]").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      activeProfileGroup = btn.getAttribute("data-group");
+      renderProfiles();
+    });
+  });
+
+  document.getElementById("profileSearch").addEventListener("input", function (e) {
+    profileQuery = e.target.value;
+    renderProfiles();
+  });
+
+  document.getElementById("profilesGrid").addEventListener("click", function (e) {
+    const btn = e.target.closest("[data-jump-family]");
+    if (!btn) return;
+    const fam = btn.getAttribute("data-jump-family");
+    document.getElementById("filterFamily").value = fam;
+    currentPage = 1;
+    renderJobsTable();
+    document.getElementById("postings").scrollIntoView({ behavior: "smooth" });
+  });
+
+  renderProfiles();
+
+  // Chart 1: Job Families Dual-Bar Comparison
+  (function renderFamilyChart() {
+    const techProfiles = DATA.profiles.filter(function (p) { return p.group === "technical"; });
+    const rows = techProfiles.slice().sort(function (a, b) {
+      return Math.max(b.am_pct || 0, b.f1_pct || 0) - Math.max(a.am_pct || 0, a.f1_pct || 0);
+    });
+    const maxPct = Math.max.apply(null, rows.map(function (r) { return Math.max(r.am_pct || 0, r.f1_pct || 0); }).concat([1]));
+
+    document.getElementById("familyChart").innerHTML = rows.map(function (r) {
+      const amW = Math.max(1.5, ((r.am_pct || 0) / maxPct) * 100);
+      const f1W = (r.f1_pct || 0) > 0 ? Math.max(1.5, ((r.f1_pct || 0) / maxPct) * 100) : 0;
+      return [
+        '<div class="bar-row">',
+          '<div class="bar-label-line">',
+            '<span class="bar-name">' + esc(r.id + " · " + r.title) + '</span>',
+            '<span class="bar-val">Open ' + esc(r.am_pct) + '% (' + fmtNum(r.am_count) + ') · F1000 ' + esc(r.f1_pct) + '% (' + fmtNum(r.f1_count) + ')</span>',
+          '</div>',
+          '<div class="dual-tracks">',
+            '<div class="bar-track slim"><div class="bar-fill" style="width:' + amW.toFixed(1) + '%"></div></div>',
+            '<div class="bar-track slim"><div class="bar-fill f1000" style="width:' + f1W.toFixed(1) + '%"></div></div>',
+          '</div>',
+        '</div>'
+      ].join("");
+    }).join("");
+  })();
+
+  // Chart 2: Cloud & AI Stack Mentions (Toggleable Corpus)
+  function renderStackChart(corpus) {
+    const sourceMap = corpus === "fortune_1000"
+      ? DATA.fortune_1000.cloud_ai_stack_mentions
+      : DATA.all_market.cloud_ai_stack_mentions;
+    const denom = corpus === "fortune_1000"
+      ? Math.max(DATA.fortune_1000.coverage.postings_with_full_jd || 80, 1)
+      : Math.max(DATA.all_market.coverage.postings_with_full_jd || 357, 1);
+    const entries = Object.entries(sourceMap || {}).slice(0, 14);
+    const maxVal = Math.max.apply(null, entries.map(function (kv) { return kv[1]; }).concat([1]));
+    const cls = corpus === "fortune_1000" ? "bar-fill f1000" : "bar-fill";
+
+    document.getElementById("stackChart").innerHTML = entries.map(function (kv) {
+      const pct = ((kv[1] / denom) * 100).toFixed(1);
+      const w = ((kv[1] / maxVal) * 100).toFixed(1);
+      return [
+        '<div class="bar-row">',
+          '<div class="bar-label-line">',
+            '<span class="bar-name">' + esc(kv[0]) + '</span>',
+            '<span class="bar-val">' + fmtNum(kv[1]) + ' (' + pct + '%)</span>',
+          '</div>',
+          '<div class="bar-track"><div class="' + cls + '" style="width:' + w + '%"></div></div>',
+        '</div>'
+      ].join("");
+    }).join("");
+  }
+  renderStackChart("all_market");
+
+  document.querySelectorAll("#stackSwitch .seg-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("#stackSwitch .seg-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      renderStackChart(btn.getAttribute("data-corpus"));
+    });
+  });
+
+  // Chart 3: All-Market Verticals + Legacy/Compliance Summary
+  (function renderVerticals() {
+    const entries = Object.entries(DATA.all_market.by_vertical || {});
+    const total = Math.max(DATA.all_market.coverage.deduplicated_ai_postings || 1, 1);
+    const maxVal = Math.max.apply(null, entries.map(function (kv) { return kv[1]; }).concat([1]));
+
+    document.getElementById("verticalChart").innerHTML = entries.map(function (kv) {
+      const pct = ((kv[1] / total) * 100).toFixed(1);
+      const w = ((kv[1] / maxVal) * 100).toFixed(1);
+      return [
+        '<div class="bar-row">',
+          '<div class="bar-label-line">',
+            '<span class="bar-name">' + esc(kv[0]) + '</span>',
+            '<span class="bar-val">' + fmtNum(kv[1]) + ' (' + pct + '%)</span>',
+          '</div>',
+          '<div class="bar-track"><div class="bar-fill vert" style="width:' + w + '%"></div></div>',
+        '</div>'
+      ].join("");
+    }).join("");
+
+    const legEntries = Object.entries(DATA.all_market.legacy_enterprise_mentions || {}).slice(0, 5);
+    const compEntries = Object.entries(DATA.all_market.compliance_mandate_mentions || {}).slice(0, 5);
+    document.getElementById("enterpriseGovernanceBoxes").innerHTML = [
+      '<div class="mini-box"><h4>Legacy Enterprise Hooks (Open Market)</h4>' +
+        legEntries.map(function (kv) {
+          return '<div class="kv-row"><span>' + esc(kv[0]) + '</span><span class="kv-num">' + fmtNum(kv[1]) + '</span></div>';
+        }).join("") +
+      '</div>',
+      '<div class="mini-box"><h4>Compliance Mandates (Open Market)</h4>' +
+        compEntries.map(function (kv) {
+          return '<div class="kv-row"><span>' + esc(kv[0]) + '</span><span class="kv-num">' + fmtNum(kv[1]) + '</span></div>';
+        }).join("") +
+      '</div>'
+    ].join("");
+  })();
+
+  // Chart 4: Pure SVG Disclosed USD Salary IQR + Family Medians
+  (function renderSalaries() {
+    const maxUsd = 280000;
+    function xPos(val) {
+      return 126 + Math.min(Math.max(val, 0), maxUsd) / maxUsd * 340;
+    }
+    const ticks = [0, 70000, 140000, 210000, 280000];
+    const rows = [
+      {
+        label: "All-Market (n=" + (amSal.usd_postings_with_salary || 0) + ")",
+        p25: amSal.p25_midpoint_usd || 146250,
+        med: amSal.median_midpoint_usd || 185000,
+        p75: amSal.p75_midpoint_usd || 218975,
+        color: "var(--accent)"
+      },
+      {
+        label: "Fortune 1000 (n=" + (f1Sal.postings_with_salary || 0) + ")",
+        p25: f1Sal.p25_midpoint_usd || 169235,
+        med: f1Sal.median_midpoint_usd || 209080,
+        p75: f1Sal.p75_midpoint_usd || 220764,
+        color: "var(--accent-2)"
+      }
+    ];
+
+    const svgLines = [
+      '<svg class="salary-svg" viewBox="0 0 500 148" role="img" aria-label="USD Base Salary IQR comparison">'
+    ];
+    ticks.forEach(function (t) {
+      const x = xPos(t).toFixed(1);
+      svgLines.push('<line x1="' + x + '" y1="16" x2="' + x + '" y2="118" stroke="var(--border)" stroke-dasharray="3 3" />');
+      svgLines.push('<text x="' + x + '" y="136" text-anchor="middle" fill="var(--ink-faint)" font-family="var(--font-mono)" font-size="10">$' + (t / 1000) + 'k</text>');
+    });
+    rows.forEach(function (r, idx) {
+      const y = idx === 0 ? 44 : 92;
+      const x1 = xPos(r.p25).toFixed(1);
+      const xm = xPos(r.med).toFixed(1);
+      const x2 = xPos(r.p75).toFixed(1);
+      const w = Math.max(4, xPos(r.p75) - xPos(r.p25)).toFixed(1);
+      svgLines.push('<text x="4" y="' + (y + 4) + '" fill="var(--ink)" font-family="var(--font-sans)" font-size="11.5" font-weight="700">' + esc(r.label) + '</text>');
+      svgLines.push('<line x1="126" y1="' + y + '" x2="466" y2="' + y + '" stroke="var(--surface-2)" stroke-width="8" stroke-linecap="round" />');
+      svgLines.push('<rect x="' + x1 + '" y="' + (y - 7) + '" width="' + w + '" height="14" rx="4" fill="' + r.color + '" opacity="0.28" />');
+      svgLines.push('<line x1="' + x1 + '" y1="' + (y - 7) + '" x2="' + x1 + '" y2="' + (y + 7) + '" stroke="' + r.color + '" stroke-width="2" />');
+      svgLines.push('<line x1="' + x2 + '" y1="' + (y - 7) + '" x2="' + x2 + '" y2="' + (y + 7) + '" stroke="' + r.color + '" stroke-width="2" />');
+      svgLines.push('<circle cx="' + xm + '" cy="' + y + '" r="5.5" fill="' + r.color + '" />');
+      svgLines.push('<text x="' + xm + '" y="' + (y - 12) + '" text-anchor="middle" fill="' + r.color + '" font-family="var(--font-mono)" font-size="10.5" font-weight="700">' + fmtUsd(r.med) + '</text>');
+    });
+    svgLines.push('</svg>');
+    document.getElementById("salarySvgWrap").innerHTML = svgLines.join("");
+
+    const amFamSal = Object.entries(amSal.by_job_family_median_usd || {}).sort(function (a, b) { return b[1].median_usd - a[1].median_usd; });
+    const f1FamSal = Object.entries(f1Sal.by_job_family_median_usd || {}).sort(function (a, b) { return b[1].median_usd - a[1].median_usd; });
+    document.getElementById("salaryFamilyBoxes").innerHTML = [
+      '<div class="mini-box"><h4>All-Market Median by Family</h4>' +
+        amFamSal.map(function (kv) {
+          const shortName = kv[0].split("·")[0].trim() + " " + (kv[0].split("·")[1] || "").trim().slice(0, 18);
+          return '<div class="kv-row"><span title="' + esc(kv[0]) + '">' + esc(shortName) + ' (n=' + kv[1].count + ')</span><span class="kv-num">' + fmtUsd(kv[1].median_usd) + '</span></div>';
+        }).join("") +
+      '</div>',
+      '<div class="mini-box"><h4>Fortune 1000 Median by Family</h4>' +
+        f1FamSal.map(function (kv) {
+          const shortName = kv[0].split("·")[0].trim() + " " + (kv[0].split("·")[1] || "").trim().slice(0, 18);
+          return '<div class="kv-row"><span title="' + esc(kv[0]) + '">' + esc(shortName) + ' (n=' + kv[1].count + ')</span><span class="kv-num">' + fmtUsd(kv[1].median_usd) + '</span></div>';
+        }).join("") +
+      '</div>'
+    ].join("");
+  })();
+
+  // Live Postings Explorer Table
+  const POSTINGS = DATA.postings || [];
+  let sortKey = "md";
+  let sortDir = -1;
+  let currentPage = 1;
+  const PAGE_SIZE = 35;
+
+  function populateSelect(id, values) {
+    const sel = document.getElementById(id);
+    const uniq = Array.from(new Set(values.filter(Boolean))).sort();
+    uniq.forEach(function (v) {
+      const opt = document.createElement("option");
+      opt.value = v;
+      opt.textContent = v;
+      sel.appendChild(opt);
+    });
+  }
+  populateSelect("filterFamily", POSTINGS.map(function (p) { return p.f; }));
+  populateSelect("filterVertical", POSTINGS.map(function (p) { return p.v; }));
+  populateSelect("filterRegion", POSTINGS.map(function (p) { return p.r; }));
+  populateSelect("filterWorkMode", POSTINGS.map(function (p) { return p.w; }));
+
+  function formatSalaryCell(p) {
+    if (!p.mn || !p.mx) return '<span class="sal-empty">Not disclosed</span>';
+    const cur = (p.cu || "USD").toUpperCase();
+    const sym = cur === "USD" ? "$" : cur === "EUR" ? "€" : cur === "GBP" ? "£" : cur + " ";
+    return sym + fmtNum(p.mn) + " – " + sym + fmtNum(p.mx);
+  }
+
+  function renderJobsTable() {
+    const q = document.getElementById("jobSearch").value.trim().toLowerCase();
+    const fam = document.getElementById("filterFamily").value;
+    const vert = document.getElementById("filterVertical").value;
+    const reg = document.getElementById("filterRegion").value;
+    const wm = document.getElementById("filterWorkMode").value;
+    const salOnly = document.getElementById("filterSalaryOnly").checked;
+
+    const filtered = POSTINGS.filter(function (p) {
+      if (fam && p.f !== fam) return false;
+      if (vert && p.v !== vert) return false;
+      if (reg && p.r !== reg) return false;
+      if (wm && p.w !== wm) return false;
+      if (salOnly && !p.md) return false;
+      if (!q) return true;
+      return (p.c + " " + p.t + " " + p.l + " " + p.s + " " + p.v + " " + p.f).toLowerCase().indexOf(q) !== -1;
+    });
+
+    filtered.sort(function (a, b) {
+      if (sortKey === "md") {
+        const av = a.md || -1;
+        const bv = b.md || -1;
+        if (av !== bv) return (av - bv) * sortDir;
+        return a.c.localeCompare(b.c);
+      }
+      const av = String(a[sortKey] || "").toLowerCase();
+      const bv = String(b[sortKey] || "").toLowerCase();
+      return av.localeCompare(bv) * sortDir;
+    });
+
+    const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+    if (currentPage > totalPages) currentPage = totalPages;
+    const start = (currentPage - 1) * PAGE_SIZE;
+    const slice = filtered.slice(start, start + PAGE_SIZE);
+
+    document.getElementById("tableCount").textContent =
+      "Showing " + fmtNum(slice.length) + " of " + fmtNum(filtered.length) + " matching postings (" + fmtNum(POSTINGS.length) + " total in SQLite)";
+    document.getElementById("pagerInfo").textContent = "Page " + currentPage + " of " + totalPages;
+    document.getElementById("prevPage").disabled = currentPage <= 1;
+    document.getElementById("nextPage").disabled = currentPage >= totalPages;
+
+    const tbody = document.getElementById("jobsTbody");
+    if (!slice.length) {
+      tbody.innerHTML = '<tr><td colspan="6" style="color:var(--ink-muted);padding:20px">No postings match the active filters.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = slice.map(function (p) {
+      const code = (p.f || "").split("·")[0].trim();
+      const rest = ((p.f || "").split("·")[1] || "").trim();
+      const titleHtml = p.u
+        ? '<a class="job-link" href="' + esc(p.u) + '" target="_blank" rel="noopener noreferrer">' + esc(p.t) + '</a>'
+        : '<span>' + esc(p.t) + '</span>';
+      return [
+        '<tr>',
+          '<td><div class="co-name">' + esc(p.c) + '</div><span class="src-tag">' + esc(p.s) + (p.d ? " · " + esc(p.d) : "") + '</span></td>',
+          '<td>' + titleHtml + '<div class="src-tag">' + esc(p.n) + (p.l ? " · " + esc(p.l) : "") + '</div></td>',
+          '<td><span class="fam-code">' + esc(code) + '</span><div class="src-tag">' + esc(rest) + '</div></td>',
+          '<td>' + esc(p.v) + '</td>',
+          '<td><div>' + esc(p.r) + '</div><span class="src-tag">' + esc(p.w) + '</span></td>',
+          '<td class="sal-cell">' + formatSalaryCell(p) + '</td>',
+        '</tr>'
+      ].join("");
+    }).join("");
+  }
+
+  ["jobSearch", "filterFamily", "filterVertical", "filterRegion", "filterWorkMode", "filterSalaryOnly"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", function () {
+      currentPage = 1;
+      renderJobsTable();
+    });
+    document.getElementById(id).addEventListener("change", function () {
+      currentPage = 1;
+      renderJobsTable();
+    });
+  });
+
+  document.getElementById("resetFilters").addEventListener("click", function () {
+    document.getElementById("jobSearch").value = "";
+    document.getElementById("filterFamily").value = "";
+    document.getElementById("filterVertical").value = "";
+    document.getElementById("filterRegion").value = "";
+    document.getElementById("filterWorkMode").value = "";
+    document.getElementById("filterSalaryOnly").checked = false;
+    currentPage = 1;
+    renderJobsTable();
+  });
+
+  document.querySelectorAll("#postings th[data-sort]").forEach(function (th) {
+    th.addEventListener("click", function () {
+      const k = th.getAttribute("data-sort");
+      if (sortKey === k) { sortDir *= -1; } else { sortKey = k; sortDir = k === "md" ? -1 : 1; }
+      currentPage = 1;
+      renderJobsTable();
+    });
+  });
+
+  document.getElementById("prevPage").addEventListener("click", function () {
+    if (currentPage > 1) { currentPage--; renderJobsTable(); }
+  });
+  document.getElementById("nextPage").addEventListener("click", function () {
+    currentPage++;
+    renderJobsTable();
+  });
+
+  renderJobsTable();
+
+  // Coverage Receipts & Negative Evidence
+  const receipts = DATA.all_market.source_receipts || [];
+  document.getElementById("receiptsTbody").innerHTML = receipts.map(function (r) {
+    const ok = r.status === "ok";
+    const statusLabel = ok ? "200 OK" : (r.status + (r.http_status ? " (" + r.http_status + ")" : ""));
+    return [
+      '<tr>',
+        '<td><strong>' + esc(r.source_name) + '</strong></td>',
+        '<td><span class="status-pill ' + (ok ? "status-ok" : "status-err") + '">' + esc(statusLabel) + '</span></td>',
+        '<td style="font-family:var(--font-mono)">' + fmtNum(r.raw_items_scanned) + '</td>',
+        '<td style="font-family:var(--font-mono)">' + fmtNum(r.ai_jobs_matched) + '</td>',
+        '<td style="font-family:var(--font-mono)">' + fmtNum(r.jds_with_text) + '</td>',
+        '<td style="font-family:var(--font-mono)">' + (r.elapsed_ms ? Math.round(r.elapsed_ms) + " ms" : "—") + '</td>',
+      '</tr>'
+    ].join("");
+  }).join("");
+
+  document.getElementById("negativeEvidencePanel").innerHTML = [
+    '<div class="panel-head"><h3 class="panel-title">Negative Evidence Ledger</h3><span class="panel-sub">Honest audit bounds</span></div>',
+    '<div class="kv-row"><span>All-Market Blocked Sources</span><span class="kv-num">' + fmtNum(amCov.sources_blocked_or_error) + ' / ' + fmtNum(amCov.sources_audited) + ' (The Muse HTTP 403)</span></div>',
+    '<div class="kv-row"><span>Fortune 1000 Verified 0 AI Roles</span><span class="kv-num">' + fmtNum(f1Cov.companies_zero_ai_roles) + ' companies</span></div>',
+    '<div class="kv-row"><span>Fortune 1000 Blocked Anti-Bot</span><span class="kv-num">' + fmtNum(f1Cov.companies_blocked_antibot) + ' companies</span></div>',
+    '<div class="kv-row"><span>Fortune 1000 Unsupported ATS</span><span class="kv-num">' + fmtNum(f1Cov.companies_unsupported_ats) + ' companies</span></div>',
+    '<div class="kv-row"><span>Fortune 1000 No Public ATS Found</span><span class="kv-num">' + fmtNum(f1Cov.companies_no_public_ats_found) + ' companies</span></div>',
+    '<p style="margin:14px 0 0;font-size:12.5px;color:var(--ink-muted)">Startup ATS baseline SQLite SHA-256:<br><span class="sha-code">' +
+      esc(st.expansion_sqlite_sha256 || "8a7f48965217673224aeae78ccdd8fce76746f4a915d877748116c3655bc095b") +
+    '</span></p>'
+  ].join("");
+
+  document.getElementById("footerBuildInfo").textContent =
+    "Snapshot: " + (DATA.analytics_generated_at || DATA.built_at_utc).slice(0, 19).replace("T", " ") + " UTC · F1000 mode: " + DATA.f1000_source_mode;
+})();
+</script>
+</body>
+</html>
+"""
+
+
+def build_web_atlas(out_path: Path = OUT_HTML) -> Path:
+    payload = build_payload()
+    raw_json = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    html = HTML_TEMPLATE.replace("__ATLAS_JSON__", raw_json)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(html, encoding="utf-8")
+    print(
+        f"[OK] Wrote {out_path} ({len(html):,} bytes, "
+        f"{len(payload['profiles'])} profiles, {len(payload['postings'])} live postings)"
+    )
+    return out_path
+
+
+if __name__ == "__main__":
+    build_web_atlas()
