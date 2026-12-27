@@ -1986,6 +1986,7 @@ footer.site-foot {
       <a href="#velocity">Velocity &amp; History</a>
       <a href="#postings">Live Postings</a>
       <a href="#coverage">Coverage &amp; Receipts</a>
+      <a href="digest.html">Market Pulse Digest</a>
       <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle color theme">Theme: Light</button>
     </nav>
   </div>
@@ -4145,6 +4146,12 @@ def render_open_data_bar(manifest_path: Path = MANIFEST_PATH) -> str:
         '<span class="dl-info">'
         '<span class="dl-name">feed_manifest.json</span>'
         f'<span class="dl-meta">{man_meta}</span>'
+        "</span></a>"
+        '<a class="dl-card" href="digest.html">'
+        '<span class="dl-badge">DIGEST</span>'
+        '<span class="dl-info">'
+        '<span class="dl-name">Market Pulse Digest</span>'
+        '<span class="dl-meta">2-page print / PDF brief</span>'
         "</span></a>"
         "</div>"
         "</aside>"

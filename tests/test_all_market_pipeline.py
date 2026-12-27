@@ -829,4 +829,134 @@ def test_web_atlas_interview_simulator_rendered_zero_cdn_and_zero_cliches() -> N
         assert banned not in lower, f"Banned cliché found in docs/index.html: {banned}"
 
 
+def test_weekly_digest_files_zero_cdn_print_css_and_atlas_link() -> None:
+    md_path = REPO_ROOT / "reports" / "MARKET_PULSE_DIGEST.md"
+    digest_html_path = REPO_ROOT / "docs" / "digest.html"
+    index_html_path = REPO_ROOT / "docs" / "index.html"
+
+    assert md_path.is_file(), "reports/MARKET_PULSE_DIGEST.md must exist"
+    assert digest_html_path.is_file(), "docs/digest.html must exist"
+    assert index_html_path.is_file(), "docs/index.html must exist"
+
+    md_text = md_path.read_text(encoding="utf-8")
+    digest_html = digest_html_path.read_text(encoding="utf-8")
+    index_html = index_html_path.read_text(encoding="utf-8")
+
+    md_lower = md_text.lower()
+    digest_lower = digest_html.lower()
+
+    # Zero external CDNs
+    assert '<script src="http' not in digest_lower
+    assert '<link href="http' not in digest_lower
+
+    # Print-ready 2-page PDF stylesheet & controls
+    assert "@media print" in digest_html
+    assert "Print / Save as PDF" in digest_html
+    assert 'id="themeToggle"' in digest_html
+    assert 'href="index.html"' in digest_html
+
+    # Key sections & Open Data feed links
+    for heading in (
+        "## Headline KPIs",
+        "## Top 6 AI Job Families",
+        "## Top 8 Cloud, AI & Agent Stacks",
+        "## Top 5 Hiring Verticals",
+        "## Top 15 Live Disclosed-Salary AI Openings",
+    ):
+        assert heading in md_text, f"Missing section {heading} in MARKET_PULSE_DIGEST.md"
+
+    for feed_name in (
+        "all_market_ai_jobs.csv",
+        "all_market_summary.json",
+        "ai_jobs_feed.xml",
+    ):
+        assert feed_name in md_text, f"Missing {feed_name} in MARKET_PULSE_DIGEST.md"
+        assert feed_name in digest_html, f"Missing {feed_name} in docs/digest.html"
+
+    # Atlas links to digest.html
+    assert 'href="digest.html"' in index_html
+    assert "Market Pulse Digest" in index_html
+
+    # Zero banned clichés in both Markdown and HTML digest
+    for banned in ("revolutionary", "paradigm shift", "state-of-the-art", "holistic", "unlocks", "seamless"):
+        assert banned not in md_lower, f"Banned cliché found in MARKET_PULSE_DIGEST.md: {banned}"
+        assert banned not in digest_lower, f"Banned cliché found in docs/digest.html: {banned}"
+
+
+def test_weekly_digest_delta_active_rendering() -> None:
+    sys.path.insert(0, str(REPO_ROOT / "scripts"))
+    from build_weekly_digest import render_digest_html, render_digest_markdown
+
+    analytics = {
+        "generated_at_utc": "2027-01-04T14:00:00+00:00",
+        "coverage": {
+            "sources_audited": 8,
+            "sources_ok": 7,
+            "raw_items_scanned": 4500,
+            "deduplicated_ai_postings": 397,
+            "unique_companies_hiring_ai": 266,
+            "long_tail_company_share_pct": 80.1,
+        },
+        "by_job_family": {"JF03 · Applied AI, RAG & Data Science": 150, "JF04 · Agents & Autonomous Coding": 70},
+        "cloud_ai_stack_mentions": {"Python": 240, "Anthropic / Claude": 100, "AWS / Bedrock": 98},
+        "by_vertical": {"DevTools, Cloud & AI Infra": 60, "Enterprise SaaS & B2B": 45},
+        "salary_summary": {
+            "usd_postings_with_salary": 35,
+            "median_midpoint_usd": 192500,
+            "p25_midpoint_usd": 155000,
+            "p75_midpoint_usd": 225000,
+        },
+    }
+    trends = {
+        "schema": "all_market_ai_jobs.trends.v1",
+        "mode": "delta_computed",
+        "snapshot_count": 2,
+        "latest_date": "2027-01-04",
+        "previous_date": "2026-12-26",
+        "cron_schedule": "Every Monday at 14:00 UTC (cron: 0 14 * * 1)",
+        "deltas": {
+            "postings_delta": 40,
+            "postings_delta_pct": 11.2,
+            "companies_delta": 20,
+            "companies_delta_pct": 8.1,
+            "median_usd_delta": 7500,
+            "fastest_rising_stacks": [
+                {"name": "Anthropic / Claude", "previous": 70, "current": 100, "delta": 30, "delta_pct": 42.9}
+            ],
+            "fastest_rising_families": [],
+            "new_top_companies": [],
+        },
+    }
+    openings = [
+        {
+            "company": "GuardRail Sec",
+            "title": "Staff AI Security Engineer",
+            "job_family": "JF09 · Security, Safety & Model Risk",
+            "region": "United States",
+            "work_mode": "Remote",
+            "salary_min": 240000,
+            "salary_max": 300000,
+            "salary_midpoint": 270000,
+            "url": "https://example.com/jobs/guardrail",
+        }
+    ]
+    md = render_digest_markdown(analytics, trends, openings)
+    html_out = render_digest_html(analytics, trends, openings)
+
+    assert "delta_active" in md
+    assert "+40" in md
+    assert "+20" in md
+    assert "+$7,500" in md
+    assert "Anthropic / Claude" in md
+    assert "GuardRail Sec" in md
+
+    assert "DELTA ACTIVE" in html_out
+    assert "+40" in html_out
+    assert "+20" in html_out
+    assert "+$7,500" in html_out
+    assert "Anthropic / Claude" in html_out
+    assert "https://example.com/jobs/guardrail" in html_out
+
+
+
 
