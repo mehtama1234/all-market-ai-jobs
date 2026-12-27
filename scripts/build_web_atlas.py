@@ -22,6 +22,7 @@ from all_market_ai_jobs.matcher import CATEGORY_WEIGHTS, extract_all_skill_tags
 ANALYTICS_PATH = REPO_ROOT / "data" / "all_market_analytics.json"
 TRENDS_PATH = REPO_ROOT / "data" / "trend_deltas.json"
 DB_PATH = REPO_ROOT / "data" / "all_market_ai_jobs.sqlite"
+MANIFEST_PATH = REPO_ROOT / "docs" / "exports" / "feed_manifest.json"
 F1000_CANDIDATES = [
     Path(r"C:\Users\mehta\.gemini\antigravity\scratch\fortune-1000-ai-jobs\data\fortune1000_analytics.json"),
     REPO_ROOT.parent / "fortune-1000-ai-jobs" / "data" / "fortune1000_analytics.json",
@@ -803,6 +804,97 @@ h2 {
   color: var(--ink-muted);
 }
 
+/* Open Data Downloads Bar */
+.open-data-bar {
+  margin-top: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.open-data-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.open-data-kicker {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  font-weight: 700;
+}
+.open-data-title {
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+.open-data-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+.open-data-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: stretch;
+}
+.dl-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+.dl-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  text-decoration: none;
+}
+.dl-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: var(--accent);
+  color: #fff;
+  letter-spacing: 0.04em;
+}
+[data-theme="dark"] .dl-badge { color: #0b1216; }
+.dl-badge.json { background: var(--accent-2); }
+.dl-badge.sha { background: var(--accent-3); }
+.dl-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.dl-name {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.dl-meta {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
 /* Controls & Tabs */
 .controls {
   display: flex;
@@ -1469,6 +1561,8 @@ footer.site-foot {
     <div class="hero-meta" id="heroMeta"></div>
 
     <div class="kpi-grid" style="margin-top:24px" id="kpiGrid"></div>
+
+    __OPEN_DATA_BAR__
   </section>
 
   <section id="atlas">
@@ -2718,10 +2812,79 @@ footer.site-foot {
 """
 
 
+def _format_bytes(num_bytes: int | None) -> str:
+    if num_bytes is None or num_bytes < 0:
+        return "—"
+    if num_bytes < 1024:
+        return f"{num_bytes} B"
+    if num_bytes < 1024 * 1024:
+        return f"{num_bytes / 1024:.1f} KB"
+    return f"{num_bytes / (1024 * 1024):.2f} MB"
+
+
+def render_open_data_bar(manifest_path: Path = MANIFEST_PATH) -> str:
+    csv_size = "—"
+    csv_rows = 0
+    csv_sha = ""
+    json_size = "—"
+    json_sha = ""
+    manifest_size = "—"
+    manifest_schema = "all_market_ai_jobs.feeds.v1"
+
+    if manifest_path.is_file():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest_schema = str(manifest.get("schema", manifest_schema))
+        manifest_size = _format_bytes(manifest_path.stat().st_size)
+        for entry in manifest.get("files", []):
+            name = entry.get("name", "")
+            if name == "all_market_ai_jobs.csv":
+                csv_size = _format_bytes(entry.get("byte_size"))
+                csv_rows = int(entry.get("row_count") or 0)
+                csv_sha = str(entry.get("sha256", ""))[:12]
+            elif name == "all_market_summary.json":
+                json_size = _format_bytes(entry.get("byte_size"))
+                json_sha = str(entry.get("sha256", ""))[:12]
+
+    rows_label = f"{csv_rows:,} rows" if csv_rows else "live rows"
+    csv_meta = f"{rows_label} · {csv_size}" + (f" · sha256:{csv_sha}" if csv_sha else "")
+    json_meta = f"API summary · {json_size}" + (f" · sha256:{json_sha}" if json_sha else "")
+    man_meta = f"{manifest_schema} · {manifest_size}"
+
+    return (
+        '<aside class="open-data-bar" id="openDataBar" aria-label="Open Data Downloads">'
+        '<div class="open-data-head">'
+        '<span class="open-data-kicker">Open Data Downloads · Schema-Versioned Public Feeds</span>'
+        '<span class="open-data-title">Direct CSV, Compact JSON API &amp; SHA-256 Integrity Manifest</span>'
+        '<span class="open-data-sub">Static GitHub Pages endpoints · zero auth · refreshed every Monday 14:00 UTC</span>'
+        "</div>"
+        '<div class="open-data-links">'
+        '<a class="dl-card" href="exports/all_market_ai_jobs.csv" download>'
+        '<span class="dl-badge">CSV</span>'
+        '<span class="dl-info">'
+        '<span class="dl-name">all_market_ai_jobs.csv</span>'
+        f'<span class="dl-meta">{csv_meta}</span>'
+        "</span></a>"
+        '<a class="dl-card" href="exports/all_market_summary.json">'
+        '<span class="dl-badge json">JSON</span>'
+        '<span class="dl-info">'
+        '<span class="dl-name">all_market_summary.json</span>'
+        f'<span class="dl-meta">{json_meta}</span>'
+        "</span></a>"
+        '<a class="dl-card" href="exports/feed_manifest.json">'
+        '<span class="dl-badge sha">SHA-256</span>'
+        '<span class="dl-info">'
+        '<span class="dl-name">feed_manifest.json</span>'
+        f'<span class="dl-meta">{man_meta}</span>'
+        "</span></a>"
+        "</div>"
+        "</aside>"
+    )
+
+
 def build_web_atlas(out_path: Path = OUT_HTML) -> Path:
     payload = build_payload()
     raw_json = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    html = HTML_TEMPLATE.replace("__ATLAS_JSON__", raw_json)
+    html = HTML_TEMPLATE.replace("__OPEN_DATA_BAR__", render_open_data_bar()).replace("__ATLAS_JSON__", raw_json)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(html, encoding="utf-8")
     print(

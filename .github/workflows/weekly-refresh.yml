@@ -29,6 +29,9 @@ jobs:
       - name: Archive dated snapshot and compute trend deltas
         run: python scripts/record_snapshot.py
 
+      - name: Export public Open Data feeds and SHA-256 manifest
+        run: python scripts/export_public_feeds.py
+
       - name: Rebuild static Web Atlas
         run: python scripts/build_web_atlas.py
 
@@ -36,7 +39,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/all_market_ai_jobs.sqlite data/all_market_analytics.json data/history/ data/trend_deltas.json STATE.json docs/index.html
+          git add data/all_market_ai_jobs.sqlite data/all_market_analytics.json data/history/ data/trend_deltas.json STATE.json docs/exports/ docs/index.html
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else

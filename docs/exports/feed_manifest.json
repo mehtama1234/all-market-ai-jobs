@@ -1,0 +1,47 @@
+{
+  "schema": "all_market_ai_jobs.feeds.v1",
+  "generated_at_utc": "2026-12-26T23:54:00.244353+00:00",
+  "analytics_generated_at_utc": "2026-12-26T18:29:05.026571+00:00",
+  "counts": {
+    "deduplicated_ai_postings": 357,
+    "unique_companies_hiring_ai": 246,
+    "sources_audited": 8,
+    "trend_snapshots": 1
+  },
+  "files": [
+    {
+      "name": "all_market_ai_jobs.csv",
+      "path": "exports/all_market_ai_jobs.csv",
+      "media_type": "text/csv",
+      "description": "All deduplicated live AI job postings across audited open public APIs.",
+      "row_count": 357,
+      "columns": [
+        "source_name",
+        "company_name",
+        "title",
+        "job_family",
+        "seniority",
+        "vertical",
+        "region",
+        "work_mode",
+        "salary_min",
+        "salary_max",
+        "salary_currency",
+        "posted_at",
+        "url"
+      ],
+      "byte_size": 97382,
+      "sha256": "0093ef26143363be0d6ae2eaf9e1fd63c909e6cdf846a87b72cab2ef739674a8"
+    },
+    {
+      "name": "all_market_summary.json",
+      "path": "exports/all_market_summary.json",
+      "media_type": "application/json",
+      "description": "Compact API summary covering coverage, source receipts, job families, stacks, verticals, salaries, and trend deltas.",
+      "row_count": 357,
+      "schema": "all_market_ai_jobs.summary.v1",
+      "byte_size": 9980,
+      "sha256": "4378755f7c8bc69796633b356c2c0209d92ca5ab14fb6ade4d3438d8a5985f1e"
+    }
+  ]
+}

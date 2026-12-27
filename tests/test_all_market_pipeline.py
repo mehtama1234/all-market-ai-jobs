@@ -1,6 +1,8 @@
 """Unit and integrity tests for the All-Market AI Jobs Census pipeline."""
 from __future__ import annotations
 
+import csv
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -448,3 +450,78 @@ def test_match_skills_against_corpus_salary_fallback_and_compliance_resume() -> 
     assert res["estimated_usd_band"]["source"] == "top_family_median_fallback"
     assert res["estimated_usd_band"]["median"] == 210000
     assert res["estimated_usd_band"]["p25"] < 210000 < res["estimated_usd_band"]["p75"]
+
+
+def test_public_open_data_feeds_integrity_and_web_links() -> None:
+    exports_dir = REPO_ROOT / "docs" / "exports"
+    csv_path = exports_dir / "all_market_ai_jobs.csv"
+    summary_path = exports_dir / "all_market_summary.json"
+    manifest_path = exports_dir / "feed_manifest.json"
+    analytics_path = REPO_ROOT / "data" / "all_market_analytics.json"
+    html_path = REPO_ROOT / "docs" / "index.html"
+
+    assert csv_path.is_file(), "docs/exports/all_market_ai_jobs.csv must exist"
+    assert summary_path.is_file(), "docs/exports/all_market_summary.json must exist"
+    assert manifest_path.is_file(), "docs/exports/feed_manifest.json must exist"
+
+    analytics = json.loads(analytics_path.read_text(encoding="utf-8"))
+    expected_rows = int(analytics["coverage"]["deduplicated_ai_postings"])
+
+    with csv_path.open("r", encoding="utf-8", newline="") as fh:
+        reader = csv.DictReader(fh)
+        assert reader.fieldnames == [
+            "source_name",
+            "company_name",
+            "title",
+            "job_family",
+            "seniority",
+            "vertical",
+            "region",
+            "work_mode",
+            "salary_min",
+            "salary_max",
+            "salary_currency",
+            "posted_at",
+            "url",
+        ]
+        csv_rows = list(reader)
+    assert len(csv_rows) == expected_rows
+
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    assert summary["schema"] == "all_market_ai_jobs.summary.v1"
+    for key in (
+        "coverage",
+        "source_receipts",
+        "by_job_family",
+        "cloud_ai_stack_mentions",
+        "by_vertical",
+        "salary_summary",
+        "trend_deltas",
+    ):
+        assert key in summary, f"Missing {key} in all_market_summary.json"
+    assert summary["coverage"]["deduplicated_ai_postings"] == expected_rows
+
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    assert manifest["schema"] == "all_market_ai_jobs.feeds.v1"
+    assert manifest["counts"]["deduplicated_ai_postings"] == expected_rows
+    entries = {item["name"]: item for item in manifest["files"]}
+    assert set(entries.keys()) == {"all_market_ai_jobs.csv", "all_market_summary.json"}
+
+    for name, item in entries.items():
+        target = exports_dir / name
+        assert target.is_file()
+        raw_bytes = target.read_bytes()
+        assert item["byte_size"] == len(raw_bytes)
+        actual_sha = hashlib.sha256(raw_bytes).hexdigest()
+        assert item["sha256"] == actual_sha
+        assert item["row_count"] == expected_rows
+
+    html = html_path.read_text(encoding="utf-8")
+    lower = html.lower()
+    assert '<script src="http' not in lower
+    assert '<link href="http' not in lower
+    assert "Open Data Downloads" in html
+    assert 'href="exports/all_market_ai_jobs.csv"' in html
+    assert 'href="exports/all_market_summary.json"' in html
+    assert 'href="exports/feed_manifest.json"' in html
+
