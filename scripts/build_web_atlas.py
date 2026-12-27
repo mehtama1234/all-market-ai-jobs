@@ -12,6 +12,12 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
+from all_market_ai_jobs.comp import (
+    FORTUNE_1000_REFERENCE,
+    NEGOTIATION_LEVERS_BY_FAMILY,
+    OPEN_MARKET_FAMILY_CALIBRATION,
+    SENIORITY_MULTIPLIERS,
+)
 from all_market_ai_jobs.extractor import (
     CLOUD_AI_PATTERNS,
     COMPLIANCE_PATTERNS,
@@ -488,6 +494,12 @@ def build_payload() -> dict[str, Any]:
         "profiles": enriched_profiles,
         "postings": postings,
         "matcher_catalog": matcher_catalog,
+        "comp_engine": {
+            "fortune_1000_reference": FORTUNE_1000_REFERENCE,
+            "open_market_family_calibration": OPEN_MARKET_FAMILY_CALIBRATION,
+            "seniority_multipliers": SENIORITY_MULTIPLIERS,
+            "negotiation_levers": NEGOTIATION_LEVERS_BY_FAMILY,
+        },
         "trends": trends_data,
     }
 
@@ -1465,6 +1477,143 @@ h2 {
   margin: 1px 3px 1px 0;
 }
 
+/* Offer & Compensation Benchmark Calculator */
+.comp-controls {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.15fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+@media (max-width: 960px) { .comp-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .comp-controls { grid-template-columns: 1fr; } }
+.comp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.comp-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+.comp-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+@media (max-width: 960px) { .comp-grid { grid-template-columns: 1fr; } }
+.pct-meter-wrap {
+  margin: 14px 0 10px;
+  padding: 14px 14px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.pct-meter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.pct-score {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.pct-track {
+  position: relative;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--warn-soft) 0%, var(--accent-soft) 50%, var(--ok-soft) 100%);
+  border: 1px solid var(--border-strong);
+  margin: 10px 0 8px;
+}
+.pct-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  opacity: 0.35;
+}
+.pct-tick {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  background: var(--border-strong);
+}
+.pct-pin {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  border: 2px solid var(--surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  transform: translate(-50%, -50%);
+}
+.pct-scale {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+.verdict-pill {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+.verdict-top { background: var(--ok-soft); color: var(--ok); }
+.verdict-mid { background: var(--accent-soft); color: var(--accent); }
+.verdict-low { background: var(--warn-soft); color: var(--warn); }
+.lever-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lever-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.lever-title {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.lever-signal {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-bottom: 5px;
+}
+.lever-rationale {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
 /* Postings Table */
 .table-controls {
   display: grid;
@@ -1631,6 +1780,7 @@ footer.site-foot {
       <a href="#atlas">17-Profile Atlas</a>
       <a href="#compare">Track Comparator</a>
       <a href="#matcher">Skill Matcher</a>
+      <a href="#comp">Offer Benchmark</a>
       <a href="#charts">Market Telemetry</a>
       <a href="#velocity">Velocity &amp; History</a>
       <a href="#postings">Live Postings</a>
@@ -1793,6 +1943,97 @@ footer.site-foot {
             </tr>
           </thead>
           <tbody id="matcherJobsTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="comp">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Deterministic Offer &amp; Band Calculator</div>
+        <h2>Offer &amp; Compensation Benchmark Calculator</h2>
+        <p class="sec-note">
+          Benchmark any base salary offer against verified Open Market USD disclosures and the Fortune 1000 reference
+          corpus (<code>$209,080</code> median; <code>$246,150</code> for <code>JF05</code>). Runs 100% locally in your browser.
+        </p>
+      </div>
+      <span id="compBasisPill" class="meta-pill" style="font-family:var(--font-mono);font-size:12px">Calibrated from corpus</span>
+    </div>
+
+    <div class="comp-controls">
+      <div class="comp-field">
+        <label class="comp-label" for="compFamily">AI Career Track</label>
+        <select id="compFamily" class="select" aria-label="Select AI career track"></select>
+      </div>
+      <div class="comp-field">
+        <label class="comp-label" for="compSeniority">Seniority Tier</label>
+        <select id="compSeniority" class="select" aria-label="Select seniority tier">
+          <option value="Intern / Entry">Intern / Entry (0.72x)</option>
+          <option value="Mid / IC">Mid / IC (0.90x)</option>
+          <option value="Senior" selected>Senior (1.00x)</option>
+          <option value="Staff / Principal / Lead">Staff / Principal / Lead (1.18x)</option>
+          <option value="Exec / VP / Director">Exec / VP / Director (1.38x)</option>
+        </select>
+      </div>
+      <div class="comp-field">
+        <label class="comp-label" for="compMarket">Market Tier</label>
+        <select id="compMarket" class="select" aria-label="Select market tier">
+          <option value="Open Market" selected>Open Market</option>
+          <option value="Fortune 1000">Fortune 1000</option>
+        </select>
+      </div>
+      <div class="comp-field">
+        <label class="comp-label" for="compOffer">Base Offer USD (Optional)</label>
+        <input id="compOffer" class="input" type="number" min="30000" max="950000" step="5000" value="220000" placeholder="e.g. 220000" aria-label="Base salary offer in USD">
+      </div>
+    </div>
+
+    <div class="preset-row" id="compPresets" style="margin-bottom:16px">
+      <button class="preset-btn" type="button" data-offer="165000">Offer: $165k</button>
+      <button class="preset-btn" type="button" data-offer="220000">Offer: $220k</button>
+      <button class="preset-btn" type="button" data-offer="275000">Offer: $275k</button>
+      <button class="preset-btn" type="button" data-offer="325000">Offer: $325k</button>
+      <button class="preset-btn" type="button" data-offer="">Band Only (No Offer)</button>
+    </div>
+
+    <div class="comp-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h3 class="panel-title">Target USD Base Band &amp; Offer Percentile</h3>
+          <span class="panel-sub" id="compTrackMeta">JF09 · Senior · Open Market</span>
+        </div>
+        <div class="band-row" id="compBandCards"></div>
+        <div class="pct-meter-wrap" id="compPercentileBox"></div>
+        <p id="compBasisNote" style="margin:8px 0 0;font-size:12px;color:var(--ink-muted)"></p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3 class="panel-title">Data-Backed Negotiation Levers</h3>
+          <span class="panel-sub">Top 3 stack &amp; compliance signals</span>
+        </div>
+        <div class="lever-list" id="compLeversList"></div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <div class="panel-head">
+        <h3 class="panel-title">Comparable Live USD-Disclosed Postings</h3>
+        <span class="panel-sub" id="compComparablesSub">Up to 6 real USD postings</span>
+      </div>
+      <div class="table-wrap" style="box-shadow:none">
+        <table>
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Role Title</th>
+              <th>Track &amp; Seniority</th>
+              <th>Match Basis</th>
+              <th>Disclosed USD Range</th>
+            </tr>
+          </thead>
+          <tbody id="compComparablesTbody"></tbody>
         </table>
       </div>
     </div>
@@ -2697,6 +2938,274 @@ footer.site-foot {
   })();
 
   // Chart 4: Pure SVG Disclosed USD Salary IQR + Family Medians
+  // Offer & Compensation Benchmark Calculator (#comp)
+  (function initCompBenchmark() {
+    const ENGINE = DATA.comp_engine || {};
+    const F1000_REF = ENGINE.fortune_1000_reference || {};
+    const OM_CAL = ENGINE.open_market_family_calibration || {};
+    const SEN_MULT = ENGINE.seniority_multipliers || {
+      "Intern / Entry": 0.72,
+      "Mid / IC": 0.90,
+      "Senior": 1.00,
+      "Staff / Principal / Lead": 1.18,
+      "Exec / VP / Director": 1.38
+    };
+    const LEVERS_MAP = ENGINE.negotiation_levers || {};
+    const POSTINGS_LIST = DATA.postings || [];
+    const AM_SAL = DATA.all_market.salary_summary || {};
+
+    const selFam = document.getElementById("compFamily");
+    const selSen = document.getElementById("compSeniority");
+    const selMkt = document.getElementById("compMarket");
+    const inpOffer = document.getElementById("compOffer");
+
+    (DATA.profiles || []).forEach(function (p) {
+      const opt = document.createElement("option");
+      opt.value = p.id;
+      opt.textContent = p.id + " · " + p.title;
+      if (p.id === "JF09") opt.selected = true;
+      selFam.appendChild(opt);
+    });
+
+    const usdRecords = POSTINGS_LIST.filter(function (p) {
+      const cur = String(p.cu || "USD").trim().toUpperCase();
+      return p.mn && p.mx && (cur === "" || cur === "USD") && p.mn >= 25000 && p.mx <= 950000 && p.mn <= p.mx;
+    }).map(function (p) {
+      const famId = String(p.f || "JF03").split("·")[0].trim().toUpperCase();
+      return {
+        company: p.c || "",
+        title: p.t || "",
+        job_family: p.f || "",
+        family_id: famId,
+        seniority: p.n || "Mid / IC",
+        region: p.r || "",
+        salary_min_usd: Number(p.mn),
+        salary_max_usd: Number(p.mx),
+        salary_midpoint_usd: Math.floor((Number(p.mn) + Number(p.mx)) / 2),
+        url: p.u || ""
+      };
+    });
+
+    function round500(val) {
+      return Math.round(val / 500) * 500;
+    }
+
+    function lookupFamilyMedian(table, famId) {
+      if (!table) return { med: null, cnt: 0 };
+      const entries = Object.entries(table);
+      for (let i = 0; i < entries.length; i++) {
+        if (entries[i][0].toUpperCase().indexOf(famId) === 0 && entries[i][1] && entries[i][1].median_usd) {
+          return { med: Number(entries[i][1].median_usd), cnt: Number(entries[i][1].count || 0) };
+        }
+      }
+      return { med: null, cnt: 0 };
+    }
+
+    function quantilesSorted(sorted) {
+      const n = sorted.length;
+      function at(q) {
+        const pos = (n - 1) * q;
+        const base = Math.floor(pos);
+        const rest = pos - base;
+        if (sorted[base + 1] !== undefined) {
+          return Math.round(sorted[base] + rest * (sorted[base + 1] - sorted[base]));
+        }
+        return Math.round(sorted[base]);
+      }
+      return { p25: at(0.25), med: at(0.5), p75: at(0.75) };
+    }
+
+    function computePercentile(offer, p25, med, p75) {
+      const loSpan = Math.max(med - p25, 5000);
+      const hiSpan = Math.max(p75 - med, 5000);
+      const p05 = Math.max(25000, p25 - Math.round(loSpan * 1.25));
+      const p95 = p75 + Math.round(hiSpan * 1.25);
+      let pct = 50;
+      if (offer <= p05) {
+        const floor = Math.max(15000, Math.floor(p05 * 0.65));
+        pct = offer <= floor ? 0 : 5 * (offer - floor) / Math.max(p05 - floor, 1);
+      } else if (offer <= p25) {
+        pct = 5 + 20 * (offer - p05) / Math.max(p25 - p05, 1);
+      } else if (offer <= med) {
+        pct = 25 + 25 * (offer - p25) / Math.max(med - p25, 1);
+      } else if (offer <= p75) {
+        pct = 50 + 25 * (offer - med) / Math.max(p75 - med, 1);
+      } else if (offer <= p95) {
+        pct = 75 + 20 * (offer - p75) / Math.max(p95 - p75, 1);
+      } else {
+        const ceil = p95 + Math.round(hiSpan);
+        pct = offer >= ceil ? 100 : 95 + 5 * (offer - p95) / Math.max(ceil - p95, 1);
+      }
+      return Math.max(0, Math.min(100, Math.round(pct)));
+    }
+
+    function renderComp() {
+      const famId = selFam.value || "JF09";
+      const sen = selSen.value || "Senior";
+      const tier = selMkt.value || "Open Market";
+      const mult = Number(SEN_MULT[sen] || 1.0);
+      const rawOffer = String(inpOffer.value || "").trim();
+      const offerUsd = rawOffer && !isNaN(Number(rawOffer)) && Number(rawOffer) > 0 ? Math.round(Number(rawOffer)) : null;
+
+      const amOverallMed = Number(AM_SAL.median_midpoint_usd || 185000);
+      const amOverallP25 = Number(AM_SAL.p25_midpoint_usd || 146250);
+      const amOverallP75 = Number(AM_SAL.p75_midpoint_usd || 218975);
+      const f1OverallMed = Number(F1000_REF.median_midpoint_usd || 209080);
+      const f1OverallP25 = Number(F1000_REF.p25_midpoint_usd || 169235);
+      const f1OverallP75 = Number(F1000_REF.p75_midpoint_usd || 220764);
+      const f1Ratio = f1OverallMed / Math.max(amOverallMed, 1);
+
+      const sameFam = usdRecords.filter(function (r) { return r.family_id === famId; });
+      const exactSlice = sameFam.filter(function (r) { return r.seniority === sen; });
+
+      let p25, med, p75, basis, basisNote;
+      if (tier === "Open Market" && exactSlice.length >= 4) {
+        const mids = exactSlice.map(function (r) { return r.salary_midpoint_usd; }).sort(function (a, b) { return a - b; });
+        const q = quantilesSorted(mids);
+        p25 = q.p25 >= q.med ? Math.round(q.med * 0.88) : q.p25;
+        med = q.med;
+        p75 = q.p75 <= q.med ? Math.round(q.med * 1.12) : q.p75;
+        basis = "observed_slice";
+        basisNote = "Observed directly from " + exactSlice.length + " USD-disclosed Open Market postings for " + famId + " (" + sen + ").";
+      } else {
+        let refMed, refSource, lowRatio, highRatio;
+        if (tier === "Fortune 1000") {
+          const hit = lookupFamilyMedian(F1000_REF.by_job_family_median_usd, famId);
+          if (hit.med !== null) {
+            refMed = hit.med;
+            refSource = "Fortune 1000 " + famId + " observed median (" + fmtUsd(refMed) + ", n=" + hit.cnt + ")";
+          } else {
+            const amHit = lookupFamilyMedian(AM_SAL.by_job_family_median_usd, famId);
+            const baseOpen = amHit.med || OM_CAL[famId] || amOverallMed;
+            refMed = round500(baseOpen * f1Ratio);
+            refSource = "Fortune 1000 corpus median (" + fmtUsd(f1OverallMed) + ", " + f1Ratio.toFixed(2) + "x Open Market) calibrated for " + famId;
+          }
+          lowRatio = Math.max(0.80, Math.min(0.88, f1OverallP25 / Math.max(f1OverallMed, 1)));
+          highRatio = Math.max(1.12, Math.min(1.22, f1OverallP75 / Math.max(f1OverallMed, 1)));
+        } else {
+          const amHit = lookupFamilyMedian(AM_SAL.by_job_family_median_usd, famId);
+          if (amHit.med !== null) {
+            refMed = amHit.med;
+            refSource = "Open Market " + famId + " observed median (" + fmtUsd(refMed) + ", n=" + Math.max(amHit.cnt, sameFam.length) + ")";
+          } else if (sameFam.length) {
+            const smids = sameFam.map(function (r) { return r.salary_midpoint_usd; }).sort(function (a, b) { return a - b; });
+            refMed = quantilesSorted(smids).med;
+            refSource = "Open Market " + famId + " live USD postings median (" + fmtUsd(refMed) + ", n=" + sameFam.length + ")";
+          } else {
+            refMed = OM_CAL[famId] || amOverallMed;
+            refSource = "Open Market corpus calibration (overall median " + fmtUsd(amOverallMed) + ", n=" + (AM_SAL.usd_postings_with_salary || usdRecords.length) + ")";
+          }
+          lowRatio = Math.max(0.78, Math.min(0.88, amOverallP25 / Math.max(amOverallMed, 1)));
+          highRatio = Math.max(1.12, Math.min(1.24, amOverallP75 / Math.max(amOverallMed, 1)));
+        }
+        med = round500(refMed * mult);
+        p25 = round500(med * lowRatio);
+        p75 = round500(med * highRatio);
+        if (p25 >= med) p25 = med - 10000;
+        if (p75 <= med) p75 = med + 10000;
+        basis = "calibrated_from_corpus";
+        basisNote = "Calibrated from " + refSource + " adjusted for " + sen + " (" + mult.toFixed(2) + "x).";
+      }
+
+      document.getElementById("compBasisPill").textContent = basis === "observed_slice" ? "Basis: Observed Slice" : "Basis: Calibrated from Corpus";
+      document.getElementById("compTrackMeta").textContent = famId + " · " + sen + " · " + tier;
+      document.getElementById("compBasisNote").textContent = basisNote;
+
+      document.getElementById("compBandCards").innerHTML = [
+        '<div class="band-box"><div class="band-lbl">P25 Base</div><div class="band-num">' + fmtUsd(p25) + '</div></div>',
+        '<div class="band-box med"><div class="band-lbl">Target Median</div><div class="band-num">' + fmtUsd(med) + '</div></div>',
+        '<div class="band-box"><div class="band-lbl">P75 Base</div><div class="band-num">' + fmtUsd(p75) + '</div></div>'
+      ].join("");
+
+      const pctBox = document.getElementById("compPercentileBox");
+      if (offerUsd !== null) {
+        const pct = computePercentile(offerUsd, p25, med, p75);
+        let verdict = "Top Quartile (Above P75)";
+        let vClass = "verdict-top";
+        if (offerUsd < p25) { verdict = "Below P25"; vClass = "verdict-low"; }
+        else if (offerUsd < med) { verdict = "P25–Median"; vClass = "verdict-mid"; }
+        else if (offerUsd <= p75) { verdict = "Median–P75"; vClass = "verdict-mid"; }
+        const delta = offerUsd - med;
+        const deltaPct = ((100 * delta) / Math.max(med, 1)).toFixed(1);
+        const sign = delta >= 0 ? "+" : "-";
+        pctBox.innerHTML = [
+          '<div class="pct-meter-head">',
+            '<div><span class="pct-score">P' + pct + '</span> <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted)">/ 100 · Offer ' + fmtUsd(offerUsd) + ' (' + sign + fmtUsd(Math.abs(delta)) + ' / ' + (delta >= 0 ? "+" : "") + deltaPct + '% vs. median)</span></div>',
+            '<span class="verdict-pill ' + vClass + '">' + esc(verdict) + '</span>',
+          '</div>',
+          '<div class="pct-track" role="img" aria-label="Offer percentile bar at P' + pct + '">',
+            '<div class="pct-fill" style="width:' + pct + '%"></div>',
+            '<div class="pct-tick" style="left:25%" title="P25"></div>',
+            '<div class="pct-tick" style="left:50%" title="Median"></div>',
+            '<div class="pct-tick" style="left:75%" title="P75"></div>',
+            '<div class="pct-pin" style="left:' + pct + '%"></div>',
+          '</div>',
+          '<div class="pct-scale"><span>P0</span><span>P25 (' + fmtUsd(p25) + ')</span><span>P50 (' + fmtUsd(med) + ')</span><span>P75 (' + fmtUsd(p75) + ')</span><span>P100</span></div>'
+        ].join("");
+      } else {
+        pctBox.innerHTML = '<div style="font-size:13px;color:var(--ink-muted)">Enter a base salary offer in USD above to calculate your live offer percentile (0–100) and quartile verdict.</div>';
+      }
+
+      const levers = LEVERS_MAP[famId] || LEVERS_MAP.JF03 || [];
+      document.getElementById("compLeversList").innerHTML = levers.map(function (lv, idx) {
+        return '<div class="lever-card">' +
+          '<div class="lever-title">' + (idx + 1) + '. ' + esc(lv.title) + '</div>' +
+          '<span class="lever-signal">' + esc(lv.signal) + '</span>' +
+          '<p class="lever-rationale">' + esc(lv.rationale) + '</p>' +
+        '</div>';
+      }).join("");
+
+      const sameSorted = sameFam.slice().sort(function (a, b) {
+        return ((a.seniority === sen ? 0 : 1) - (b.seniority === sen ? 0 : 1)) ||
+          (Math.abs(a.salary_midpoint_usd - med) - Math.abs(b.salary_midpoint_usd - med)) ||
+          a.company.localeCompare(b.company);
+      });
+      const otherSorted = usdRecords.filter(function (r) { return r.family_id !== famId; }).sort(function (a, b) {
+        return (Math.abs(a.salary_midpoint_usd - med) - Math.abs(b.salary_midpoint_usd - med)) ||
+          ((a.seniority === sen ? 0 : 1) - (b.seniority === sen ? 0 : 1)) ||
+          a.company.localeCompare(b.company);
+      });
+      const comparables = sameSorted.slice(0, 6).map(function (r) { return Object.assign({ match_type: "same_family" }, r); });
+      if (comparables.length < 6) {
+        otherSorted.slice(0, 6 - comparables.length).forEach(function (r) {
+          comparables.push(Object.assign({ match_type: "closest_band" }, r));
+        });
+      }
+
+      const sameCount = comparables.filter(function (c) { return c.match_type === "same_family"; }).length;
+      document.getElementById("compComparablesSub").textContent =
+        comparables.length + " live USD postings (" + sameCount + " exact family · " + (comparables.length - sameCount) + " closest band)";
+
+      document.getElementById("compComparablesTbody").innerHTML = comparables.map(function (j) {
+        const titleHtml = j.url
+          ? '<a class="job-link" href="' + esc(j.url) + '" target="_blank" rel="noopener noreferrer">' + esc(j.title) + '</a>'
+          : esc(j.title);
+        const matchPill = j.match_type === "same_family"
+          ? '<span class="match-pill-ok">Exact family</span>'
+          : '<span class="fam-code">Closest band</span>';
+        return '<tr>' +
+          '<td><div class="co-name">' + esc(j.company) + '</div><span class="src-tag">' + esc(j.region) + '</span></td>' +
+          '<td>' + titleHtml + '</td>' +
+          '<td><span class="fam-code">' + esc(j.family_id) + '</span> <span class="src-tag">' + esc(j.seniority) + '</span></td>' +
+          '<td>' + matchPill + '</td>' +
+          '<td class="sal-cell">' + fmtUsd(j.salary_min_usd) + ' – ' + fmtUsd(j.salary_max_usd) + '<div class="src-tag">mid ' + fmtUsd(j.salary_midpoint_usd) + '</div></td>' +
+        '</tr>';
+      }).join("");
+    }
+
+    selFam.addEventListener("change", renderComp);
+    selSen.addEventListener("change", renderComp);
+    selMkt.addEventListener("change", renderComp);
+    inpOffer.addEventListener("input", renderComp);
+    document.getElementById("compPresets").addEventListener("click", function (ev) {
+      const btn = ev.target.closest("button[data-offer]");
+      if (!btn) return;
+      inpOffer.value = btn.getAttribute("data-offer") || "";
+      renderComp();
+    });
+    renderComp();
+  })();
+
   (function renderSalaries() {
     const maxUsd = 280000;
     function xPos(val) {

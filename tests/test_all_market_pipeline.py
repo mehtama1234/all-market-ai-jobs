@@ -11,6 +11,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
+from all_market_ai_jobs.comp import benchmark_compensation
 from all_market_ai_jobs.db import AllMarketJobsDB, compute_posting_hash, normalize_company
 from all_market_ai_jobs.extractor import (
     analyze_posting,
@@ -559,4 +560,166 @@ def test_public_open_data_feeds_integrity_and_web_links() -> None:
     assert 'href="exports/ai_jobs_feed.xml"' in html
     assert 'href="exports/feed_manifest.json"' in html
     assert 'id="compare"' in html
+
+
+def test_benchmark_compensation_open_market_fortune1000_and_verdicts() -> None:
+    postings = [
+        {
+            "company_name": "GuardRail Sec",
+            "title": "Senior AI Security Engineer",
+            "job_family": "JF09 · Security, Safety & Model Risk",
+            "seniority": "Senior",
+            "region": "United States",
+            "salary_min": 210000,
+            "salary_max": 260000,
+            "salary_currency": "USD",
+            "url": "https://example.com/jf09-1",
+        },
+        {
+            "company_name": "ShieldAI Ops",
+            "title": "AI Red Team Engineer",
+            "job_family": "JF09 · Security, Safety & Model Risk",
+            "seniority": "Mid / IC",
+            "region": "United States",
+            "salary_min": 180000,
+            "salary_max": 220000,
+            "salary_currency": "USD",
+            "url": "https://example.com/jf09-2",
+        },
+        {
+            "company_name": "AlphaRAG",
+            "title": "Senior Applied AI Engineer",
+            "job_family": "JF03 · Applied AI, RAG & Data Science",
+            "seniority": "Senior",
+            "region": "United States",
+            "salary_min": 160000,
+            "salary_max": 180000,
+            "salary_currency": "USD",
+            "url": "https://example.com/jf03-1",
+        },
+        {
+            "company_name": "BetaRAG",
+            "title": "Senior ML Engineer",
+            "job_family": "JF03 · Applied AI, RAG & Data Science",
+            "seniority": "Senior",
+            "region": "United States",
+            "salary_min": 180000,
+            "salary_max": 200000,
+            "salary_currency": "USD",
+            "url": "https://example.com/jf03-2",
+        },
+        {
+            "company_name": "GammaRAG",
+            "title": "Senior Data Scientist",
+            "job_family": "JF03 · Applied AI, RAG & Data Science",
+            "seniority": "Senior",
+            "region": "United States",
+            "salary_min": 200000,
+            "salary_max": 220000,
+            "salary_currency": "USD",
+            "url": "https://example.com/jf03-3",
+        },
+        {
+            "company_name": "DeltaRAG",
+            "title": "Senior GenAI Engineer",
+            "job_family": "JF03 · Applied AI, RAG & Data Science",
+            "seniority": "Senior",
+            "region": "United States",
+            "salary_min": 220000,
+            "salary_max": 260000,
+            "salary_currency": "USD",
+            "url": "https://example.com/jf03-4",
+        },
+        {
+            "company_name": "EuroAI",
+            "title": "AI Engineer",
+            "job_family": "JF03 · Applied AI, RAG & Data Science",
+            "seniority": "Senior",
+            "region": "Europe / UK",
+            "salary_min": 70000,
+            "salary_max": 90000,
+            "salary_currency": "EUR",
+            "url": "https://example.com/eur-1",
+        },
+    ]
+    analytics = {
+        "salary_summary": {
+            "usd_postings_with_salary": 33,
+            "median_midpoint_usd": 185000,
+            "p25_midpoint_usd": 146250,
+            "p75_midpoint_usd": 218975,
+            "by_job_family_median_usd": {
+                "JF03 · Applied AI, RAG & Data Science": {"count": 13, "median_usd": 195000},
+                "JF09 · Security, Safety & Model Risk": {"count": 4, "median_usd": 247500},
+            },
+        }
+    }
+
+    # 1. Calibrated Open Market JF09 Senior with offer
+    res_jf09 = benchmark_compensation("JF09", "Senior", "Open Market", 220000, postings, analytics)
+    band = res_jf09["target_band_usd"]
+    assert band["basis"] == "calibrated_from_corpus"
+    assert band["median"] == 247500
+    assert band["p25"] < band["median"] < band["p75"]
+    assert 0 <= res_jf09["offer_percentile"] <= 100
+    assert res_jf09["offer_verdict"] == "P25–Median"
+    assert len(res_jf09["comparable_live_postings"]) == 6
+    assert res_jf09["comparable_live_postings"][0]["company"] == "GuardRail Sec"
+    assert all(c["url"].startswith("https://") for c in res_jf09["comparable_live_postings"])
+    assert all(c["company"] != "EuroAI" for c in res_jf09["comparable_live_postings"])
+    assert len(res_jf09["negotiation_levers"]) == 3
+
+    # 2. All 4 verdict buckets & monotonic percentiles
+    low = benchmark_compensation("JF09", "Senior", "Open Market", band["p25"] - 20000, postings, analytics)
+    mid_lo = benchmark_compensation("JF09", "Senior", "Open Market", band["p25"] + 5000, postings, analytics)
+    mid_hi = benchmark_compensation("JF09", "Senior", "Open Market", band["median"] + 5000, postings, analytics)
+    high = benchmark_compensation("JF09", "Senior", "Open Market", band["p75"] + 25000, postings, analytics)
+    assert low["offer_verdict"] == "Below P25"
+    assert mid_lo["offer_verdict"] == "P25–Median"
+    assert mid_hi["offer_verdict"] == "Median–P75"
+    assert high["offer_verdict"] == "Top Quartile (Above P75)"
+    assert low["offer_percentile"] < mid_lo["offer_percentile"] < mid_hi["offer_percentile"] < high["offer_percentile"]
+
+    # 3. Observed exact slice (>=4 USD postings in JF03 Senior)
+    res_obs = benchmark_compensation("JF03", "Senior", "Open Market", None, postings, analytics)
+    assert res_obs["target_band_usd"]["basis"] == "observed_slice"
+    assert res_obs["target_band_usd"]["sample_size"] == 4
+    assert res_obs["offer_percentile"] is None
+    assert res_obs["offer_verdict"] is None
+
+    # 4. Fortune 1000 tier (JF05 observed $246,150 reference & Staff scaling)
+    res_f1_jf05 = benchmark_compensation("JF05", "Senior", "Fortune 1000", 250000, postings, analytics)
+    assert res_f1_jf05["query"]["market_tier"] == "Fortune 1000"
+    assert res_f1_jf05["target_band_usd"]["basis"] == "calibrated_from_corpus"
+    assert res_f1_jf05["target_band_usd"]["reference_median_usd"] == 246150
+    assert res_f1_jf05["target_band_usd"]["median"] == 246000
+    assert res_f1_jf05["offer_verdict"] == "Median–P75"
+    assert len(res_f1_jf05["negotiation_levers"]) == 3
+
+    res_f1_staff = benchmark_compensation("JF05", "Staff / Principal / Lead", "Fortune 1000", 250000, postings, analytics)
+    assert res_f1_staff["target_band_usd"]["median"] > res_f1_jf05["target_band_usd"]["median"]
+
+    # Zero banned clichés in levers
+    levers_blob = json.dumps(res_jf09["negotiation_levers"] + res_f1_jf05["negotiation_levers"]).lower()
+    for banned in ("revolutionary", "paradigm shift", "state-of-the-art", "holistic", "unlocks", "seamless"):
+        assert banned not in levers_blob
+
+
+def test_web_atlas_comp_calculator_rendered_zero_cdn_and_zero_cliches() -> None:
+    html_path = REPO_ROOT / "docs" / "index.html"
+    assert html_path.is_file()
+    html = html_path.read_text(encoding="utf-8")
+    lower = html.lower()
+    assert 'id="comp"' in html
+    assert "Offer &amp; Compensation Benchmark Calculator" in html
+    assert 'id="compFamily"' in html
+    assert 'id="compSeniority"' in html
+    assert 'id="compMarket"' in html
+    assert 'id="compOffer"' in html
+    assert '"comp_engine":' in html
+    assert '<script src="http' not in lower
+    assert '<link href="http' not in lower
+    for banned in ("revolutionary", "paradigm shift", "state-of-the-art", "holistic", "unlocks", "seamless"):
+        assert banned not in lower, f"Banned cliché found in docs/index.html: {banned}"
+
 
