@@ -499,6 +499,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Signal Desk · 3-Way AI Jobs Census &amp; 17-Profile Master Atlas</title>
 <meta name="description" content="Zero-CDN empirical explorer comparing the All-Market AI Jobs Census, Fortune 1000 Live Audit, and Startup ATS Universe across all 17 AI job profiles.">
+<link rel="alternate" type="application/atom+xml" title="All-Market AI Jobs Live Feed (Atom 1.0)" href="exports/ai_jobs_feed.xml">
 <style>
 :root {
   --bg: #f6f4ef;
@@ -877,6 +878,8 @@ h2 {
 }
 [data-theme="dark"] .dl-badge { color: #0b1216; }
 .dl-badge.json { background: var(--accent-2); }
+.dl-badge.rss { background: #b45309; }
+[data-theme="dark"] .dl-badge.rss { background: #f59e0b; color: #0b1216; }
 .dl-badge.sha { background: var(--accent-3); }
 .dl-info {
   display: flex;
@@ -1067,6 +1070,93 @@ h2 {
   white-space: nowrap;
 }
 .jump-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Head-to-Head Track Comparator */
+.compare-controls {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 18px;
+}
+@media (max-width: 760px) {
+  .compare-controls { grid-template-columns: 1fr; }
+}
+.compare-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.compare-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+.compare-label.track-a { color: var(--accent); }
+.compare-label.track-b { color: var(--accent-2); }
+.compare-select {
+  width: 100%;
+  font-weight: 600;
+}
+.compare-table th.col-dim { width: 18%; }
+.compare-table th.col-a {
+  width: 41%;
+  border-top: 3px solid var(--accent);
+  color: var(--ink);
+  text-transform: none;
+  font-size: 13px;
+  letter-spacing: 0;
+  cursor: default;
+}
+.compare-table th.col-b {
+  width: 41%;
+  border-top: 3px solid var(--accent-2);
+  color: var(--ink);
+  text-transform: none;
+  font-size: 13px;
+  letter-spacing: 0;
+  cursor: default;
+}
+.compare-dim-cell {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  background: color-mix(in srgb, var(--surface-2) 55%, transparent);
+}
+.compare-metric-big {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.compare-metric-sub {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-top: 3px;
+}
+.compare-emp-chip {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin: 0 5px 5px 0;
+  font-weight: 600;
+}
+.compare-emp-chip.b {
+  background: var(--accent-2-soft);
+  color: var(--accent-2);
+}
 
 /* Charts Grid */
 .charts-grid {
@@ -1539,6 +1629,7 @@ footer.site-foot {
     <nav class="nav-links" aria-label="Sections">
       <a href="#overview">3-Way Census</a>
       <a href="#atlas">17-Profile Atlas</a>
+      <a href="#compare">Track Comparator</a>
       <a href="#matcher">Skill Matcher</a>
       <a href="#charts">Market Telemetry</a>
       <a href="#velocity">Velocity &amp; History</a>
@@ -1588,6 +1679,44 @@ footer.site-foot {
     </div>
 
     <div class="profiles-grid" id="profilesGrid"></div>
+  </section>
+
+  <section id="compare">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Interactive Head-to-Head Analysis</div>
+        <h2>Compare Any 2 AI Career Tracks Head-to-Head</h2>
+        <p class="sec-note">
+          Select any two of the 17 canonical tracks (<code>JF01</code>–<code>JF12</code> and <code>NE01</code>–<code>NE05</code>)
+          to inspect live market share, Fortune 1000 demand, disclosed USD base bands, stacks, hiring employers, and portfolio proof side by side.
+        </p>
+      </div>
+    </div>
+
+    <div class="compare-controls">
+      <div class="compare-field">
+        <label class="compare-label track-a" for="compareTrackA">Track A</label>
+        <select id="compareTrackA" class="select compare-select" aria-label="Select first AI career track"></select>
+      </div>
+      <button id="compareSwapBtn" class="btn" type="button" title="Swap Track A and Track B">&#8644; Swap</button>
+      <div class="compare-field">
+        <label class="compare-label track-b" for="compareTrackB">Track B</label>
+        <select id="compareTrackB" class="select compare-select" aria-label="Select second AI career track"></select>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th class="col-dim" style="cursor:default">Dimension</th>
+            <th class="col-a" id="compareHeadA">Track A</th>
+            <th class="col-b" id="compareHeadB">Track B</th>
+          </tr>
+        </thead>
+        <tbody id="compareTableBody"></tbody>
+      </table>
+    </div>
   </section>
 
   <section id="matcher">
@@ -2037,6 +2166,145 @@ footer.site-foot {
   });
 
   renderProfiles();
+
+  // Interactive Head-to-Head Track Comparator (all 17 tracks)
+  (function initTrackComparator() {
+    const selA = document.getElementById("compareTrackA");
+    const selB = document.getElementById("compareTrackB");
+    const swapBtn = document.getElementById("compareSwapBtn");
+    const headA = document.getElementById("compareHeadA");
+    const headB = document.getElementById("compareHeadB");
+    const tbody = document.getElementById("compareTableBody");
+    const profiles = DATA.profiles || [];
+    const postings = DATA.postings || [];
+    const amFamMed = (DATA.all_market.salary_summary && DATA.all_market.salary_summary.by_job_family_median_usd) || {};
+    const f1FamMed = (DATA.fortune_1000.salary_summary && DATA.fortune_1000.salary_summary.by_job_family_median_usd) || {};
+
+    profiles.forEach(function (p) {
+      const label = p.id + " · " + p.title;
+      const optA = document.createElement("option");
+      optA.value = p.id;
+      optA.textContent = label;
+      selA.appendChild(optA);
+
+      const optB = document.createElement("option");
+      optB.value = p.id;
+      optB.textContent = label;
+      selB.appendChild(optB);
+    });
+
+    selA.value = "JF09";
+    selB.value = "JF05";
+
+    function liveEmployersFor(p) {
+      if (!p.family_key) return [];
+      const counts = {};
+      postings.forEach(function (row) {
+        if (row.f === p.family_key && row.c) {
+          counts[row.c] = (counts[row.c] || 0) + 1;
+        }
+      });
+      return Object.entries(counts)
+        .sort(function (a, b) { return (b[1] - a[1]) || a[0].localeCompare(b[0]); })
+        .slice(0, 6);
+    }
+
+    function renderShareCell(p, kind) {
+      const isTech = p.group === "technical";
+      if (!isTech) {
+        return '<div class="compare-metric-big">Non-ATS Track</div>' +
+          '<div class="compare-metric-sub">Executive / Governance / Public-Sector track</div>';
+      }
+      const cnt = kind === "am" ? p.am_count : p.f1_count;
+      const pct = kind === "am" ? p.am_pct : p.f1_pct;
+      return '<div class="compare-metric-big">' + esc(pct) + '%</div>' +
+        '<div class="compare-metric-sub">' + fmtNum(cnt) + ' live ' + (kind === "am" ? "open-market" : "Fortune 1000") + ' postings</div>';
+    }
+
+    function renderSalaryCell(p) {
+      const lines = [];
+      const amInfo = p.family_key ? amFamMed[p.family_key] : null;
+      const f1Info = p.family_key ? f1FamMed[p.family_key] : null;
+      if (amInfo && amInfo.median_usd) {
+        lines.push('<span class="metric-chip">Open Market Median: ' + fmtUsd(amInfo.median_usd) + ' (n=' + fmtNum(amInfo.count) + ')</span>');
+      }
+      if (f1Info && f1Info.median_usd) {
+        lines.push('<span class="metric-chip">Fortune 1000 Median: ' + fmtUsd(f1Info.median_usd) + ' (n=' + fmtNum(f1Info.count) + ')</span>');
+      }
+      const chipsHtml = lines.length ? '<div class="profile-metrics" style="margin-bottom:6px">' + lines.join("") + '</div>' : '';
+      return chipsHtml + '<div style="font-size:13px;color:var(--ink)">' + esc(p.comp) + '</div>';
+    }
+
+    function renderEmployersCell(p, cls) {
+      const live = liveEmployersFor(p);
+      const liveHtml = live.length
+        ? '<div style="margin-bottom:6px">' + live.map(function (kv) {
+            return '<span class="compare-emp-chip' + (cls ? " " + cls : "") + '">' + esc(kv[0]) + ' (' + fmtNum(kv[1]) + ')</span>';
+          }).join("") + '</div>'
+        : '';
+      return liveHtml + '<div style="font-size:12.5px;color:var(--ink-muted)"><strong>Reference employers:</strong> ' + esc(p.employers) + '</div>';
+    }
+
+    function renderCompare() {
+      const pA = profiles.find(function (p) { return p.id === selA.value; }) || profiles[0];
+      const pB = profiles.find(function (p) { return p.id === selB.value; }) || profiles[1];
+      if (!pA || !pB) return;
+
+      headA.innerHTML = '<span class="pid-badge" style="margin-right:6px">' + esc(pA.id) + '</span>' + esc(pA.title);
+      headB.innerHTML = '<span class="pid-badge" style="background:var(--accent-2-soft);color:var(--accent-2);margin-right:6px">' + esc(pB.id) + '</span>' + esc(pB.title);
+
+      const rows = [
+        {
+          dim: "Open-Market Share",
+          a: renderShareCell(pA, "am"),
+          b: renderShareCell(pB, "am")
+        },
+        {
+          dim: "Fortune 1000 Share",
+          a: renderShareCell(pA, "f1"),
+          b: renderShareCell(pB, "f1")
+        },
+        {
+          dim: "Disclosed USD Base Band",
+          a: renderSalaryCell(pA),
+          b: renderSalaryCell(pB)
+        },
+        {
+          dim: "Dominant Stacks",
+          a: '<div class="stack-list">' + (pA.stack || []).map(function (s) { return '<span class="stack-tag">' + esc(s) + '</span>'; }).join("") + '</div>',
+          b: '<div class="stack-list">' + (pB.stack || []).map(function (s) { return '<span class="stack-tag">' + esc(s) + '</span>'; }).join("") + '</div>'
+        },
+        {
+          dim: "Live Hiring Employers",
+          a: renderEmployersCell(pA, ""),
+          b: renderEmployersCell(pB, "b")
+        },
+        {
+          dim: "Primary Portfolio Proof",
+          a: '<div>' + esc(pA.portfolio) + '</div><div class="compare-metric-sub" style="margin-top:6px"><strong>Interview focus:</strong> ' + esc(pA.interview) + '</div>',
+          b: '<div>' + esc(pB.portfolio) + '</div><div class="compare-metric-sub" style="margin-top:6px"><strong>Interview focus:</strong> ' + esc(pB.interview) + '</div>'
+        }
+      ];
+
+      tbody.innerHTML = rows.map(function (r) {
+        return '<tr>' +
+          '<td class="compare-dim-cell">' + esc(r.dim) + '</td>' +
+          '<td>' + r.a + '</td>' +
+          '<td>' + r.b + '</td>' +
+        '</tr>';
+      }).join("");
+    }
+
+    selA.addEventListener("change", renderCompare);
+    selB.addEventListener("change", renderCompare);
+    swapBtn.addEventListener("click", function () {
+      const tmp = selA.value;
+      selA.value = selB.value;
+      selB.value = tmp;
+      renderCompare();
+    });
+    renderCompare();
+  })();
 
   // Interactive Skill & Resume Matcher (client-side over all embedded postings)
   (function initSkillMatcher() {
@@ -2828,6 +3096,9 @@ def render_open_data_bar(manifest_path: Path = MANIFEST_PATH) -> str:
     csv_sha = ""
     json_size = "—"
     json_sha = ""
+    atom_size = "—"
+    atom_rows = 0
+    atom_sha = ""
     manifest_size = "—"
     manifest_schema = "all_market_ai_jobs.feeds.v1"
 
@@ -2844,17 +3115,23 @@ def render_open_data_bar(manifest_path: Path = MANIFEST_PATH) -> str:
             elif name == "all_market_summary.json":
                 json_size = _format_bytes(entry.get("byte_size"))
                 json_sha = str(entry.get("sha256", ""))[:12]
+            elif name == "ai_jobs_feed.xml":
+                atom_size = _format_bytes(entry.get("byte_size"))
+                atom_rows = int(entry.get("row_count") or 0)
+                atom_sha = str(entry.get("sha256", ""))[:12]
 
     rows_label = f"{csv_rows:,} rows" if csv_rows else "live rows"
+    atom_label = f"latest {atom_rows:,}" if atom_rows else "latest 100"
     csv_meta = f"{rows_label} · {csv_size}" + (f" · sha256:{csv_sha}" if csv_sha else "")
     json_meta = f"API summary · {json_size}" + (f" · sha256:{json_sha}" if json_sha else "")
+    atom_meta = f"{atom_label} · {atom_size}" + (f" · sha256:{atom_sha}" if atom_sha else "")
     man_meta = f"{manifest_schema} · {manifest_size}"
 
     return (
         '<aside class="open-data-bar" id="openDataBar" aria-label="Open Data Downloads">'
         '<div class="open-data-head">'
         '<span class="open-data-kicker">Open Data Downloads · Schema-Versioned Public Feeds</span>'
-        '<span class="open-data-title">Direct CSV, Compact JSON API &amp; SHA-256 Integrity Manifest</span>'
+        '<span class="open-data-title">Direct CSV, Compact JSON API, Atom 1.0 RSS &amp; SHA-256 Manifest</span>'
         '<span class="open-data-sub">Static GitHub Pages endpoints · zero auth · refreshed every Monday 14:00 UTC</span>'
         "</div>"
         '<div class="open-data-links">'
@@ -2869,6 +3146,12 @@ def render_open_data_bar(manifest_path: Path = MANIFEST_PATH) -> str:
         '<span class="dl-info">'
         '<span class="dl-name">all_market_summary.json</span>'
         f'<span class="dl-meta">{json_meta}</span>'
+        "</span></a>"
+        '<a class="dl-card" href="exports/ai_jobs_feed.xml">'
+        '<span class="dl-badge rss">ATOM RSS</span>'
+        '<span class="dl-info">'
+        '<span class="dl-name">ai_jobs_feed.xml</span>'
+        f'<span class="dl-meta">{atom_meta}</span>'
         "</span></a>"
         '<a class="dl-card" href="exports/feed_manifest.json">'
         '<span class="dl-badge sha">SHA-256</span>'
@@ -2886,7 +3169,7 @@ def build_web_atlas(out_path: Path = OUT_HTML) -> Path:
     raw_json = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = HTML_TEMPLATE.replace("__OPEN_DATA_BAR__", render_open_data_bar()).replace("__ATLAS_JSON__", raw_json)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(html, encoding="utf-8")
+    out_path.write_text(html, encoding="utf-8", newline="\n")
     print(
         f"[OK] Wrote {out_path} ({len(html):,} bytes, "
         f"{len(payload['profiles'])} profiles, {len(payload['postings'])} live postings)"

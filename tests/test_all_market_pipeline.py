@@ -5,6 +5,7 @@ import csv
 import hashlib
 import json
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -164,6 +165,11 @@ def test_web_atlas_html_zero_cdn_and_all_17_profiles() -> None:
     assert 'id="velocity"' in html
     assert "Skill &amp; Resume Matcher" in html
     assert 'id="matcher"' in html
+    assert "Compare Any 2 AI Career Tracks Head-to-Head" in html
+    assert 'id="compare"' in html
+    assert 'id="compareTrackA"' in html
+    assert 'id="compareTrackB"' in html
+    assert 'href="exports/ai_jobs_feed.xml"' in html
     assert '"matcher_catalog":' in html
     for banned in ("revolutionary", "paradigm shift", "state-of-the-art", "holistic", "unlocks", "seamless"):
         assert banned not in lower, f"Banned cliché found in docs/index.html: {banned}"
@@ -456,12 +462,14 @@ def test_public_open_data_feeds_integrity_and_web_links() -> None:
     exports_dir = REPO_ROOT / "docs" / "exports"
     csv_path = exports_dir / "all_market_ai_jobs.csv"
     summary_path = exports_dir / "all_market_summary.json"
+    atom_path = exports_dir / "ai_jobs_feed.xml"
     manifest_path = exports_dir / "feed_manifest.json"
     analytics_path = REPO_ROOT / "data" / "all_market_analytics.json"
     html_path = REPO_ROOT / "docs" / "index.html"
 
     assert csv_path.is_file(), "docs/exports/all_market_ai_jobs.csv must exist"
     assert summary_path.is_file(), "docs/exports/all_market_summary.json must exist"
+    assert atom_path.is_file(), "docs/exports/ai_jobs_feed.xml must exist"
     assert manifest_path.is_file(), "docs/exports/feed_manifest.json must exist"
 
     analytics = json.loads(analytics_path.read_text(encoding="utf-8"))
@@ -501,20 +509,45 @@ def test_public_open_data_feeds_integrity_and_web_links() -> None:
         assert key in summary, f"Missing {key} in all_market_summary.json"
     assert summary["coverage"]["deduplicated_ai_postings"] == expected_rows
 
+    # Parse and validate Atom 1.0 RSS feed
+    atom_ns = "http://www.w3.org/2005/Atom"
+    atom_root = ET.fromstring(atom_path.read_text(encoding="utf-8"))
+    assert atom_root.tag == f"{{{atom_ns}}}feed"
+    assert (atom_root.findtext(f"{{{atom_ns}}}title") or "").strip()
+    assert (atom_root.findtext(f"{{{atom_ns}}}id") or "").strip()
+    assert (atom_root.findtext(f"{{{atom_ns}}}updated") or "").strip()
+    atom_entries = atom_root.findall(f"{{{atom_ns}}}entry")
+    assert 50 < len(atom_entries) <= 100
+    for entry in atom_entries:
+        assert (entry.findtext(f"{{{atom_ns}}}title") or "").strip()
+        assert (entry.findtext(f"{{{atom_ns}}}id") or "").strip()
+        assert (entry.findtext(f"{{{atom_ns}}}updated") or "").strip()
+        author_name = entry.find(f"{{{atom_ns}}}author/{{{atom_ns}}}name")
+        assert author_name is not None and (author_name.text or "").strip()
+        category = entry.find(f"{{{atom_ns}}}category")
+        assert category is not None and (category.attrib.get("term") or "").strip()
+        summary_text = (entry.findtext(f"{{{atom_ns}}}summary") or "").strip()
+        assert "Region:" in summary_text and "Work Mode:" in summary_text and "Vertical:" in summary_text
+
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     assert manifest["schema"] == "all_market_ai_jobs.feeds.v1"
     assert manifest["counts"]["deduplicated_ai_postings"] == expected_rows
+    assert manifest["counts"]["atom_feed_entries"] == len(atom_entries)
     entries = {item["name"]: item for item in manifest["files"]}
-    assert set(entries.keys()) == {"all_market_ai_jobs.csv", "all_market_summary.json"}
+    assert set(entries.keys()) == {"all_market_ai_jobs.csv", "all_market_summary.json", "ai_jobs_feed.xml"}
 
     for name, item in entries.items():
         target = exports_dir / name
         assert target.is_file()
         raw_bytes = target.read_bytes()
+        assert b"\r\n" not in raw_bytes, f"CRLF line endings found in {target}"
         assert item["byte_size"] == len(raw_bytes)
         actual_sha = hashlib.sha256(raw_bytes).hexdigest()
         assert item["sha256"] == actual_sha
-        assert item["row_count"] == expected_rows
+        expected_count = len(atom_entries) if name == "ai_jobs_feed.xml" else expected_rows
+        assert item["row_count"] == expected_count
+
+    assert b"\r\n" not in manifest_path.read_bytes(), "CRLF line endings found in feed_manifest.json"
 
     html = html_path.read_text(encoding="utf-8")
     lower = html.lower()
@@ -523,5 +556,7 @@ def test_public_open_data_feeds_integrity_and_web_links() -> None:
     assert "Open Data Downloads" in html
     assert 'href="exports/all_market_ai_jobs.csv"' in html
     assert 'href="exports/all_market_summary.json"' in html
+    assert 'href="exports/ai_jobs_feed.xml"' in html
     assert 'href="exports/feed_manifest.json"' in html
+    assert 'id="compare"' in html
 
