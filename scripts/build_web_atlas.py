@@ -23,6 +23,12 @@ from all_market_ai_jobs.extractor import (
     COMPLIANCE_PATTERNS,
     LEGACY_ENTERPRISE_PATTERNS,
 )
+from all_market_ai_jobs.interviews import (
+    DEFAULT_FAMILY_STACKS,
+    INTERVIEW_BANK,
+    SENIORITY_CALIBRATION,
+    TECHNICAL_FAMILY_IDS,
+)
 from all_market_ai_jobs.matcher import CATEGORY_WEIGHTS, extract_all_skill_tags
 
 ANALYTICS_PATH = REPO_ROOT / "data" / "all_market_analytics.json"
@@ -499,6 +505,12 @@ def build_payload() -> dict[str, Any]:
             "open_market_family_calibration": OPEN_MARKET_FAMILY_CALIBRATION,
             "seniority_multipliers": SENIORITY_MULTIPLIERS,
             "negotiation_levers": NEGOTIATION_LEVERS_BY_FAMILY,
+        },
+        "interview_engine": {
+            "family_ids": list(TECHNICAL_FAMILY_IDS),
+            "bank": INTERVIEW_BANK,
+            "seniority_calibration": SENIORITY_CALIBRATION,
+            "default_family_stacks": DEFAULT_FAMILY_STACKS,
         },
         "trends": trends_data,
     }
@@ -1614,6 +1626,194 @@ h2 {
   margin: 0;
 }
 
+/* Live JD-Backed Interview Simulator */
+.interview-controls {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr auto auto;
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 16px;
+}
+@media (max-width: 960px) {
+  .interview-controls { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .interview-controls { grid-template-columns: 1fr; }
+}
+.interview-context-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+@media (max-width: 900px) {
+  .interview-context-grid { grid-template-columns: 1fr; }
+}
+.interview-ctx-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+}
+.interview-ctx-lbl {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.interview-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.interview-chip {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.interview-chip.co {
+  background: var(--accent-2-soft);
+  color: var(--accent-2);
+}
+.interview-rounds {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+.round-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+}
+.round-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.round-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+.round-time {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.round-title {
+  margin: 6px 0 8px;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.25;
+}
+.round-prompt {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  color: var(--ink);
+  line-height: 1.6;
+}
+.rubric-toggle {
+  border-top: 1px dashed var(--border);
+  padding-top: 10px;
+}
+.rubric-toggle summary {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  user-select: none;
+  list-style: none;
+}
+.rubric-toggle summary::-webkit-details-marker { display: none; }
+.rubric-toggle summary::before {
+  content: "+ ";
+  font-weight: 700;
+}
+.rubric-toggle[open] summary::before {
+  content: "− ";
+}
+.rubric-body {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 14px;
+}
+@media (max-width: 780px) {
+  .rubric-body { grid-template-columns: 1fr; }
+}
+.rubric-signals {
+  background: var(--ok-soft);
+  border: 1px solid color-mix(in srgb, var(--ok) 25%, var(--border));
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.rubric-signals h4, .rubric-redflag h4 {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.rubric-signals h4 { color: var(--ok); }
+.rubric-signals ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  color: var(--ink);
+}
+.rubric-signals li { margin-bottom: 4px; }
+.rubric-redflag {
+  background: var(--warn-soft);
+  border: 1px solid color-mix(in srgb, var(--warn) 25%, var(--border));
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.rubric-redflag h4 { color: var(--warn); }
+.rubric-redflag p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink);
+}
+.btn-primary {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+[data-theme="dark"] .btn-primary { color: #0b1216; }
+.btn-primary:hover { opacity: 0.92; }
+
 /* Postings Table */
 .table-controls {
   display: grid;
@@ -1781,6 +1981,7 @@ footer.site-foot {
       <a href="#compare">Track Comparator</a>
       <a href="#matcher">Skill Matcher</a>
       <a href="#comp">Offer Benchmark</a>
+      <a href="#interview">Interview Simulator</a>
       <a href="#charts">Market Telemetry</a>
       <a href="#velocity">Velocity &amp; History</a>
       <a href="#postings">Live Postings</a>
@@ -2037,6 +2238,42 @@ footer.site-foot {
         </table>
       </div>
     </div>
+  </section>
+
+  <section id="interview">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Deterministic Mock Loop Generator</div>
+        <h2>Live JD-Backed Interview Simulator &amp; Question Pack</h2>
+        <p class="sec-note">
+          Select any technical career track (<code>JF01</code>–<code>JF12</code>) and seniority tier to generate a tailored
+          5-round interview loop anchored to the track's live observed stacks and hiring employers in SQLite. Runs 100% locally.
+        </p>
+      </div>
+      <span id="interviewDurationPill" class="meta-pill" style="font-family:var(--font-mono);font-size:12px">5 Rounds · 225 min</span>
+    </div>
+
+    <div class="interview-controls">
+      <div class="comp-field">
+        <label class="comp-label" for="interviewFamily">Technical Track (JF01–JF12)</label>
+        <select id="interviewFamily" class="select" aria-label="Select technical track for interview pack"></select>
+      </div>
+      <div class="comp-field">
+        <label class="comp-label" for="interviewSeniority">Seniority Tier</label>
+        <select id="interviewSeniority" class="select" aria-label="Select seniority tier for interview pack">
+          <option value="Intern / Entry">Intern / Entry</option>
+          <option value="Mid / IC">Mid / IC</option>
+          <option value="Senior" selected>Senior</option>
+          <option value="Staff / Principal / Lead">Staff / Principal / Lead</option>
+          <option value="Exec / VP / Director">Exec / VP / Director</option>
+        </select>
+      </div>
+      <button id="toggleAllRubrics" class="btn" type="button">Expand All Rubrics</button>
+      <button id="downloadInterviewMd" class="btn-primary" type="button">Download Interview Pack (.md)</button>
+    </div>
+
+    <div class="interview-context-grid" id="interviewContextGrid"></div>
+    <div class="interview-rounds" id="interviewRounds"></div>
   </section>
 
   <section id="charts">
@@ -3204,6 +3441,247 @@ footer.site-foot {
       renderComp();
     });
     renderComp();
+  })();
+
+  // Live JD-Backed Interview Simulator & Question Pack
+  (function initInterviewSimulator() {
+    const IENG = DATA.interview_engine || {};
+    const BANK = IENG.bank || {};
+    const CAL_MAP = IENG.seniority_calibration || {};
+    const DEFAULT_STACKS = IENG.default_family_stacks || {};
+    const FAM_IDS = IENG.family_ids || Object.keys(BANK);
+    const CAT = DATA.matcher_catalog || [];
+    const POSTS = DATA.postings || [];
+
+    const selFam = document.getElementById("interviewFamily");
+    const selSen = document.getElementById("interviewSeniority");
+    const ctxGrid = document.getElementById("interviewContextGrid");
+    const roundsEl = document.getElementById("interviewRounds");
+    const durPill = document.getElementById("interviewDurationPill");
+    const toggleBtn = document.getElementById("toggleAllRubrics");
+    const dlBtn = document.getElementById("downloadInterviewMd");
+
+    if (!selFam || !selSen || !FAM_IDS.length) return;
+
+    const profById = {};
+    (DATA.profiles || []).forEach(function (p) { profById[p.id] = p; });
+
+    FAM_IDS.forEach(function (fid) {
+      const p = profById[fid];
+      const label = p ? (p.id + " · " + p.title) : fid;
+      const opt = document.createElement("option");
+      opt.value = fid;
+      opt.textContent = label;
+      if (fid === "JF05") opt.selected = true;
+      selFam.appendChild(opt);
+    });
+
+    let currentPack = null;
+
+    function computeInterviewPack(fid, sen) {
+      const p = profById[fid];
+      const familyLabel = p && p.family_key ? p.family_key : (p ? (p.id + " · " + p.title) : fid);
+      const cal = CAL_MAP[sen] || CAL_MAP.Senior || { scope: "a production AI system", focus_note: "", bar_signal: "", time_delta: 0 };
+
+      const matching = POSTS.filter(function (row) {
+        return String(row.f || "").split("·")[0].trim().toUpperCase() === fid;
+      });
+
+      const stackCounts = {};
+      const companyCounts = {};
+      matching.forEach(function (row) {
+        const co = String(row.c || "").trim();
+        if (co) companyCounts[co] = (companyCounts[co] || 0) + 1;
+        const seen = {};
+        (row.sk || []).forEach(function (idx) {
+          const item = CAT[idx];
+          if (item && item.name && !seen[item.name]) {
+            seen[item.name] = true;
+            stackCounts[item.name] = (stackCounts[item.name] || 0) + 1;
+          }
+        });
+      });
+
+      const topStacks = Object.entries(stackCounts)
+        .sort(function (a, b) { return (b[1] - a[1]) || a[0].toLowerCase().localeCompare(b[0].toLowerCase()); })
+        .slice(0, 4)
+        .map(function (kv) { return { stack: kv[0], mentions: kv[1], source: "observed_family_postings" }; });
+
+      const seenStacks = {};
+      topStacks.forEach(function (s) { seenStacks[s.stack] = true; });
+      if (topStacks.length < 4) {
+        (DEFAULT_STACKS[fid] || []).forEach(function (name) {
+          if (topStacks.length < 4 && !seenStacks[name]) {
+            topStacks.push({ stack: name, mentions: 0, source: "family_canonical_baseline" });
+            seenStacks[name] = true;
+          }
+        });
+      }
+
+      const topCompanies = Object.entries(companyCounts)
+        .sort(function (a, b) { return (b[1] - a[1]) || a[0].toLowerCase().localeCompare(b[0].toLowerCase()); })
+        .slice(0, 3)
+        .map(function (kv) { return { company: kv[0], open_roles: kv[1] }; });
+
+      const stackPhrase = topStacks.length
+        ? topStacks.slice(0, 3).map(function (s) { return s.stack; }).join(", ")
+        : "your target production AI stack";
+
+      const templates = BANK[fid] || [];
+      let totalMinutes = 0;
+      const rounds = templates.map(function (tpl, idx) {
+        const baseQ = String(tpl.question || "").replace(/\{stack_phrase\}/g, stackPhrase);
+        const calibratedQ = baseQ + " [" + sen + " calibration: scope this for " + cal.scope + ". " + cal.focus_note + "]";
+        const dur = Math.max(30, Number(tpl.time_minutes || 45) + Number(cal.time_delta || 0));
+        totalMinutes += dur;
+        const sigs = (tpl.strong_hire_signals || []).slice(0, 3);
+        if (sigs.length >= 3 && (sen === "Intern / Entry" || sen === "Staff / Principal / Lead" || sen === "Exec / VP / Director")) {
+          sigs[2] = sigs[2] + " (" + sen + " bar: " + cal.bar_signal + ")";
+        }
+        return {
+          round_number: idx + 1,
+          round_type: tpl.round_type,
+          title: tpl.title,
+          time_minutes: dur,
+          question: calibratedQ,
+          strong_hire_signals: sigs,
+          common_red_flag: tpl.common_red_flag
+        };
+      });
+
+      return {
+        job_family_id: fid,
+        job_family: familyLabel,
+        seniority: sen,
+        seniority_calibration: cal,
+        total_duration_minutes: totalMinutes,
+        corpus_context: {
+          observed_postings_count: matching.length,
+          top_stacks: topStacks,
+          top_companies: topCompanies
+        },
+        rounds: rounds
+      };
+    }
+
+    function buildMarkdown(pack) {
+      const ctx = pack.corpus_context;
+      const stacksStr = ctx.top_stacks.map(function (s) {
+        return s.mentions > 0 ? (s.stack + " (" + s.mentions + ")") : s.stack;
+      }).join(", ");
+      const cosStr = ctx.top_companies.length
+        ? ctx.top_companies.map(function (c) { return c.company + " (" + c.open_roles + ")"; }).join(", ")
+        : "No live open-market postings in current snapshot (using canonical track rubric)";
+      const lines = [
+        "# Live JD-Backed Interview Pack — " + pack.job_family,
+        "",
+        "- **Seniority Tier:** " + pack.seniority,
+        "- **Total Loop Duration:** " + pack.total_duration_minutes + " minutes (5 rounds)",
+        "- **Live Corpus Matches:** " + ctx.observed_postings_count + " postings in `" + pack.job_family_id + "`",
+        "- **Top 4 Observed Stacks:** " + stacksStr,
+        "- **Top 3 Observed Hiring Companies:** " + cosStr,
+        "- **Calibration Scope:** " + pack.seniority_calibration.scope,
+        ""
+      ];
+      pack.rounds.forEach(function (r) {
+        lines.push("## Round " + r.round_number + ": " + r.round_type + " — " + r.title + " (" + r.time_minutes + " min)");
+        lines.push("");
+        lines.push("**Prompt:** " + r.question);
+        lines.push("");
+        lines.push("**Strong-Hire Signals:**");
+        r.strong_hire_signals.forEach(function (sig) { lines.push("- " + sig); });
+        lines.push("");
+        lines.push("**Common Red Flag:** " + r.common_red_flag);
+        lines.push("");
+      });
+      return lines.join("\n").trim() + "\n";
+    }
+
+    function renderInterview() {
+      const fid = selFam.value || "JF05";
+      const sen = selSen.value || "Senior";
+      currentPack = computeInterviewPack(fid, sen);
+      const ctx = currentPack.corpus_context;
+
+      durPill.textContent = currentPack.rounds.length + " Rounds · " + currentPack.total_duration_minutes + " min · " + sen;
+      toggleBtn.textContent = "Expand All Rubrics";
+
+      const stackChips = ctx.top_stacks.map(function (s) {
+        const suffix = s.mentions > 0 ? " (" + s.mentions + ")" : " (baseline)";
+        return '<span class="interview-chip">' + esc(s.stack) + suffix + '</span>';
+      }).join("");
+
+      const coChips = ctx.top_companies.length
+        ? ctx.top_companies.map(function (c) {
+            return '<span class="interview-chip co">' + esc(c.company) + ' (' + c.open_roles + ')</span>';
+          }).join("")
+        : '<span style="font-size:12.5px;color:var(--ink-muted)">0 live open-market rows in current snapshot · canonical track rubric active</span>';
+
+      ctxGrid.innerHTML = [
+        '<div class="interview-ctx-box">' +
+          '<div class="interview-ctx-lbl">Live Corpus Coverage (' + esc(fid) + ')</div>' +
+          '<div style="font-family:var(--font-serif);font-size:24px;font-weight:700;line-height:1.1">' + fmtNum(ctx.observed_postings_count) + ' live JDs</div>' +
+          '<div style="font-size:12px;color:var(--ink-muted);margin-top:4px">Scope: ' + esc(currentPack.seniority_calibration.scope) + '</div>' +
+        '</div>',
+        '<div class="interview-ctx-box">' +
+          '<div class="interview-ctx-lbl">Top 4 Observed Stacks in ' + esc(fid) + '</div>' +
+          '<div class="interview-chip-row">' + stackChips + '</div>' +
+        '</div>',
+        '<div class="interview-ctx-box">' +
+          '<div class="interview-ctx-lbl">Top 3 Observed Hiring Companies</div>' +
+          '<div class="interview-chip-row">' + coChips + '</div>' +
+        '</div>'
+      ].join("");
+
+      roundsEl.innerHTML = currentPack.rounds.map(function (r) {
+        const sigItems = r.strong_hire_signals.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join("");
+        return [
+          '<article class="round-card">',
+            '<div class="round-head">',
+              '<span class="round-badge">Round ' + r.round_number + ' · ' + esc(r.round_type) + '</span>',
+              '<span class="round-time">' + r.time_minutes + ' min</span>',
+            '</div>',
+            '<h3 class="round-title">' + esc(r.title) + '</h3>',
+            '<p class="round-prompt">' + esc(r.question) + '</p>',
+            '<details class="rubric-toggle">',
+              '<summary>Reveal Strong-Hire Rubric &amp; Red Flag</summary>',
+              '<div class="rubric-body">',
+                '<div class="rubric-signals"><h4>Strong-Hire Signals</h4><ul>' + sigItems + '</ul></div>',
+                '<div class="rubric-redflag"><h4>Common Red Flag</h4><p>' + esc(r.common_red_flag) + '</p></div>',
+              '</div>',
+            '</details>',
+          '</article>'
+        ].join("");
+      }).join("");
+    }
+
+    selFam.addEventListener("change", renderInterview);
+    selSen.addEventListener("change", renderInterview);
+
+    toggleBtn.addEventListener("click", function () {
+      const boxes = roundsEl.querySelectorAll("details.rubric-toggle");
+      const anyClosed = Array.prototype.some.call(boxes, function (d) { return !d.open; });
+      boxes.forEach(function (d) { d.open = anyClosed; });
+      toggleBtn.textContent = anyClosed ? "Collapse All Rubrics" : "Expand All Rubrics";
+    });
+
+    dlBtn.addEventListener("click", function () {
+      if (!currentPack) return;
+      const md = buildMarkdown(currentPack);
+      const slugSen = currentPack.seniority.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      const filename = "interview-pack-" + currentPack.job_family_id.toLowerCase() + "-" + slugSen + ".md";
+      const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    });
+
+    renderInterview();
   })();
 
   (function renderSalaries() {

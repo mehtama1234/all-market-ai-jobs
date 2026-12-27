@@ -24,6 +24,12 @@ from all_market_ai_jobs.extractor import (
     is_ai_posting,
     strip_html,
 )
+from all_market_ai_jobs.interviews import (
+    ROUND_TYPES,
+    TECHNICAL_FAMILY_IDS,
+    format_interview_pack_markdown,
+    generate_interview_pack,
+)
 from all_market_ai_jobs.matcher import match_skills_against_corpus
 from all_market_ai_jobs.trends import compute_trend_deltas, save_dated_snapshot
 
@@ -721,5 +727,106 @@ def test_web_atlas_comp_calculator_rendered_zero_cdn_and_zero_cliches() -> None:
     assert '<link href="http' not in lower
     for banned in ("revolutionary", "paradigm shift", "state-of-the-art", "holistic", "unlocks", "seamless"):
         assert banned not in lower, f"Banned cliché found in docs/index.html: {banned}"
+
+
+def test_generate_interview_pack_all_12_families_rubrics_and_zero_cliches() -> None:
+    sample_postings = [
+        {
+            "company_name": "Nebius",
+            "title": "Senior LLM Inference Engineer",
+            "job_family": "JF05 · Inference, Serving & AI Platform",
+            "description_text": "Serve models with vLLM, Kubernetes, Python, and AWS Bedrock at low latency.",
+        },
+        {
+            "company_name": "Nebius",
+            "title": "Staff AI Serving Platform Engineer",
+            "job_family": "JF05 · Inference, Serving & AI Platform",
+            "description_text": "Optimize vLLM, Kubernetes, Python, and CUDA serving clusters.",
+        },
+        {
+            "company_name": "InferOps",
+            "title": "AI Platform Engineer",
+            "job_family": "JF05 · Inference, Serving & AI Platform",
+            "description_text": "Operate Kubernetes, Python, and AWS Bedrock GPU serving pools.",
+        },
+        {
+            "company_name": "ScaleServe",
+            "title": "MLOps Inference Engineer",
+            "job_family": "JF05 · Inference, Serving & AI Platform",
+            "description_text": "Build Python and vLLM serving gateways.",
+        },
+    ]
+    sample_analytics = {
+        "cloud_ai_stack_mentions": {"Python": 200, "AWS / Bedrock": 90, "Kubernetes / Docker": 70, "PyTorch": 60}
+    }
+
+    banned_terms = ("revolutionary", "paradigm shift", "state-of-the-art", "holistic", "unlocks", "seamless")
+
+    # Verify live corpus extraction on JF05
+    jf05 = generate_interview_pack("JF05", "Senior", sample_postings, sample_analytics)
+    assert jf05["corpus_context"]["observed_postings_count"] == 4
+    top_cos = jf05["corpus_context"]["top_companies"]
+    assert len(top_cos) == 3
+    assert top_cos[0] == {"company": "Nebius", "open_roles": 2}
+    top_stack_names = [s["stack"] for s in jf05["corpus_context"]["top_stacks"]]
+    assert len(top_stack_names) == 4
+    assert top_stack_names[0] == "Python"
+    assert "vLLM / SGLang / TensorRT" in top_stack_names
+    assert "Kubernetes / Docker" in top_stack_names
+
+    # Verify all 12 technical families (JF01-JF12) across seniority calibration
+    for idx, fid in enumerate(TECHNICAL_FAMILY_IDS):
+        sen = "Staff / Principal / Lead" if idx % 2 == 0 else "Senior"
+        pack = generate_interview_pack(fid, sen, sample_postings, sample_analytics)
+        assert pack["schema"] == "all_market_ai_jobs.interview_pack.v1"
+        assert pack["job_family_id"] == fid
+        assert pack["seniority"] == sen
+        assert len(pack["corpus_context"]["top_stacks"]) == 4
+
+        rounds = pack["rounds"]
+        assert len(rounds) == 5
+        assert tuple(r["round_type"] for r in rounds) == ROUND_TYPES
+        assert len({r["round_type"] for r in rounds}) == 5
+        for r_idx, rnd in enumerate(rounds, start=1):
+            assert rnd["round_number"] == r_idx
+            assert isinstance(rnd["question"], str) and len(rnd["question"]) > 40
+            assert isinstance(rnd["time_minutes"], int) and rnd["time_minutes"] >= 30
+            assert isinstance(rnd["strong_hire_signals"], list) and len(rnd["strong_hire_signals"]) == 3
+            assert all(isinstance(s, str) and len(s) > 15 for s in rnd["strong_hire_signals"])
+            assert isinstance(rnd["common_red_flag"], str) and len(rnd["common_red_flag"]) > 15
+
+        blob = json.dumps(pack, ensure_ascii=False).lower()
+        for banned in banned_terms:
+            assert banned not in blob, f"Banned cliché '{banned}' found in {fid} interview pack"
+
+    md = format_interview_pack_markdown(jf05)
+    assert "# Live JD-Backed Interview Pack" in md
+    assert "## Round 1: System Design" in md
+    assert "## Round 5: Tradeoffs & Business Impact" in md
+
+    try:
+        generate_interview_pack("INVALID_FAMILY", "Senior", sample_postings, sample_analytics)
+        raise AssertionError("Expected ValueError for invalid family")
+    except ValueError:
+        pass
+
+
+def test_web_atlas_interview_simulator_rendered_zero_cdn_and_zero_cliches() -> None:
+    html_path = REPO_ROOT / "docs" / "index.html"
+    assert html_path.is_file()
+    html = html_path.read_text(encoding="utf-8")
+    lower = html.lower()
+    assert 'id="interview"' in html
+    assert "Live JD-Backed Interview Simulator" in html
+    assert 'id="interviewFamily"' in html
+    assert 'id="interviewSeniority"' in html
+    assert 'id="downloadInterviewMd"' in html
+    assert "Reveal Strong-Hire Rubric &amp; Red Flag" in html
+    assert '"interview_engine":' in html
+    assert '<script src="http' not in lower
+    assert '<link href="http' not in lower
+    for banned in ("revolutionary", "paradigm shift", "state-of-the-art", "holistic", "unlocks", "seamless"):
+        assert banned not in lower, f"Banned cliché found in docs/index.html: {banned}"
+
 
 
