@@ -1,9 +1,9 @@
 {
   "schema": "all_market_ai_jobs.trends.v1",
-  "mode": "baseline_established",
-  "snapshot_count": 1,
-  "latest_date": "2026-12-26",
-  "previous_date": null,
+  "mode": "delta_computed",
+  "snapshot_count": 2,
+  "latest_date": "2026-12-28",
+  "previous_date": "2026-12-26",
   "cron_schedule": "Every Monday at 14:00 UTC (cron: 0 14 * * 1)",
   "series": [
     {
@@ -33,16 +33,167 @@
           "count": 78
         }
       ]
+    },
+    {
+      "date": "2026-12-28",
+      "postings": 439,
+      "unique_companies": 305,
+      "median_usd": 181740,
+      "top_stacks": [
+        {
+          "stack": "Python",
+          "count": 269
+        },
+        {
+          "stack": "AWS / Bedrock",
+          "count": 118
+        },
+        {
+          "stack": "Kubernetes / Docker",
+          "count": 98
+        },
+        {
+          "stack": "TypeScript / Next.js / React",
+          "count": 97
+        },
+        {
+          "stack": "GCP / Vertex AI",
+          "count": 94
+        }
+      ]
     }
   ],
   "deltas": {
-    "postings_delta": 0,
-    "postings_delta_pct": 0.0,
-    "companies_delta": 0,
-    "companies_delta_pct": 0.0,
-    "median_usd_delta": 0,
-    "fastest_rising_stacks": [],
-    "fastest_rising_families": [],
-    "new_top_companies": []
+    "postings_delta": 82,
+    "postings_delta_pct": 22.97,
+    "companies_delta": 59,
+    "companies_delta_pct": 23.98,
+    "median_usd_delta": -3260,
+    "fastest_rising_stacks": [
+      {
+        "name": "Python",
+        "previous": 213,
+        "current": 269,
+        "delta": 56,
+        "delta_pct": 26.29
+      },
+      {
+        "name": "AWS / Bedrock",
+        "previous": 94,
+        "current": 118,
+        "delta": 24,
+        "delta_pct": 25.53
+      },
+      {
+        "name": "LangChain / LangGraph / MCP",
+        "previous": 63,
+        "current": 82,
+        "delta": 19,
+        "delta_pct": 30.16
+      },
+      {
+        "name": "Anthropic / Claude",
+        "previous": 70,
+        "current": 87,
+        "delta": 17,
+        "delta_pct": 24.29
+      },
+      {
+        "name": "Azure / Azure OpenAI",
+        "previous": 54,
+        "current": 71,
+        "delta": 17,
+        "delta_pct": 31.48
+      },
+      {
+        "name": "Kubernetes / Docker",
+        "previous": 82,
+        "current": 98,
+        "delta": 16,
+        "delta_pct": 19.51
+      },
+      {
+        "name": "TypeScript / Next.js / React",
+        "previous": 81,
+        "current": 97,
+        "delta": 16,
+        "delta_pct": 19.75
+      },
+      {
+        "name": "GCP / Vertex AI",
+        "previous": 78,
+        "current": 94,
+        "delta": 16,
+        "delta_pct": 20.51
+      }
+    ],
+    "fastest_rising_families": [
+      {
+        "name": "JF03 · Applied AI, RAG & Data Science",
+        "previous": 139,
+        "current": 175,
+        "delta": 36,
+        "delta_pct": 25.9
+      },
+      {
+        "name": "JF04 · Agents & Autonomous Coding",
+        "previous": 54,
+        "current": 67,
+        "delta": 13,
+        "delta_pct": 24.07
+      },
+      {
+        "name": "JF11 · Forward-Deployed & AI Solutions/GTM",
+        "previous": 50,
+        "current": 59,
+        "delta": 9,
+        "delta_pct": 18.0
+      },
+      {
+        "name": "JF09 · Security, Safety & Model Risk",
+        "previous": 30,
+        "current": 36,
+        "delta": 6,
+        "delta_pct": 20.0
+      },
+      {
+        "name": "JF02 · Post-Training, RL & Alignment",
+        "previous": 7,
+        "current": 13,
+        "delta": 6,
+        "delta_pct": 85.71
+      },
+      {
+        "name": "JF12 · AI Product, Design & Governance Ops",
+        "previous": 15,
+        "current": 19,
+        "delta": 4,
+        "delta_pct": 26.67
+      },
+      {
+        "name": "JF08 · Robotics & Physical AI",
+        "previous": 26,
+        "current": 29,
+        "delta": 3,
+        "delta_pct": 11.54
+      },
+      {
+        "name": "JF05 · Inference, Serving & AI Platform",
+        "previous": 21,
+        "current": 23,
+        "delta": 2,
+        "delta_pct": 9.52
+      }
+    ],
+    "new_top_companies": [
+      {
+        "company": "Camunda",
+        "ai_postings": 3
+      },
+      {
+        "company": "Quantum-Systems GmbH",
+        "ai_postings": 3
+      }
+    ]
   }
 }

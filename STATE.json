@@ -1,18 +1,18 @@
 {
   "project": "all-market-ai-jobs",
-  "updated_at_utc": "2026-12-26T16:43:15.813001+00:00",
-  "elapsed_seconds": 41.9,
+  "updated_at_utc": "2026-12-28T14:04:37.139954+00:00",
+  "elapsed_seconds": 15.9,
   "source_receipts": 8,
-  "raw_items_scanned": 4254,
-  "deduplicated_ai_postings": 357,
-  "postings_with_full_jd": 357,
-  "unique_companies": 246,
+  "raw_items_scanned": 4128,
+  "deduplicated_ai_postings": 439,
+  "postings_with_full_jd": 439,
+  "unique_companies": 305,
   "by_source": {
-    "arbeitnow": 244,
+    "arbeitnow": 284,
     "hn_who_is_hiring": 56,
-    "jobicy": 28,
-    "himalayas": 9,
-    "remoteok": 9,
+    "jobicy": 49,
+    "himalayas": 28,
+    "remoteok": 11,
     "workingnomads": 7,
     "remotive": 4
   }
