@@ -1,9 +1,9 @@
 {
   "schema": "all_market_ai_jobs.trends.v1",
-  "mode": "baseline_established",
-  "snapshot_count": 1,
-  "latest_date": "2026-12-26",
-  "previous_date": null,
+  "mode": "delta_computed",
+  "snapshot_count": 2,
+  "latest_date": "2026-12-29",
+  "previous_date": "2026-12-26",
   "cron_schedule": "Every Monday at 14:00 UTC (cron: 0 14 * * 1)",
   "series": [
     {
@@ -33,16 +33,171 @@
           "count": 78
         }
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "postings": 470,
+      "unique_companies": 324,
+      "median_usd": 190000,
+      "top_stacks": [
+        {
+          "stack": "Python",
+          "count": 288
+        },
+        {
+          "stack": "AWS / Bedrock",
+          "count": 136
+        },
+        {
+          "stack": "Kubernetes / Docker",
+          "count": 108
+        },
+        {
+          "stack": "GCP / Vertex AI",
+          "count": 106
+        },
+        {
+          "stack": "TypeScript / Next.js / React",
+          "count": 105
+        }
+      ]
     }
   ],
   "deltas": {
-    "postings_delta": 0,
-    "postings_delta_pct": 0.0,
-    "companies_delta": 0,
-    "companies_delta_pct": 0.0,
-    "median_usd_delta": 0,
-    "fastest_rising_stacks": [],
-    "fastest_rising_families": [],
-    "new_top_companies": []
+    "postings_delta": 113,
+    "postings_delta_pct": 31.65,
+    "companies_delta": 78,
+    "companies_delta_pct": 31.71,
+    "median_usd_delta": 5000,
+    "fastest_rising_stacks": [
+      {
+        "name": "Python",
+        "previous": 213,
+        "current": 288,
+        "delta": 75,
+        "delta_pct": 35.21
+      },
+      {
+        "name": "AWS / Bedrock",
+        "previous": 94,
+        "current": 136,
+        "delta": 42,
+        "delta_pct": 44.68
+      },
+      {
+        "name": "GCP / Vertex AI",
+        "previous": 78,
+        "current": 106,
+        "delta": 28,
+        "delta_pct": 35.9
+      },
+      {
+        "name": "Kubernetes / Docker",
+        "previous": 82,
+        "current": 108,
+        "delta": 26,
+        "delta_pct": 31.71
+      },
+      {
+        "name": "Anthropic / Claude",
+        "previous": 70,
+        "current": 95,
+        "delta": 25,
+        "delta_pct": 35.71
+      },
+      {
+        "name": "RAG / Vector Search",
+        "previous": 69,
+        "current": 94,
+        "delta": 25,
+        "delta_pct": 36.23
+      },
+      {
+        "name": "TypeScript / Next.js / React",
+        "previous": 81,
+        "current": 105,
+        "delta": 24,
+        "delta_pct": 29.63
+      },
+      {
+        "name": "Azure / Azure OpenAI",
+        "previous": 54,
+        "current": 77,
+        "delta": 23,
+        "delta_pct": 42.59
+      }
+    ],
+    "fastest_rising_families": [
+      {
+        "name": "JF03 · Applied AI, RAG & Data Science",
+        "previous": 139,
+        "current": 196,
+        "delta": 57,
+        "delta_pct": 41.01
+      },
+      {
+        "name": "JF04 · Agents & Autonomous Coding",
+        "previous": 54,
+        "current": 72,
+        "delta": 18,
+        "delta_pct": 33.33
+      },
+      {
+        "name": "JF11 · Forward-Deployed & AI Solutions/GTM",
+        "previous": 50,
+        "current": 60,
+        "delta": 10,
+        "delta_pct": 20.0
+      },
+      {
+        "name": "JF09 · Security, Safety & Model Risk",
+        "previous": 30,
+        "current": 38,
+        "delta": 8,
+        "delta_pct": 26.67
+      },
+      {
+        "name": "JF05 · Inference, Serving & AI Platform",
+        "previous": 21,
+        "current": 28,
+        "delta": 7,
+        "delta_pct": 33.33
+      },
+      {
+        "name": "JF08 · Robotics & Physical AI",
+        "previous": 26,
+        "current": 30,
+        "delta": 4,
+        "delta_pct": 15.38
+      },
+      {
+        "name": "JF02 · Post-Training, RL & Alignment",
+        "previous": 7,
+        "current": 11,
+        "delta": 4,
+        "delta_pct": 57.14
+      },
+      {
+        "name": "JF12 · AI Product, Design & Governance Ops",
+        "previous": 15,
+        "current": 17,
+        "delta": 2,
+        "delta_pct": 13.33
+      }
+    ],
+    "new_top_companies": [
+      {
+        "company": "Clipbook",
+        "ai_postings": 4
+      },
+      {
+        "company": "Masabi",
+        "ai_postings": 4
+      },
+      {
+        "company": "Camunda",
+        "ai_postings": 3
+      }
+    ]
   }
 }

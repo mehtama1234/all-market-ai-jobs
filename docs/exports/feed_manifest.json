@@ -1,12 +1,12 @@
 {
   "schema": "all_market_ai_jobs.feeds.v1",
-  "generated_at_utc": "2026-12-27T02:51:07.483867+00:00",
-  "analytics_generated_at_utc": "2026-12-26T18:29:05.026571+00:00",
+  "generated_at_utc": "2026-12-29T23:44:18.664871+00:00",
+  "analytics_generated_at_utc": "2026-12-29T23:44:17.451185+00:00",
   "counts": {
-    "deduplicated_ai_postings": 357,
-    "unique_companies_hiring_ai": 246,
+    "deduplicated_ai_postings": 470,
+    "unique_companies_hiring_ai": 324,
     "sources_audited": 8,
-    "trend_snapshots": 1,
+    "trend_snapshots": 2,
     "atom_feed_entries": 100
   },
   "files": [
@@ -15,7 +15,7 @@
       "path": "exports/all_market_ai_jobs.csv",
       "media_type": "text/csv",
       "description": "All deduplicated live AI job postings across audited open public APIs.",
-      "row_count": 357,
+      "row_count": 470,
       "columns": [
         "source_name",
         "company_name",
@@ -31,18 +31,18 @@
         "posted_at",
         "url"
       ],
-      "byte_size": 97382,
-      "sha256": "0093ef26143363be0d6ae2eaf9e1fd63c909e6cdf846a87b72cab2ef739674a8"
+      "byte_size": 128227,
+      "sha256": "21579907b7a6f7a70b08e6b5b12236c6aa15061dc3cf16b6f73b6f2cd19622d9"
     },
     {
       "name": "all_market_summary.json",
       "path": "exports/all_market_summary.json",
       "media_type": "application/json",
       "description": "Compact API summary covering coverage, source receipts, job families, stacks, verticals, salaries, and trend deltas.",
-      "row_count": 357,
+      "row_count": 470,
       "schema": "all_market_ai_jobs.summary.v1",
-      "byte_size": 9980,
-      "sha256": "c67a277b924a181f9f3ffa5bf22a3ae06f9a626de96d488145a0cdd64a285f4c"
+      "byte_size": 13918,
+      "sha256": "9b16566e5d2c9a3a77345c5bdd5b1c0dd8dce5c40ff11de43d414f3385b11c2f"
     },
     {
       "name": "ai_jobs_feed.xml",
@@ -50,8 +50,8 @@
       "media_type": "application/atom+xml",
       "description": "Atom 1.0 RSS feed of the latest 100 deduplicated live AI job postings.",
       "row_count": 100,
-      "byte_size": 61381,
-      "sha256": "3db230f5f008e93dbd362eaf8f55c36cd7bfcda6ceb8b60bbf8856cc70383bf4"
+      "byte_size": 61721,
+      "sha256": "319b052a47aed74d0f582a885e9e5e3657f8c9dd557a1ae22d5ea5cd2073db67"
     }
   ]
 }
