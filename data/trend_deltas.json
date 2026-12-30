@@ -1,9 +1,9 @@
 {
   "schema": "all_market_ai_jobs.trends.v1",
   "mode": "delta_computed",
-  "snapshot_count": 2,
+  "snapshot_count": 3,
   "latest_date": "2026-12-29",
-  "previous_date": "2026-12-26",
+  "previous_date": "2026-12-28",
   "cron_schedule": "Every Monday at 14:00 UTC (cron: 0 14 * * 1)",
   "series": [
     {
@@ -31,6 +31,34 @@
         {
           "stack": "GCP / Vertex AI",
           "count": 78
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "postings": 439,
+      "unique_companies": 305,
+      "median_usd": 181740,
+      "top_stacks": [
+        {
+          "stack": "Python",
+          "count": 269
+        },
+        {
+          "stack": "AWS / Bedrock",
+          "count": 118
+        },
+        {
+          "stack": "Kubernetes / Docker",
+          "count": 98
+        },
+        {
+          "stack": "TypeScript / Next.js / React",
+          "count": 97
+        },
+        {
+          "stack": "GCP / Vertex AI",
+          "count": 94
         }
       ]
     },
@@ -64,125 +92,118 @@
     }
   ],
   "deltas": {
-    "postings_delta": 113,
-    "postings_delta_pct": 31.65,
-    "companies_delta": 78,
-    "companies_delta_pct": 31.71,
-    "median_usd_delta": 5000,
+    "postings_delta": 31,
+    "postings_delta_pct": 7.06,
+    "companies_delta": 19,
+    "companies_delta_pct": 6.23,
+    "median_usd_delta": 8260,
     "fastest_rising_stacks": [
       {
         "name": "Python",
-        "previous": 213,
+        "previous": 269,
         "current": 288,
-        "delta": 75,
-        "delta_pct": 35.21
+        "delta": 19,
+        "delta_pct": 7.06
       },
       {
         "name": "AWS / Bedrock",
-        "previous": 94,
+        "previous": 118,
         "current": 136,
-        "delta": 42,
-        "delta_pct": 44.68
+        "delta": 18,
+        "delta_pct": 15.25
       },
       {
         "name": "GCP / Vertex AI",
-        "previous": 78,
+        "previous": 94,
         "current": 106,
-        "delta": 28,
-        "delta_pct": 35.9
+        "delta": 12,
+        "delta_pct": 12.77
       },
       {
         "name": "Kubernetes / Docker",
-        "previous": 82,
+        "previous": 98,
         "current": 108,
-        "delta": 26,
-        "delta_pct": 31.71
-      },
-      {
-        "name": "Anthropic / Claude",
-        "previous": 70,
-        "current": 95,
-        "delta": 25,
-        "delta_pct": 35.71
+        "delta": 10,
+        "delta_pct": 10.2
       },
       {
         "name": "RAG / Vector Search",
-        "previous": 69,
+        "previous": 85,
         "current": 94,
-        "delta": 25,
-        "delta_pct": 36.23
+        "delta": 9,
+        "delta_pct": 10.59
       },
       {
         "name": "TypeScript / Next.js / React",
-        "previous": 81,
+        "previous": 97,
         "current": 105,
-        "delta": 24,
-        "delta_pct": 29.63
+        "delta": 8,
+        "delta_pct": 8.25
       },
       {
-        "name": "Azure / Azure OpenAI",
-        "previous": 54,
-        "current": 77,
-        "delta": 23,
-        "delta_pct": 42.59
+        "name": "Anthropic / Claude",
+        "previous": 87,
+        "current": 95,
+        "delta": 8,
+        "delta_pct": 9.2
+      },
+      {
+        "name": "Snowflake",
+        "previous": 32,
+        "current": 39,
+        "delta": 7,
+        "delta_pct": 21.88
       }
     ],
     "fastest_rising_families": [
       {
         "name": "JF03 · Applied AI, RAG & Data Science",
-        "previous": 139,
+        "previous": 175,
         "current": 196,
-        "delta": 57,
-        "delta_pct": 41.01
+        "delta": 21,
+        "delta_pct": 12.0
       },
       {
         "name": "JF04 · Agents & Autonomous Coding",
-        "previous": 54,
+        "previous": 67,
         "current": 72,
-        "delta": 18,
-        "delta_pct": 33.33
-      },
-      {
-        "name": "JF11 · Forward-Deployed & AI Solutions/GTM",
-        "previous": 50,
-        "current": 60,
-        "delta": 10,
-        "delta_pct": 20.0
-      },
-      {
-        "name": "JF09 · Security, Safety & Model Risk",
-        "previous": 30,
-        "current": 38,
-        "delta": 8,
-        "delta_pct": 26.67
+        "delta": 5,
+        "delta_pct": 7.46
       },
       {
         "name": "JF05 · Inference, Serving & AI Platform",
-        "previous": 21,
+        "previous": 23,
         "current": 28,
-        "delta": 7,
-        "delta_pct": 33.33
+        "delta": 5,
+        "delta_pct": 21.74
+      },
+      {
+        "name": "JF09 · Security, Safety & Model Risk",
+        "previous": 36,
+        "current": 38,
+        "delta": 2,
+        "delta_pct": 5.56
+      },
+      {
+        "name": "JF11 · Forward-Deployed & AI Solutions/GTM",
+        "previous": 59,
+        "current": 60,
+        "delta": 1,
+        "delta_pct": 1.69
       },
       {
         "name": "JF08 · Robotics & Physical AI",
-        "previous": 26,
+        "previous": 29,
         "current": 30,
-        "delta": 4,
-        "delta_pct": 15.38
+        "delta": 1,
+        "delta_pct": 3.45
       },
       {
-        "name": "JF02 · Post-Training, RL & Alignment",
-        "previous": 7,
-        "current": 11,
-        "delta": 4,
-        "delta_pct": 57.14
-      },
-      {
-        "name": "JF12 · AI Product, Design & Governance Ops",
-        "previous": 15,
-        "current": 17,
-        "delta": 2,
-        "delta_pct": 13.33
+        "name": "JF06 · GPU Kernels, Compilers & Training Infra",
+        "previous": 3,
+        "current": 4,
+        "delta": 1,
+        "delta_pct": 33.33
       }
     ],
     "new_top_companies": [
@@ -193,10 +214,6 @@
       {
         "company": "Masabi",
         "ai_postings": 4
-      },
-      {
-        "company": "Camunda",
-        "ai_postings": 3
       }
     ]
   }

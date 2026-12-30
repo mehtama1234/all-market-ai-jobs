@@ -1,30 +1,30 @@
 # Signal Desk · All-Market AI Jobs — Market Pulse & Delta Digest
 
 - **Snapshot Date:** `2026-12-29`
-- **Longitudinal Mode:** `delta_active` (2 snapshots archived)
+- **Longitudinal Mode:** `delta_active` (3 snapshots archived)
 - **Source Coverage:** 7/8 open public job APIs healthy
 - **Refresh Schedule:** Every Monday at 14:00 UTC (cron: 0 14 * * 1)
 
 ## Longitudinal Velocity
 
-Comparing `2026-12-26` to `2026-12-29` (`delta_active`):
+Comparing `2026-12-28` to `2026-12-29` (`delta_active`):
 
 | Metric | Period Delta |
 | --- | ---: |
-| Deduplicated AI Postings (`postings_delta`) | +113 (+31.6%) |
-| Unique Companies Hiring AI (`companies_delta`) | +78 (+31.7%) |
-| Median Disclosed Base USD (`median_usd_delta`) | +$5,000 |
+| Deduplicated AI Postings (`postings_delta`) | +31 (+7.1%) |
+| Unique Companies Hiring AI (`companies_delta`) | +19 (+6.2%) |
+| Median Disclosed Base USD (`median_usd_delta`) | +$8,260 |
 
 ### Fastest-Rising Stacks (`fastest_rising_stacks`)
 
 | Stack | Previous | Current | Delta | % Change |
 | --- | ---: | ---: | ---: | ---: |
-| Python | 213 | 288 | +75 | +35.2% |
-| AWS / Bedrock | 94 | 136 | +42 | +44.7% |
-| GCP / Vertex AI | 78 | 106 | +28 | +35.9% |
-| Kubernetes / Docker | 82 | 108 | +26 | +31.7% |
-| Anthropic / Claude | 70 | 95 | +25 | +35.7% |
-| RAG / Vector Search | 69 | 94 | +25 | +36.2% |
+| Python | 269 | 288 | +19 | +7.1% |
+| AWS / Bedrock | 118 | 136 | +18 | +15.2% |
+| GCP / Vertex AI | 94 | 106 | +12 | +12.8% |
+| Kubernetes / Docker | 98 | 108 | +10 | +10.2% |
+| RAG / Vector Search | 85 | 94 | +9 | +10.6% |
+| TypeScript / Next.js / React | 97 | 105 | +8 | +8.2% |
 
 ## Headline KPIs
 

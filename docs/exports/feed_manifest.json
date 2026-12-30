@@ -1,12 +1,12 @@
 {
   "schema": "all_market_ai_jobs.feeds.v1",
-  "generated_at_utc": "2026-12-29T23:44:18.664871+00:00",
+  "generated_at_utc": "2026-12-30T00:06:32.124854+00:00",
   "analytics_generated_at_utc": "2026-12-29T23:44:17.451185+00:00",
   "counts": {
     "deduplicated_ai_postings": 470,
     "unique_companies_hiring_ai": 324,
     "sources_audited": 8,
-    "trend_snapshots": 2,
+    "trend_snapshots": 3,
     "atom_feed_entries": 100
   },
   "files": [
@@ -41,8 +41,8 @@
       "description": "Compact API summary covering coverage, source receipts, job families, stacks, verticals, salaries, and trend deltas.",
       "row_count": 470,
       "schema": "all_market_ai_jobs.summary.v1",
-      "byte_size": 13918,
-      "sha256": "9b16566e5d2c9a3a77345c5bdd5b1c0dd8dce5c40ff11de43d414f3385b11c2f"
+      "byte_size": 14248,
+      "sha256": "4910f0d1638336128c2e1e6e7096201c4d50d3c604fe8fbd11ba0dc9f2a3df22"
     },
     {
       "name": "ai_jobs_feed.xml",
