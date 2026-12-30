@@ -12,6 +12,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from all_market_ai_jobs.comp import benchmark_compensation
+from all_market_ai_jobs.cooccurrence import build_stack_cooccurrence
 from all_market_ai_jobs.db import AllMarketJobsDB, compute_posting_hash, normalize_company
 from all_market_ai_jobs.extractor import (
     analyze_posting,
@@ -956,6 +957,117 @@ def test_weekly_digest_delta_active_rendering() -> None:
     assert "+$7,500" in html_out
     assert "Anthropic / Claude" in html_out
     assert "https://example.com/jobs/guardrail" in html_out
+
+
+def test_build_stack_cooccurrence_symmetry_diagonal_lift_and_ordering() -> None:
+    sample_postings = [
+        {
+            "title": "Senior Applied AI Engineer",
+            "description_text": "Build RAG pipelines with Python, AWS Bedrock, and Kubernetes.",
+        },
+        {
+            "title": "Staff ML Platform Engineer",
+            "description_text": "Deploy PyTorch models with Python, AWS Bedrock, and Kubernetes.",
+        },
+        {
+            "title": "Agentic Workflow Engineer",
+            "description_text": "Ship Anthropic Claude and LangGraph agents using Python and AWS Bedrock.",
+        },
+        {
+            "title": "Enterprise Data & AI Architect",
+            "description_text": "Integrate Python, Databricks, Kafka, and SOC 2 compliance on AWS.",
+        },
+        {
+            "title": "AI Frontend Engineer",
+            "description_text": "Build TypeScript and React interfaces for Anthropic Claude workflows.",
+        },
+    ]
+
+    result = build_stack_cooccurrence(sample_postings, top_n=6)
+    assert result["schema"] == "all_market_ai_jobs.cooccurrence.v1"
+    assert result["total_postings"] == 5
+    assert result["postings_with_any_skill"] == 5
+    assert result["top_n"] == 6
+    skills = result["skills"]
+    counts = result["counts_matrix"]
+    probs = result["conditional_prob_matrix"]
+    lifts = result["lift_matrix"]
+
+    assert len(skills) == 6
+    assert len(counts) == 6 and all(len(row) == 6 for row in counts)
+    assert len(probs) == 6 and all(len(row) == 6 for row in probs)
+    assert len(lifts) == 6 and all(len(row) == 6 for row in lifts)
+
+    # Diagonal equals individual skill counts and P(A | A) == 100.0
+    for i, skill in enumerate(skills):
+        assert counts[i][i] == result["skill_counts"][skill]
+        assert probs[i][i] == 100.0
+
+    # Matrix symmetry for counts and lift
+    for i in range(len(skills)):
+        for j in range(len(skills)):
+            assert counts[i][j] == counts[j][i]
+            assert lifts[i][j] == lifts[j][i]
+            if counts[i][j] > 0:
+                assert lifts[i][j] > 0.0
+
+    # Python & AWS / Bedrock co-occur in 4 of 5 postings (100% of each)
+    i_py = skills.index("Python")
+    i_aws = skills.index("AWS / Bedrock")
+    assert counts[i_py][i_aws] == 4
+    assert probs[i_py][i_aws] == 100.0
+    assert probs[i_aws][i_py] == 100.0
+    assert lifts[i_py][i_aws] == round((4 * 5) / (4 * 4), 2)
+
+    # top_pairs non-self, properly ordered descending by co_mentions, all fields present
+    top_pairs = result["top_pairs"]
+    assert 1 <= len(top_pairs) <= 15
+    assert top_pairs[0]["co_mentions"] == 4
+    assert {top_pairs[0]["skill_a"], top_pairs[0]["skill_b"]} == {"Python", "AWS / Bedrock"}
+    for idx, pair in enumerate(top_pairs):
+        assert pair["skill_a"] != pair["skill_b"]
+        assert pair["co_mentions"] > 0
+        assert 0.0 < pair["pct_of_a"] <= 100.0
+        assert 0.0 < pair["pct_of_b"] <= 100.0
+        assert pair["lift"] > 0.0
+        if idx > 0:
+            prev = top_pairs[idx - 1]
+            assert (prev["co_mentions"], prev["lift"]) >= (pair["co_mentions"], pair["lift"])
+
+    # Empty input safety
+    empty = build_stack_cooccurrence([], top_n=12)
+    assert empty["schema"] == "all_market_ai_jobs.cooccurrence.v1"
+    assert empty["top_n"] == 0
+    assert empty["skills"] == []
+    assert empty["top_pairs"] == []
+
+
+def test_stack_cooccurrence_artifact_and_web_atlas_matrix() -> None:
+    co_path = REPO_ROOT / "data" / "stack_cooccurrence.json"
+    html_path = REPO_ROOT / "docs" / "index.html"
+    assert co_path.is_file(), "data/stack_cooccurrence.json must exist"
+    assert html_path.is_file(), "docs/index.html must exist"
+
+    co = json.loads(co_path.read_text(encoding="utf-8"))
+    assert co["schema"] == "all_market_ai_jobs.cooccurrence.v1"
+    assert co["top_n"] == 12
+    assert len(co["skills"]) == 12
+    assert len(co["counts_matrix"]) == 12
+    assert len(co["top_pairs"]) == 15
+    assert all(p["lift"] > 0 for p in co["top_pairs"])
+
+    html = html_path.read_text(encoding="utf-8")
+    lower = html.lower()
+    assert 'id="stacks-matrix"' in html
+    assert "Stack Co-Occurrence Matrix &amp; Top Skill Pairings" in html
+    assert 'id="matrixTable"' in html
+    assert 'id="topPairsTbody"' in html
+    assert '"cooccurrence":' in html
+    assert '<script src="http' not in lower
+    assert '<link href="http' not in lower
+    for banned in ("revolutionary", "paradigm shift", "state-of-the-art", "holistic", "unlocks", "seamless"):
+        assert banned not in lower, f"Banned cliché found in docs/index.html: {banned}"
+
 
 
 

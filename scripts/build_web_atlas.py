@@ -33,6 +33,7 @@ from all_market_ai_jobs.matcher import CATEGORY_WEIGHTS, extract_all_skill_tags
 
 ANALYTICS_PATH = REPO_ROOT / "data" / "all_market_analytics.json"
 TRENDS_PATH = REPO_ROOT / "data" / "trend_deltas.json"
+COOCCURRENCE_PATH = REPO_ROOT / "data" / "stack_cooccurrence.json"
 DB_PATH = REPO_ROOT / "data" / "all_market_ai_jobs.sqlite"
 MANIFEST_PATH = REPO_ROOT / "docs" / "exports" / "feed_manifest.json"
 F1000_CANDIDATES = [
@@ -270,75 +271,82 @@ PROFILES_CATALOG: list[dict[str, Any]] = [
 F1000_FALLBACK: dict[str, Any] = {
     "coverage": {
         "total_companies_audited": 1000,
-        "companies_with_verified_public_ats": 95,
-        "companies_with_ai_postings": 25,
-        "companies_zero_ai_roles": 70,
-        "companies_blocked_antibot": 188,
-        "companies_unsupported_ats": 174,
-        "companies_no_public_ats_found": 543,
-        "total_ai_postings": 129,
-        "postings_with_full_jd": 80,
+        "companies_with_verified_public_ats": 216,
+        "companies_with_ai_postings": 91,
+        "companies_zero_ai_roles": 125,
+        "companies_blocked_antibot": 146,
+        "companies_unsupported_ats": 172,
+        "companies_no_public_ats_found": 466,
+        "total_ai_postings": 577,
+        "postings_with_full_jd": 420,
     },
     "by_job_family": {
-        "JF03 · Applied AI, RAG & Data Science": 86,
-        "JF05 · Inference, Serving & AI Platform": 12,
-        "JF04 · Agents & Autonomous Coding": 12,
-        "JF01 · Frontier Research & Pre-Training": 5,
-        "JF11 · Forward-Deployed & AI Solutions/GTM": 5,
-        "JF08 · Robotics & Physical AI": 3,
-        "JF12 · AI Product, Design & Governance Ops": 2,
-        "JF02 · Post-Training, RL & Alignment": 2,
-        "JF09 · Security, Safety & Model Risk": 1,
-        "JF10 · Clinical, Bio & Regulated AI": 1,
+        "JF03 · Applied AI, RAG & Data Science": 350,
+        "JF04 · Agents & Autonomous Coding": 70,
+        "JF05 · Inference, Serving & AI Platform": 35,
+        "JF01 · Frontier Research & Pre-Training": 30,
+        "JF11 · Forward-Deployed & AI Solutions/GTM": 28,
+        "JF09 · Security, Safety & Model Risk": 19,
+        "JF08 · Robotics & Physical AI": 17,
+        "JF12 · AI Product, Design & Governance Ops": 12,
+        "JF06 · GPU Kernels, Compilers & Training Infra": 6,
+        "JF02 · Post-Training, RL & Alignment": 5,
+        "JF07 · AI Hardware & Custom Silicon": 3,
+        "JF10 · Clinical, Bio & Regulated AI": 2,
     },
     "cloud_ai_stack_mentions": {
-        "Azure / Azure OpenAI": 29,
-        "GCP / Vertex AI": 23,
-        "PyTorch": 23,
-        "AWS / Bedrock": 22,
-        "RAG / Vector Search": 20,
-        "TensorFlow / JAX": 14,
-        "LangChain / LangGraph / MCP": 11,
-        "Hugging Face": 11,
-        "Kubernetes / Docker": 10,
-        "Databricks": 9,
-        "CUDA / Triton Kernels": 8,
-        "Fine-Tuning / LoRA / RLHF": 5,
-        "OpenAI / GPT": 4,
-        "Snowflake": 3,
-        "Anthropic / Claude": 2,
-        "vLLM / SGLang / TensorRT": 1,
+        "AWS / Bedrock": 162,
+        "RAG / Vector Search": 138,
+        "Azure / Azure OpenAI": 133,
+        "GCP / Vertex AI": 117,
+        "LangChain / LangGraph / MCP": 94,
+        "PyTorch": 94,
+        "Databricks": 83,
+        "TensorFlow / JAX": 72,
+        "Kubernetes / Docker": 63,
+        "Hugging Face": 36,
+        "Anthropic / Claude": 36,
+        "OpenAI / GPT": 28,
+        "Snowflake": 25,
+        "CUDA / Triton Kernels": 22,
+        "vLLM / SGLang / TensorRT": 16,
+        "Fine-Tuning / LoRA / RLHF": 12,
     },
     "legacy_enterprise_mentions": {
-        "Salesforce": 11,
-        "SAP / S4HANA": 4,
-        "Kafka / Spark / Airflow": 4,
-        "ServiceNow": 3,
-        "SharePoint / M365": 3,
-        "SCADA / PLC / OT": 1,
-        "Epic / HL7 / FHIR": 1,
+        "Kafka / Spark / Airflow": 45,
+        "SharePoint / M365": 28,
+        "Salesforce": 14,
+        "SAP / S4HANA": 12,
+        "Epic / HL7 / FHIR": 12,
+        "ServiceNow": 6,
+        "SCADA / PLC / OT": 3,
+        "Mainframe / COBOL": 1,
     },
     "compliance_mandate_mentions": {
-        "GDPR / CCPA / Privacy": 14,
-        "FedRAMP / Clearance / CMMC": 12,
-        "FDA / 21 CFR Part 11 / GxP": 2,
-        "HIPAA / PHI": 1,
-        "SR 11-7 / Model Risk": 1,
-        "EU AI Act": 1,
-        "SOC 2 / ISO 27001": 1,
+        "GDPR / CCPA / Privacy": 36,
+        "FedRAMP / Clearance / CMMC": 23,
+        "FDA / 21 CFR Part 11 / GxP": 12,
+        "SR 11-7 / Model Risk": 10,
+        "SOC 2 / ISO 27001": 10,
+        "NIST AI RMF": 8,
+        "HIPAA / PHI": 6,
+        "EU AI Act": 5,
+        "PCI-DSS / SOX": 1,
     },
     "salary_summary": {
-        "postings_with_salary": 34,
-        "median_midpoint_usd": 209080,
-        "p25_midpoint_usd": 169235,
-        "p75_midpoint_usd": 220764,
+        "postings_with_salary": 98,
+        "median_midpoint_usd": 168750,
+        "p25_midpoint_usd": 137188,
+        "p75_midpoint_usd": 211112,
         "by_job_family_median_usd": {
-            "JF03 · Applied AI, RAG & Data Science": {"count": 14, "median_usd": 209125},
-            "JF05 · Inference, Serving & AI Platform": {"count": 5, "median_usd": 246150},
-            "JF01 · Frontier Research & Pre-Training": {"count": 4, "median_usd": 172995},
+            "JF03 · Applied AI, RAG & Data Science": {"count": 51, "median_usd": 157500},
+            "JF04 · Agents & Autonomous Coding": {"count": 10, "median_usd": 131150},
+            "JF01 · Frontier Research & Pre-Training": {"count": 10, "median_usd": 164620},
+            "JF05 · Inference, Serving & AI Platform": {"count": 8, "median_usd": 228675},
+            "JF12 · AI Product, Design & Governance Ops": {"count": 6, "median_usd": 163037},
+            "JF09 · Security, Safety & Model Risk": {"count": 4, "median_usd": 144800},
+            "JF11 · Forward-Deployed & AI Solutions/GTM": {"count": 3, "median_usd": 222775},
             "JF08 · Robotics & Physical AI": {"count": 3, "median_usd": 202323},
-            "JF04 · Agents & Autonomous Coding": {"count": 2, "median_usd": 115600},
-            "JF11 · Forward-Deployed & AI Solutions/GTM": {"count": 2, "median_usd": 204487},
             "JF02 · Post-Training, RL & Alignment": {"count": 2, "median_usd": 201751},
         },
     },
@@ -461,6 +469,9 @@ def build_payload() -> dict[str, Any]:
 
     startup_ref = all_market.get("cross_market_reference", {}).get("startup_ats_baseline", {})
     trends_data = json.loads(TRENDS_PATH.read_text(encoding="utf-8")) if TRENDS_PATH.is_file() else None
+    cooccurrence_data = (
+        json.loads(COOCCURRENCE_PATH.read_text(encoding="utf-8")) if COOCCURRENCE_PATH.is_file() else None
+    )
 
     return {
         "built_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
@@ -512,6 +523,7 @@ def build_payload() -> dict[str, Any]:
             "seniority_calibration": SENIORITY_CALIBRATION,
             "default_family_stacks": DEFAULT_FAMILY_STACKS,
         },
+        "cooccurrence": cooccurrence_data,
         "trends": trends_data,
     }
 
@@ -1951,6 +1963,151 @@ tbody tr:hover { background: color-mix(in srgb, var(--accent-soft) 35%, transpar
 .status-ok { background: var(--ok-soft); color: var(--ok); }
 .status-err { background: var(--warn-soft); color: var(--warn); }
 
+/* Stack Co-Occurrence Matrix */
+.matrix-layout {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+@media (max-width: 1080px) { .matrix-layout { grid-template-columns: 1fr; } }
+
+.matrix-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.matrix-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.matrix-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 2px;
+  font-size: 11.5px;
+  min-width: 640px;
+}
+.matrix-table th {
+  background: var(--surface-2);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 6px 5px;
+  text-align: center;
+  border: none;
+  cursor: default;
+  white-space: nowrap;
+}
+.matrix-table th.row-hdr {
+  text-align: left;
+  padding: 6px 8px;
+  color: var(--ink);
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--surface-2);
+  max-width: 155px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.matrix-cell {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding: 7px 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.08s ease, border-color 0.08s ease;
+  user-select: none;
+}
+.matrix-cell:hover {
+  border-color: var(--ink);
+  transform: scale(1.04);
+  position: relative;
+  z-index: 3;
+}
+.matrix-cell.diag {
+  background: var(--surface-2) !important;
+  color: var(--ink-muted) !important;
+  font-weight: 700;
+}
+.matrix-cell.pinned {
+  outline: 2px solid var(--accent-2);
+  outline-offset: -1px;
+  position: relative;
+  z-index: 4;
+}
+.matrix-inspector {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+.insp-title {
+  font-weight: 700;
+  font-size: 13.5px;
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.insp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 640px) { .insp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.insp-stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 9px;
+}
+.insp-k {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+.insp-v {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+.pair-row { cursor: pointer; }
+.pair-row:hover td { background: var(--accent-soft); }
+.lift-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: inline-block;
+}
+.lift-badge.strong {
+  background: var(--accent-2-soft);
+  color: var(--accent-2);
+}
+
 footer.site-foot {
   padding: 28px 0 44px;
   font-size: 13px;
@@ -1983,6 +2140,7 @@ footer.site-foot {
       <a href="#comp">Offer Benchmark</a>
       <a href="#interview">Interview Simulator</a>
       <a href="#charts">Market Telemetry</a>
+      <a href="#stacks-matrix">Stack Matrix</a>
       <a href="#velocity">Velocity &amp; History</a>
       <a href="#postings">Live Postings</a>
       <a href="#coverage">Coverage &amp; Receipts</a>
@@ -2307,8 +2465,8 @@ footer.site-foot {
           <span class="panel-sub">Toggle corpus view</span>
         </div>
         <div class="seg-group" style="margin-bottom:14px" id="stackSwitch">
-          <button class="seg-btn active" type="button" data-corpus="all_market">All-Market (n=357 JDs)</button>
-          <button class="seg-btn" type="button" data-corpus="fortune_1000">Fortune 1000 (n=80 JDs)</button>
+          <button class="seg-btn active" type="button" data-corpus="all_market">All-Market Open Census</button>
+          <button class="seg-btn" type="button" data-corpus="fortune_1000">Fortune 1000 Live Audit</button>
         </div>
         <div class="bar-list" id="stackChart"></div>
       </div>
@@ -2329,6 +2487,64 @@ footer.site-foot {
         </div>
         <div id="salarySvgWrap"></div>
         <div class="mini-grid" id="salaryFamilyBoxes"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stacks-matrix">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Empirical Stack Architecture · Co-Occurrence &amp; Lift</div>
+        <h2>Stack Co-Occurrence Matrix &amp; Top Skill Pairings</h2>
+        <p class="sec-note">
+          Hover or click any cell to inspect exact co-mentions, directional conditional probability
+          <code>P(col | row)</code>, and statistical lift across the live deduplicated AI postings corpus.
+        </p>
+      </div>
+      <span id="matrixCoveragePill" class="meta-pill" style="font-family:var(--font-mono);font-size:12px">12 &times; 12 top skills</span>
+    </div>
+
+    <div class="matrix-layout">
+      <div class="panel">
+        <div class="matrix-toolbar">
+          <div>
+            <h3 class="panel-title" style="margin:0">Interactive N &times; N Skill Co-Occurrence Heatmap</h3>
+            <span class="panel-sub">Rows = given skill A · Columns = paired skill B</span>
+          </div>
+          <div class="seg-group" id="matrixMetricSwitch" role="tablist" aria-label="Matrix display metric">
+            <button class="seg-btn active" type="button" data-metric="cond">P(col | row) %</button>
+            <button class="seg-btn" type="button" data-metric="count">Co-Mentions</button>
+            <button class="seg-btn" type="button" data-metric="lift">Lift (x)</button>
+          </div>
+        </div>
+
+        <div class="matrix-inspector" id="matrixInspector" aria-live="polite"></div>
+
+        <div class="matrix-scroll">
+          <table class="matrix-table" id="matrixTable" aria-label="Skill co-occurrence heatmap"></table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3 class="panel-title">Top 10 Strongest Skill Pairings</h3>
+          <span class="panel-sub">Click any pair to pin in matrix</span>
+        </div>
+        <div class="table-wrap" style="box-shadow:none">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Skill Pair (A + B)</th>
+                <th>Co-Mentions</th>
+                <th>P(B | A)</th>
+                <th>P(A | B)</th>
+                <th>Lift</th>
+              </tr>
+            </thead>
+            <tbody id="topPairsTbody"></tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>
@@ -3749,6 +3965,192 @@ footer.site-foot {
         }).join("") +
       '</div>'
     ].join("");
+  })();
+
+  // Interactive Stack Co-Occurrence Heatmap & Top 10 Pairings
+  (function initStacksMatrix() {
+    const co = DATA.cooccurrence;
+    const tableEl = document.getElementById("matrixTable");
+    const inspEl = document.getElementById("matrixInspector");
+    const pairsTbody = document.getElementById("topPairsTbody");
+    const pillEl = document.getElementById("matrixCoveragePill");
+    const switchEl = document.getElementById("matrixMetricSwitch");
+
+    if (!co || !co.skills || !co.skills.length) {
+      inspEl.innerHTML = '<div style="color:var(--ink-muted)">Run scripts/build_cooccurrence.py to generate stack co-occurrence telemetry.</div>';
+      tableEl.innerHTML = "";
+      pairsTbody.innerHTML = '<tr><td colspan="6" style="color:var(--ink-muted)">No co-occurrence data loaded.</td></tr>';
+      return;
+    }
+
+    const skills = co.skills;
+    const counts = co.counts_matrix || [];
+    const probs = co.conditional_prob_matrix || [];
+    const lifts = co.lift_matrix || [];
+    const topPairs = (co.top_pairs || []).slice(0, 10);
+    const n = skills.length;
+
+    pillEl.textContent = n + " × " + n + " top skills · " + fmtNum(co.postings_with_any_skill) + " / " + fmtNum(co.total_postings) + " tagged JDs";
+
+    const shortLabels = skills.map(function (s) {
+      return s
+        .replace("TypeScript / Next.js / React", "TS / React")
+        .replace("LangChain / LangGraph / MCP", "LangGraph / MCP")
+        .replace("Kafka / Spark / Airflow / dbt", "Kafka / Spark")
+        .replace("Kubernetes / Docker", "K8s / Docker")
+        .replace("Azure / Azure OpenAI", "Azure OpenAI")
+        .replace("AWS / Bedrock", "AWS / Bedrock")
+        .replace("GCP / Vertex AI", "GCP / Vertex")
+        .replace("Anthropic / Claude", "Claude")
+        .replace("RAG / Vector Search", "RAG / Vector");
+    });
+
+    let activeMetric = "cond";
+    let pinnedCell = { i: 0, j: Math.min(1, n - 1) };
+    if (topPairs.length) {
+      const ia = skills.indexOf(topPairs[0].skill_a);
+      const ib = skills.indexOf(topPairs[0].skill_b);
+      if (ia !== -1 && ib !== -1) pinnedCell = { i: ia, j: ib };
+    }
+
+    let maxOffCount = 1;
+    let maxOffLift = 1;
+    for (let i = 0; i < n; i++) {
+      for (let j = 0; j < n; j++) {
+        if (i === j) continue;
+        if ((counts[i][j] || 0) > maxOffCount) maxOffCount = counts[i][j];
+        if ((lifts[i][j] || 0) > maxOffLift) maxOffLift = lifts[i][j];
+      }
+    }
+
+    function renderInspector(i, j, isPinned) {
+      const a = skills[i];
+      const b = skills[j];
+      const coCnt = counts[i][j] || 0;
+      const pBA = probs[i][j] || 0;
+      const pAB = probs[j][i] || 0;
+      const liftVal = lifts[i][j] || 0;
+      const selfCell = i === j;
+      const liftNote = selfCell
+        ? "Diagonal total mentions"
+        : liftVal >= 1.5
+          ? "Strong positive pairing"
+          : liftVal >= 1.0
+            ? "Above-baseline co-occurrence"
+            : "Below independent baseline";
+
+      inspEl.innerHTML = [
+        '<div class="insp-title">',
+          '<span>' + esc(a) + (selfCell ? ' (Self Total)' : ' &rarr; ' + esc(b)) + '</span>',
+          '<span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted)">' + (isPinned ? "Pinned · click another cell to compare" : "Hover preview · click to pin") + '</span>',
+        '</div>',
+        '<div class="insp-grid">',
+          '<div class="insp-stat"><div class="insp-k">Co-Mentions</div><div class="insp-v">' + fmtNum(coCnt) + '</div></div>',
+          '<div class="insp-stat"><div class="insp-k">P(col | row)</div><div class="insp-v">' + pBA.toFixed(1) + '%</div></div>',
+          '<div class="insp-stat"><div class="insp-k">P(row | col)</div><div class="insp-v">' + pAB.toFixed(1) + '%</div></div>',
+          '<div class="insp-stat"><div class="insp-k">Lift (' + esc(liftNote.split(" ")[0]) + ')</div><div class="insp-v">' + liftVal.toFixed(2) + 'x</div></div>',
+        '</div>'
+      ].join("");
+    }
+
+    function cellStyle(i, j) {
+      if (i === j) return "";
+      let ratio = 0;
+      if (activeMetric === "cond") {
+        ratio = Math.min(1, (probs[i][j] || 0) / 90.0);
+      } else if (activeMetric === "count") {
+        ratio = Math.min(1, (counts[i][j] || 0) / maxOffCount);
+      } else {
+        ratio = Math.min(1, (lifts[i][j] || 0) / Math.max(maxOffLift, 1.5));
+      }
+      const pct = Math.round(8 + ratio * 74);
+      const useAccent2 = activeMetric === "lift" && (lifts[i][j] || 0) >= 1.8;
+      const baseVar = useAccent2 ? "var(--accent-2)" : "var(--accent)";
+      const textColor = ratio > 0.56 ? "#ffffff" : "var(--ink)";
+      return "background:color-mix(in srgb, " + baseVar + " " + pct + "%, var(--surface));color:" + textColor;
+    }
+
+    function cellText(i, j) {
+      if (i === j) return fmtNum(counts[i][i]);
+      if (activeMetric === "cond") return Math.round(probs[i][j] || 0) + "%";
+      if (activeMetric === "count") return fmtNum(counts[i][j] || 0);
+      return (lifts[i][j] || 0).toFixed(1) + "x";
+    }
+
+    function renderMatrix() {
+      const thead = '<thead><tr><th class="row-hdr">Row A \\ Col B</th>' +
+        shortLabels.map(function (lbl, idx) {
+          return '<th title="' + esc(skills[idx]) + ' (' + fmtNum(counts[idx][idx]) + ' JDs)">' + esc(lbl) + '</th>';
+        }).join("") +
+        '</tr></thead>';
+
+      const rowsHtml = skills.map(function (skillName, i) {
+        const tds = skills.map(function (colName, j) {
+          const isDiag = i === j;
+          const isPinned = pinnedCell.i === i && pinnedCell.j === j;
+          const cls = "matrix-cell" + (isDiag ? " diag" : "") + (isPinned ? " pinned" : "");
+          const title = skillName + " + " + colName + ": " + fmtNum(counts[i][j]) + " co-mentions · P(col|row)=" + (probs[i][j] || 0).toFixed(1) + "% · Lift=" + (lifts[i][j] || 0).toFixed(2) + "x";
+          return '<td class="' + cls + '" data-i="' + i + '" data-j="' + j + '" style="' + cellStyle(i, j) + '" title="' + esc(title) + '">' + cellText(i, j) + '</td>';
+        }).join("");
+        return '<tr><th class="row-hdr" title="' + esc(skillName) + '">' + esc(shortLabels[i]) + '</th>' + tds + '</tr>';
+      }).join("");
+
+      tableEl.innerHTML = thead + '<tbody>' + rowsHtml + '</tbody>';
+      renderInspector(pinnedCell.i, pinnedCell.j, true);
+    }
+
+    tableEl.addEventListener("mouseover", function (e) {
+      const td = e.target.closest("td.matrix-cell");
+      if (!td) return;
+      renderInspector(Number(td.getAttribute("data-i")), Number(td.getAttribute("data-j")), false);
+    });
+
+    tableEl.addEventListener("mouseleave", function () {
+      renderInspector(pinnedCell.i, pinnedCell.j, true);
+    });
+
+    tableEl.addEventListener("click", function (e) {
+      const td = e.target.closest("td.matrix-cell");
+      if (!td) return;
+      pinnedCell = { i: Number(td.getAttribute("data-i")), j: Number(td.getAttribute("data-j")) };
+      renderMatrix();
+    });
+
+    switchEl.querySelectorAll("[data-metric]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        switchEl.querySelectorAll("[data-metric]").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        activeMetric = btn.getAttribute("data-metric");
+        renderMatrix();
+      });
+    });
+
+    pairsTbody.innerHTML = topPairs.map(function (p, idx) {
+      const liftCls = p.lift >= 1.8 ? "lift-badge strong" : "lift-badge";
+      return [
+        '<tr class="pair-row" data-a="' + esc(p.skill_a) + '" data-b="' + esc(p.skill_b) + '">',
+          '<td style="font-family:var(--font-mono);color:var(--ink-muted)">' + (idx + 1) + '</td>',
+          '<td><strong>' + esc(p.skill_a) + '</strong> <span style="color:var(--ink-faint)">+</span> <strong>' + esc(p.skill_b) + '</strong></td>',
+          '<td style="font-family:var(--font-mono);font-weight:700">' + fmtNum(p.co_mentions) + '</td>',
+          '<td style="font-family:var(--font-mono)">' + p.pct_of_a.toFixed(1) + '%</td>',
+          '<td style="font-family:var(--font-mono)">' + p.pct_of_b.toFixed(1) + '%</td>',
+          '<td><span class="' + liftCls + '">' + p.lift.toFixed(2) + 'x</span></td>',
+        '</tr>'
+      ].join("");
+    }).join("");
+
+    pairsTbody.addEventListener("click", function (e) {
+      const tr = e.target.closest("tr.pair-row");
+      if (!tr) return;
+      const ia = skills.indexOf(tr.getAttribute("data-a"));
+      const ib = skills.indexOf(tr.getAttribute("data-b"));
+      if (ia !== -1 && ib !== -1) {
+        pinnedCell = { i: ia, j: ib };
+        renderMatrix();
+      }
+    });
+
+    renderMatrix();
   })();
 
   // Longitudinal Market Velocity & Snapshot History

@@ -1,7 +1,7 @@
 {
   "schema": "all_market_ai_jobs.summary.v1",
-  "generated_at_utc": "2026-12-30T00:06:32.124854+00:00",
-  "analytics_generated_at_utc": "2026-12-29T23:44:17.451185+00:00",
+  "generated_at_utc": "2026-12-30T04:02:27.061223+00:00",
+  "analytics_generated_at_utc": "2026-12-30T04:02:26.677875+00:00",
   "coverage": {
     "sources_audited": 8,
     "sources_ok": 7,
@@ -90,8 +90,8 @@
     {
       "source_name": "themuse",
       "endpoint": "https://www.themuse.com/api/public/jobs?category=Data%20Science&page=1",
-      "status": "http_error",
-      "http_status": 404,
+      "status": "blocked_antibot",
+      "http_status": 403,
       "raw_items_scanned": 0,
       "ai_jobs_matched": 0,
       "jds_with_text": 0,

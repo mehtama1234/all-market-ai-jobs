@@ -1,6 +1,6 @@
 {
   "schema": "all_market_ai_jobs.analytics.v1",
-  "generated_at_utc": "2026-12-29T23:44:17.451185+00:00",
+  "generated_at_utc": "2026-12-30T04:02:26.677875+00:00",
   "coverage": {
     "sources_audited": 8,
     "sources_ok": 7,
@@ -96,8 +96,8 @@
       "source_key": "themuse",
       "source_name": "themuse",
       "endpoint": "https://www.themuse.com/api/public/jobs?category=Data%20Science&page=1",
-      "status": "http_error",
-      "http_status": 404,
+      "status": "blocked_antibot",
+      "http_status": 403,
       "raw_items_scanned": 0,
       "ai_jobs_matched": 0,
       "jds_with_text": 0,
@@ -550,8 +550,8 @@
           11
         ],
         [
-          "JF09 \u00b7 Security, Safety & Model Risk",
-          3
+          "JF05 \u00b7 Inference, Serving & AI Platform",
+          2
         ]
       ],
       "top_stacks": [
@@ -566,10 +566,6 @@
         [
           "GCP / Vertex AI",
           19
-        ],
-        [
-          "RAG / Vector Search",
-          10
         ],
         [
           "LangChain / LangGraph / MCP",
@@ -695,8 +691,8 @@
           3
         ],
         [
-          "JF02 \u00b7 Post-Training, RL & Alignment",
-          2
+          "JF12 \u00b7 AI Product, Design & Governance Ops",
+          1
         ]
       ],
       "top_stacks": [
@@ -753,7 +749,7 @@
         ],
         [
           "TypeScript / Next.js / React",
-          12
+          10
         ],
         [
           "RAG / Vector Search",
@@ -769,11 +765,7 @@
         ],
         [
           "AWS / Bedrock",
-          11
-        ],
-        [
-          "Kubernetes / Docker",
-          9
+          7
         ]
       ]
     },
@@ -789,7 +781,7 @@
           6
         ],
         [
-          "JF04 \u00b7 Agents & Autonomous Coding",
+          "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM",
           3
         ],
         [
@@ -873,14 +865,18 @@
     }
   },
   "cross_market_reference": {
-    "fortune_1000_audit": {},
+    "fortune_1000_audit": {
+      "companies_audited": 1000,
+      "ai_postings": 577,
+      "median_midpoint_usd": 168750
+    },
     "startup_ats_baseline": {
       "baseline_postings": 3341,
       "baseline_companies": 389,
       "wave5_live_postings": 21328,
       "wave5_boards": 346,
-      "expansion_sqlite_sha256": "",
-      "expansion_sqlite_unmodified": false
+      "expansion_sqlite_sha256": "8a7f48965217673224aeae78ccdd8fce76746f4a915d877748116c3655bc095b",
+      "expansion_sqlite_unmodified": true
     }
   }
 }
