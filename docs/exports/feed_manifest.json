@@ -1,12 +1,12 @@
 {
   "schema": "all_market_ai_jobs.feeds.v1",
-  "generated_at_utc": "2026-12-30T04:02:27.061223+00:00",
-  "analytics_generated_at_utc": "2026-12-30T04:02:26.677875+00:00",
+  "generated_at_utc": "2026-12-31T16:36:30.593375+00:00",
+  "analytics_generated_at_utc": "2026-12-31T16:36:21.221455+00:00",
   "counts": {
-    "deduplicated_ai_postings": 470,
-    "unique_companies_hiring_ai": 324,
-    "sources_audited": 8,
-    "trend_snapshots": 3,
+    "deduplicated_ai_postings": 938,
+    "unique_companies_hiring_ai": 660,
+    "sources_audited": 9,
+    "trend_snapshots": 4,
     "atom_feed_entries": 100
   },
   "files": [
@@ -15,7 +15,7 @@
       "path": "exports/all_market_ai_jobs.csv",
       "media_type": "text/csv",
       "description": "All deduplicated live AI job postings across audited open public APIs.",
-      "row_count": 470,
+      "row_count": 938,
       "columns": [
         "source_name",
         "company_name",
@@ -31,18 +31,18 @@
         "posted_at",
         "url"
       ],
-      "byte_size": 128227,
-      "sha256": "21579907b7a6f7a70b08e6b5b12236c6aa15061dc3cf16b6f73b6f2cd19622d9"
+      "byte_size": 240554,
+      "sha256": "c370f31504911c20a06fb4d836af7f5044fe9643e0fd30db9d99b827e55359ce"
     },
     {
       "name": "all_market_summary.json",
       "path": "exports/all_market_summary.json",
       "media_type": "application/json",
       "description": "Compact API summary covering coverage, source receipts, job families, stacks, verticals, salaries, and trend deltas.",
-      "row_count": 470,
+      "row_count": 938,
       "schema": "all_market_ai_jobs.summary.v1",
-      "byte_size": 14253,
-      "sha256": "4deefaf38ed8539552a2823089c0e574dbff2aa3d46c86d03a7ff65ddb95635d"
+      "byte_size": 15977,
+      "sha256": "921d02c64c6252755a69081907c78edf6e1f7620f8c9162f08614c2fcfd3c9fc"
     },
     {
       "name": "ai_jobs_feed.xml",
@@ -50,8 +50,8 @@
       "media_type": "application/atom+xml",
       "description": "Atom 1.0 RSS feed of the latest 100 deduplicated live AI job postings.",
       "row_count": 100,
-      "byte_size": 61721,
-      "sha256": "319b052a47aed74d0f582a885e9e5e3657f8c9dd557a1ae22d5ea5cd2073db67"
+      "byte_size": 60354,
+      "sha256": "ac66412c2f805b922c1b56560bf717fbf6f5ccb95a1533d71dda0f66c8e9b288"
     }
   ]
 }

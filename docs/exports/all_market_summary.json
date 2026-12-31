@@ -1,18 +1,18 @@
 {
   "schema": "all_market_ai_jobs.summary.v1",
-  "generated_at_utc": "2026-12-30T04:02:27.061223+00:00",
-  "analytics_generated_at_utc": "2026-12-30T04:02:26.677875+00:00",
+  "generated_at_utc": "2026-12-31T16:36:30.593375+00:00",
+  "analytics_generated_at_utc": "2026-12-31T16:36:21.221455+00:00",
   "coverage": {
-    "sources_audited": 8,
-    "sources_ok": 7,
+    "sources_audited": 9,
+    "sources_ok": 8,
     "sources_blocked_or_error": 1,
-    "raw_items_scanned": 4020,
-    "deduplicated_ai_postings": 470,
+    "raw_items_scanned": 4920,
+    "deduplicated_ai_postings": 938,
     "postings_with_full_jd": 470,
-    "unique_companies_hiring_ai": 324,
-    "single_role_long_tail_companies": 258,
-    "long_tail_company_share_pct": 79.6,
-    "top10_company_posting_share_pct": 14.9
+    "unique_companies_hiring_ai": 660,
+    "single_role_long_tail_companies": 530,
+    "long_tail_company_share_pct": 80.3,
+    "top10_company_posting_share_pct": 9.6
   },
   "source_receipts": [
     {
@@ -64,6 +64,18 @@
       "checked_at_utc": "2026-12-29T23:28:38.471091+00:00"
     },
     {
+      "source_name": "LinkedIn (ScrapeCreators)",
+      "endpoint": "https://api.scrapecreators.com/v1/linkedin/search/jobs",
+      "status": "ok",
+      "http_status": 200,
+      "raw_items_scanned": 900,
+      "ai_jobs_matched": 596,
+      "jds_with_text": 0,
+      "elapsed_ms": 205771.6,
+      "error_note": "",
+      "checked_at_utc": "2026-12-31T16:30:51.192392+00:00"
+    },
+    {
       "source_name": "remoteok",
       "endpoint": "https://remoteok.com/api",
       "status": "ok",
@@ -113,6 +125,7 @@
     }
   ],
   "by_source": {
+    "linkedin_scrapecreators": 468,
     "arbeitnow": 317,
     "jobicy": 57,
     "hn_who_is_hiring": 56,
@@ -122,73 +135,73 @@
     "remotive": 4
   },
   "by_job_family": {
-    "JF03 · Applied AI, RAG & Data Science": 196,
-    "JF04 · Agents & Autonomous Coding": 72,
-    "JF11 · Forward-Deployed & AI Solutions/GTM": 60,
-    "JF09 · Security, Safety & Model Risk": 38,
-    "JF08 · Robotics & Physical AI": 30,
-    "JF05 · Inference, Serving & AI Platform": 28,
-    "JF12 · AI Product, Design & Governance Ops": 17,
-    "JF02 · Post-Training, RL & Alignment": 11,
-    "JF01 · Frontier Research & Pre-Training": 9,
+    "JF03 · Applied AI, RAG & Data Science": 427,
+    "JF11 · Forward-Deployed & AI Solutions/GTM": 118,
+    "JF04 · Agents & Autonomous Coding": 104,
+    "JF08 · Robotics & Physical AI": 70,
+    "JF09 · Security, Safety & Model Risk": 70,
+    "JF12 · AI Product, Design & Governance Ops": 40,
+    "JF05 · Inference, Serving & AI Platform": 35,
+    "JF01 · Frontier Research & Pre-Training": 33,
+    "JF02 · Post-Training, RL & Alignment": 24,
+    "JF06 · GPU Kernels, Compilers & Training Infra": 10,
     "JF07 · AI Hardware & Custom Silicon": 4,
-    "JF06 · GPU Kernels, Compilers & Training Infra": 4,
-    "JF10 · Clinical, Bio & Regulated AI": 1
+    "JF10 · Clinical, Bio & Regulated AI": 3
   },
   "by_seniority": {
-    "Mid / IC": 205,
-    "Staff / Principal / Lead": 123,
-    "Senior": 109,
-    "Exec / VP / Director": 24,
-    "Intern / Entry": 9
+    "Mid / IC": 401,
+    "Senior": 246,
+    "Staff / Principal / Lead": 234,
+    "Exec / VP / Director": 46,
+    "Intern / Entry": 11
   },
   "by_work_mode": {
+    "Unspecified": 471,
     "Onsite": 278,
     "Remote": 155,
-    "Hybrid": 34,
-    "Unspecified": 3
+    "Hybrid": 34
   },
   "by_region": {
+    "Other / Regional": 394,
     "Europe / UK": 256,
-    "Other / Regional": 114,
-    "United States": 64,
+    "United States": 252,
     "Global / Worldwide": 19,
     "APAC": 7,
     "Canada / North America": 6,
     "Latin America": 4
   },
   "by_vertical": {
-    "General / Unspecified": 93,
-    "Robotics, Mobility & Hardware": 67,
+    "General / Unspecified": 490,
+    "Robotics, Mobility & Hardware": 102,
+    "Enterprise SaaS & B2B": 67,
     "DevTools, Cloud & AI Infra": 64,
-    "Enterprise SaaS & B2B": 55,
-    "Fintech, Banking & Insurance": 49,
-    "Healthcare & Biotech": 46,
-    "Commerce, Retail & Media": 37,
+    "Healthcare & Biotech": 58,
+    "Fintech, Banking & Insurance": 54,
+    "Commerce, Retail & Media": 42,
     "Sales, Marketing & RevOps": 27,
-    "Cybersecurity & Trust": 20,
-    "Legal, Gov & Defense": 12
+    "Cybersecurity & Trust": 21,
+    "Legal, Gov & Defense": 13
   },
   "cloud_ai_stack_mentions": {
     "Python": 288,
-    "AWS / Bedrock": 136,
+    "AWS / Bedrock": 141,
     "Kubernetes / Docker": 108,
     "GCP / Vertex AI": 106,
     "TypeScript / Next.js / React": 105,
-    "Anthropic / Claude": 95,
-    "RAG / Vector Search": 94,
+    "Anthropic / Claude": 99,
+    "RAG / Vector Search": 95,
     "LangChain / LangGraph / MCP": 85,
     "Azure / Azure OpenAI": 77,
     "PyTorch": 65,
     "Databricks": 54,
-    "OpenAI / GPT": 46,
+    "OpenAI / GPT": 47,
     "AI Coding & Workflow Tools (Cursor / n8n / Zapier)": 45,
     "TensorFlow / JAX": 43,
-    "Snowflake": 39,
+    "Snowflake": 40,
+    "CUDA / Triton Kernels": 18,
+    "Fine-Tuning / LoRA / RLHF": 18,
     "vLLM / SGLang / TensorRT": 17,
     "Hugging Face": 16,
-    "CUDA / Triton Kernels": 16,
-    "Fine-Tuning / LoRA / RLHF": 15,
     "Voice / Realtime Audio (LiveKit / Whisper)": 3
   },
   "legacy_enterprise_mentions": {
@@ -266,11 +279,19 @@
   "top_hiring_companies": [
     {
       "company": "Nebius",
-      "ai_postings": 14
+      "ai_postings": 15
+    },
+    {
+      "company": "Deloitte",
+      "ai_postings": 15
     },
     {
       "company": "Mistral.ai",
       "ai_postings": 12
+    },
+    {
+      "company": "NVIDIA",
+      "ai_postings": 8
     },
     {
       "company": "Theodo",
@@ -285,7 +306,31 @@
       "ai_postings": 7
     },
     {
+      "company": "Booz Allen Hamilton",
+      "ai_postings": 7
+    },
+    {
+      "company": "JPMorganChase",
+      "ai_postings": 6
+    },
+    {
+      "company": "Lockheed Martin",
+      "ai_postings": 6
+    },
+    {
+      "company": "Optum",
+      "ai_postings": 6
+    },
+    {
+      "company": "TikTok USDS Joint Venture",
+      "ai_postings": 6
+    },
+    {
       "company": "Collaboration Betters The World GmbH",
+      "ai_postings": 5
+    },
+    {
+      "company": "Openai",
       "ai_postings": 5
     },
     {
@@ -294,6 +339,10 @@
     },
     {
       "company": "capco",
+      "ai_postings": 5
+    },
+    {
+      "company": "Amazon Science",
       "ai_postings": 5
     },
     {
@@ -307,50 +356,14 @@
     {
       "company": "Lyric",
       "ai_postings": 4
-    },
-    {
-      "company": "MARGO",
-      "ai_postings": 4
-    },
-    {
-      "company": "Ultratendency",
-      "ai_postings": 4
-    },
-    {
-      "company": "databricks",
-      "ai_postings": 4
-    },
-    {
-      "company": "Masabi",
-      "ai_postings": 4
-    },
-    {
-      "company": "Lemon.io",
-      "ai_postings": 4
-    },
-    {
-      "company": "Proxify",
-      "ai_postings": 4
-    },
-    {
-      "company": "Agilerobotsse",
-      "ai_postings": 3
-    },
-    {
-      "company": "Batch Robotics GmbH",
-      "ai_postings": 3
-    },
-    {
-      "company": "Camunda",
-      "ai_postings": 3
     }
   ],
   "trend_deltas": {
     "schema": "all_market_ai_jobs.trends.v1",
     "mode": "delta_computed",
-    "snapshot_count": 3,
-    "latest_date": "2026-12-29",
-    "previous_date": "2026-12-28",
+    "snapshot_count": 4,
+    "latest_date": "2026-12-31",
+    "previous_date": "2026-12-29",
     "cron_schedule": "Every Monday at 14:00 UTC (cron: 0 14 * * 1)",
     "series": [
       {
@@ -436,131 +449,187 @@
             "count": 105
           }
         ]
+      },
+      {
+        "date": "2026-12-31",
+        "postings": 938,
+        "unique_companies": 660,
+        "median_usd": 190000,
+        "top_stacks": [
+          {
+            "stack": "Python",
+            "count": 288
+          },
+          {
+            "stack": "AWS / Bedrock",
+            "count": 141
+          },
+          {
+            "stack": "Kubernetes / Docker",
+            "count": 108
+          },
+          {
+            "stack": "GCP / Vertex AI",
+            "count": 106
+          },
+          {
+            "stack": "TypeScript / Next.js / React",
+            "count": 105
+          }
+        ]
       }
     ],
     "deltas": {
-      "postings_delta": 31,
-      "postings_delta_pct": 7.06,
-      "companies_delta": 19,
-      "companies_delta_pct": 6.23,
-      "median_usd_delta": 8260,
+      "postings_delta": 468,
+      "postings_delta_pct": 99.57,
+      "companies_delta": 336,
+      "companies_delta_pct": 103.7,
+      "median_usd_delta": 0,
       "fastest_rising_stacks": [
         {
-          "name": "Python",
-          "previous": 269,
-          "current": 288,
-          "delta": 19,
-          "delta_pct": 7.06
-        },
-        {
           "name": "AWS / Bedrock",
-          "previous": 118,
-          "current": 136,
-          "delta": 18,
-          "delta_pct": 15.25
-        },
-        {
-          "name": "GCP / Vertex AI",
-          "previous": 94,
-          "current": 106,
-          "delta": 12,
-          "delta_pct": 12.77
-        },
-        {
-          "name": "Kubernetes / Docker",
-          "previous": 98,
-          "current": 108,
-          "delta": 10,
-          "delta_pct": 10.2
-        },
-        {
-          "name": "RAG / Vector Search",
-          "previous": 85,
-          "current": 94,
-          "delta": 9,
-          "delta_pct": 10.59
-        },
-        {
-          "name": "TypeScript / Next.js / React",
-          "previous": 97,
-          "current": 105,
-          "delta": 8,
-          "delta_pct": 8.25
+          "previous": 136,
+          "current": 141,
+          "delta": 5,
+          "delta_pct": 3.68
         },
         {
           "name": "Anthropic / Claude",
-          "previous": 87,
+          "previous": 95,
+          "current": 99,
+          "delta": 4,
+          "delta_pct": 4.21
+        },
+        {
+          "name": "Fine-Tuning / LoRA / RLHF",
+          "previous": 15,
+          "current": 18,
+          "delta": 3,
+          "delta_pct": 20.0
+        },
+        {
+          "name": "CUDA / Triton Kernels",
+          "previous": 16,
+          "current": 18,
+          "delta": 2,
+          "delta_pct": 12.5
+        },
+        {
+          "name": "RAG / Vector Search",
+          "previous": 94,
           "current": 95,
-          "delta": 8,
-          "delta_pct": 9.2
+          "delta": 1,
+          "delta_pct": 1.06
+        },
+        {
+          "name": "OpenAI / GPT",
+          "previous": 46,
+          "current": 47,
+          "delta": 1,
+          "delta_pct": 2.17
         },
         {
           "name": "Snowflake",
-          "previous": 32,
-          "current": 39,
-          "delta": 7,
-          "delta_pct": 21.88
+          "previous": 39,
+          "current": 40,
+          "delta": 1,
+          "delta_pct": 2.56
         }
       ],
       "fastest_rising_families": [
         {
           "name": "JF03 · Applied AI, RAG & Data Science",
-          "previous": 175,
-          "current": 196,
-          "delta": 21,
-          "delta_pct": 12.0
-        },
-        {
-          "name": "JF04 · Agents & Autonomous Coding",
-          "previous": 67,
-          "current": 72,
-          "delta": 5,
-          "delta_pct": 7.46
-        },
-        {
-          "name": "JF05 · Inference, Serving & AI Platform",
-          "previous": 23,
-          "current": 28,
-          "delta": 5,
-          "delta_pct": 21.74
-        },
-        {
-          "name": "JF09 · Security, Safety & Model Risk",
-          "previous": 36,
-          "current": 38,
-          "delta": 2,
-          "delta_pct": 5.56
+          "previous": 196,
+          "current": 427,
+          "delta": 231,
+          "delta_pct": 117.86
         },
         {
           "name": "JF11 · Forward-Deployed & AI Solutions/GTM",
-          "previous": 59,
-          "current": 60,
-          "delta": 1,
-          "delta_pct": 1.69
+          "previous": 60,
+          "current": 118,
+          "delta": 58,
+          "delta_pct": 96.67
         },
         {
           "name": "JF08 · Robotics & Physical AI",
-          "previous": 29,
-          "current": 30,
-          "delta": 1,
-          "delta_pct": 3.45
+          "previous": 30,
+          "current": 70,
+          "delta": 40,
+          "delta_pct": 133.33
         },
         {
-          "name": "JF06 · GPU Kernels, Compilers & Training Infra",
-          "previous": 3,
-          "current": 4,
-          "delta": 1,
-          "delta_pct": 33.33
+          "name": "JF04 · Agents & Autonomous Coding",
+          "previous": 72,
+          "current": 104,
+          "delta": 32,
+          "delta_pct": 44.44
+        },
+        {
+          "name": "JF09 · Security, Safety & Model Risk",
+          "previous": 38,
+          "current": 70,
+          "delta": 32,
+          "delta_pct": 84.21
+        },
+        {
+          "name": "JF01 · Frontier Research & Pre-Training",
+          "previous": 9,
+          "current": 33,
+          "delta": 24,
+          "delta_pct": 266.67
+        },
+        {
+          "name": "JF12 · AI Product, Design & Governance Ops",
+          "previous": 17,
+          "current": 40,
+          "delta": 23,
+          "delta_pct": 135.29
+        },
+        {
+          "name": "JF02 · Post-Training, RL & Alignment",
+          "previous": 11,
+          "current": 24,
+          "delta": 13,
+          "delta_pct": 118.18
         }
       ],
       "new_top_companies": [
         {
-          "company": "Clipbook",
-          "ai_postings": 4
+          "company": "Deloitte",
+          "ai_postings": 15
         },
         {
-          "company": "Masabi",
-          "ai_postings": 4
+          "company": "NVIDIA",
+          "ai_postings": 8
+        },
+        {
+          "company": "Booz Allen Hamilton",
+          "ai_postings": 7
+        },
+        {
+          "company": "JPMorganChase",
+          "ai_postings": 6
+        },
+        {
+          "company": "Lockheed Martin",
+          "ai_postings": 6
+        },
+        {
+          "company": "Optum",
+          "ai_postings": 6
+        },
+        {
+          "company": "TikTok USDS Joint Venture",
+          "ai_postings": 6
+        },
+        {
+          "company": "Amazon Science",
+          "ai_postings": 5
+        },
+        {
+          "company": "Openai",
+          "ai_postings": 5
         }
       ]
     }

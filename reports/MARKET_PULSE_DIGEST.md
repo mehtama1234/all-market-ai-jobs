@@ -1,74 +1,74 @@
 # Signal Desk · All-Market AI Jobs — Market Pulse & Delta Digest
 
-- **Snapshot Date:** `2026-12-29`
-- **Longitudinal Mode:** `delta_active` (3 snapshots archived)
-- **Source Coverage:** 7/8 open public job APIs healthy
+- **Snapshot Date:** `2026-12-31`
+- **Longitudinal Mode:** `delta_active` (4 snapshots archived)
+- **Source Coverage:** 8/9 open public job APIs healthy
 - **Refresh Schedule:** Every Monday at 14:00 UTC (cron: 0 14 * * 1)
 
 ## Longitudinal Velocity
 
-Comparing `2026-12-28` to `2026-12-29` (`delta_active`):
+Comparing `2026-12-29` to `2026-12-31` (`delta_active`):
 
 | Metric | Period Delta |
 | --- | ---: |
-| Deduplicated AI Postings (`postings_delta`) | +31 (+7.1%) |
-| Unique Companies Hiring AI (`companies_delta`) | +19 (+6.2%) |
-| Median Disclosed Base USD (`median_usd_delta`) | +$8,260 |
+| Deduplicated AI Postings (`postings_delta`) | +468 (+99.6%) |
+| Unique Companies Hiring AI (`companies_delta`) | +336 (+103.7%) |
+| Median Disclosed Base USD (`median_usd_delta`) | $0 |
 
 ### Fastest-Rising Stacks (`fastest_rising_stacks`)
 
 | Stack | Previous | Current | Delta | % Change |
 | --- | ---: | ---: | ---: | ---: |
-| Python | 269 | 288 | +19 | +7.1% |
-| AWS / Bedrock | 118 | 136 | +18 | +15.2% |
-| GCP / Vertex AI | 94 | 106 | +12 | +12.8% |
-| Kubernetes / Docker | 98 | 108 | +10 | +10.2% |
-| RAG / Vector Search | 85 | 94 | +9 | +10.6% |
-| TypeScript / Next.js / React | 97 | 105 | +8 | +8.2% |
+| AWS / Bedrock | 136 | 141 | +5 | +3.7% |
+| Anthropic / Claude | 95 | 99 | +4 | +4.2% |
+| Fine-Tuning / LoRA / RLHF | 15 | 18 | +3 | +20.0% |
+| CUDA / Triton Kernels | 16 | 18 | +2 | +12.5% |
+| RAG / Vector Search | 94 | 95 | +1 | +1.1% |
+| OpenAI / GPT | 46 | 47 | +1 | +2.2% |
 
 ## Headline KPIs
 
 | Metric | Value | Notes |
 | --- | ---: | --- |
-| Raw Items Scanned | 4,020 | Total listings fetched across audited public feeds |
-| Deduplicated AI Postings | 470 | Cross-source deduplicated AI roles with full JD text |
-| Unique Companies Hiring AI | 324 | Normalized employer entities |
-| Long-Tail Company Share | 79.6% | Employers with exactly 1 open AI role |
+| Raw Items Scanned | 4,920 | Total listings fetched across audited public feeds |
+| Deduplicated AI Postings | 938 | Cross-source deduplicated AI roles with full JD text |
+| Unique Companies Hiring AI | 660 | Normalized employer entities |
+| Long-Tail Company Share | 80.3% | Employers with exactly 1 open AI role |
 | Median Disclosed Base (USD) | $190,000 | P25 $150,625 – P75 $222,950 (n=46 USD roles) |
 
 ## Top 6 AI Job Families
 
 | # | Job Family | Postings | Share |
 | ---: | --- | ---: | ---: |
-| 1 | JF03 · Applied AI, RAG & Data Science | 196 | 41.7% |
-| 2 | JF04 · Agents & Autonomous Coding | 72 | 15.3% |
-| 3 | JF11 · Forward-Deployed & AI Solutions/GTM | 60 | 12.8% |
-| 4 | JF09 · Security, Safety & Model Risk | 38 | 8.1% |
-| 5 | JF08 · Robotics & Physical AI | 30 | 6.4% |
-| 6 | JF05 · Inference, Serving & AI Platform | 28 | 6.0% |
+| 1 | JF03 · Applied AI, RAG & Data Science | 427 | 45.5% |
+| 2 | JF11 · Forward-Deployed & AI Solutions/GTM | 118 | 12.6% |
+| 3 | JF04 · Agents & Autonomous Coding | 104 | 11.1% |
+| 4 | JF08 · Robotics & Physical AI | 70 | 7.5% |
+| 5 | JF09 · Security, Safety & Model Risk | 70 | 7.5% |
+| 6 | JF12 · AI Product, Design & Governance Ops | 40 | 4.3% |
 
 ## Top 8 Cloud, AI & Agent Stacks
 
 | # | Stack / Capability | Mentions | Corpus Share |
 | ---: | --- | ---: | ---: |
-| 1 | Python | 288 | 61.3% |
-| 2 | AWS / Bedrock | 136 | 28.9% |
-| 3 | Kubernetes / Docker | 108 | 23.0% |
-| 4 | GCP / Vertex AI | 106 | 22.6% |
-| 5 | TypeScript / Next.js / React | 105 | 22.3% |
-| 6 | Anthropic / Claude | 95 | 20.2% |
-| 7 | RAG / Vector Search | 94 | 20.0% |
-| 8 | LangChain / LangGraph / MCP | 85 | 18.1% |
+| 1 | Python | 288 | 30.7% |
+| 2 | AWS / Bedrock | 141 | 15.0% |
+| 3 | Kubernetes / Docker | 108 | 11.5% |
+| 4 | GCP / Vertex AI | 106 | 11.3% |
+| 5 | TypeScript / Next.js / React | 105 | 11.2% |
+| 6 | Anthropic / Claude | 99 | 10.6% |
+| 7 | RAG / Vector Search | 95 | 10.1% |
+| 8 | LangChain / LangGraph / MCP | 85 | 9.1% |
 
 ## Top 5 Hiring Verticals
 
 | # | Vertical | Postings | Share |
 | ---: | --- | ---: | ---: |
-| 1 | General / Unspecified | 93 | 19.8% |
-| 2 | Robotics, Mobility & Hardware | 67 | 14.3% |
-| 3 | DevTools, Cloud & AI Infra | 64 | 13.6% |
-| 4 | Enterprise SaaS & B2B | 55 | 11.7% |
-| 5 | Fintech, Banking & Insurance | 49 | 10.4% |
+| 1 | General / Unspecified | 490 | 52.2% |
+| 2 | Robotics, Mobility & Hardware | 102 | 10.9% |
+| 3 | Enterprise SaaS & B2B | 67 | 7.1% |
+| 4 | DevTools, Cloud & AI Infra | 64 | 6.8% |
+| 5 | Healthcare & Biotech | 58 | 6.2% |
 
 ## Top 15 Live Disclosed-Salary AI Openings
 
