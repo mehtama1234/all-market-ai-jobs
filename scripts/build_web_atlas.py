@@ -2144,6 +2144,7 @@ footer.site-foot {
       <a href="#velocity">Velocity &amp; History</a>
       <a href="#postings">Live Postings</a>
       <a href="#coverage">Coverage &amp; Receipts</a>
+      <a href="interviews.html">12-Track Interview Simulator</a>
       <a href="digest.html">Market Pulse Digest</a>
       <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle color theme">Theme: Light</button>
     </nav>
@@ -2429,6 +2430,7 @@ footer.site-foot {
       </div>
       <button id="toggleAllRubrics" class="btn" type="button">Expand All Rubrics</button>
       <button id="downloadInterviewMd" class="btn-primary" type="button">Download Interview Pack (.md)</button>
+      <a class="btn" href="interviews.html">Open Standalone 12-Track Simulator &rarr;</a>
     </div>
 
     <div class="interview-context-grid" id="interviewContextGrid"></div>
@@ -4554,6 +4556,12 @@ def render_open_data_bar(manifest_path: Path = MANIFEST_PATH) -> str:
         '<span class="dl-info">'
         '<span class="dl-name">Market Pulse Digest</span>'
         '<span class="dl-meta">2-page print / PDF brief</span>'
+        "</span></a>"
+        '<a class="dl-card" href="interviews.html">'
+        '<span class="dl-badge">LAB</span>'
+        '<span class="dl-info">'
+        '<span class="dl-name">12-Track Interview Simulator</span>'
+        '<span class="dl-meta">JF01–JF12 · 5-round drill packs</span>'
         "</span></a>"
         "</div>"
         "</aside>"

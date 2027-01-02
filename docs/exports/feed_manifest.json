@@ -1,7 +1,7 @@
 {
   "schema": "all_market_ai_jobs.feeds.v1",
-  "generated_at_utc": "2027-01-02T02:10:40.432700+00:00",
-  "analytics_generated_at_utc": "2027-01-02T02:10:39.271927+00:00",
+  "generated_at_utc": "2027-01-02T02:41:03.487517+00:00",
+  "analytics_generated_at_utc": "2027-01-02T02:41:02.712956+00:00",
   "counts": {
     "deduplicated_ai_postings": 1362,
     "unique_companies_hiring_ai": 873,
@@ -31,8 +31,8 @@
         "posted_at",
         "url"
       ],
-      "byte_size": 353623,
-      "sha256": "4d85d9ed2db0acf3e8795cfdfb362bfde06541315b9d950dc279bbf85b1456b1"
+      "byte_size": 357090,
+      "sha256": "df430d6b40527d9d5e4d52ab6ee9a69dbdaffdb39dad864d6ba16e11ab0bfece"
     },
     {
       "name": "all_market_summary.json",
@@ -41,8 +41,8 @@
       "description": "Compact API summary covering coverage, source receipts, job families, stacks, verticals, salaries, and trend deltas.",
       "row_count": 1362,
       "schema": "all_market_ai_jobs.summary.v1",
-      "byte_size": 17142,
-      "sha256": "3ac66d70316b47a919afd687c1c6473c308d4f5fb9233c9ba7b9efbd926f9ea3"
+      "byte_size": 17158,
+      "sha256": "20f058e1a20abc1fca497bd9a60f7efbc8324b4a91bd0aae7f9ba47ab03870c7"
     },
     {
       "name": "ai_jobs_feed.xml",
@@ -50,8 +50,8 @@
       "media_type": "application/atom+xml",
       "description": "Atom 1.0 RSS feed of the latest 100 deduplicated live AI job postings.",
       "row_count": 100,
-      "byte_size": 62082,
-      "sha256": "dd7f352c125b70255170790a2025265312bd23e4b10ee1f46e62fb8cff87295e"
+      "byte_size": 62094,
+      "sha256": "6173b06f1373669b998eb435248f8343ecb30dd2bb7cfda0c66f4f71d8d2c506"
     }
   ]
 }
