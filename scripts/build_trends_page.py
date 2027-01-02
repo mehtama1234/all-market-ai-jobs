@@ -242,7 +242,7 @@ def _render_initial_hero_svg(payload: dict[str, Any], metric_key: str = "dedupli
     stroke = metric["accent"]
 
     markers: list[str] = []
-    for (x, y), val, dt in zip(pts, values, dates):
+    for (x, y), val, dt in zip(pts, values, dates, strict=True):
         markers.append(
             f'<circle cx="{x}" cy="{y}" r="5" fill="#faf6ee" stroke="{stroke}" stroke-width="2.5" />'
             f'<text x="{x}" y="{y - 11}" text-anchor="middle" fill="#1f1b18" font-size="12" '
