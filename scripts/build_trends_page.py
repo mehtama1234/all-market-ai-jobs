@@ -626,7 +626,7 @@ code {{
 }}
 
 @media (max-width: 540px) {{
-  .kpi-grid {{ grid-template-columns: 1fr; }}
+  .kpi-grid {{ grid-template-columns: minmax(0, 1fr); }}
 }}
 
 .kpi-card {{
@@ -639,6 +639,7 @@ code {{
   cursor: pointer;
   font-family: inherit;
   color: inherit;
+  min-width: 0;
   transition: border-color 0.15s ease, transform 0.12s ease;
 }}
 
@@ -712,6 +713,8 @@ code {{
   padding: 20px 22px;
   margin-bottom: 20px;
   box-shadow: var(--shadow);
+  min-width: 0;
+  max-width: 100%;
 }}
 
 .panel-header {{
@@ -808,7 +811,7 @@ code {{
 }}
 
 @media (max-width: 520px) {{
-  .niche-grid {{ grid-template-columns: 1fr; }}
+  .niche-grid {{ grid-template-columns: minmax(0, 1fr); }}
 }}
 
 .niche-card {{
@@ -817,6 +820,7 @@ code {{
   border-left: 3px solid var(--rust);
   border-radius: 6px;
   padding: 11px 12px;
+  min-width: 0;
 }}
 
 .niche-head {{
@@ -1001,16 +1005,17 @@ table.data-table tbody tr.is-niche {{
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 600;
+  max-width: 100%;
 }}
 
 .two-col {{
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   gap: 18px;
 }}
 
 @media (max-width: 880px) {{
-  .two-col {{ grid-template-columns: 1fr; }}
+  .two-col {{ grid-template-columns: minmax(0, 1fr); }}
 }}
 
 .chip-wrap {{
