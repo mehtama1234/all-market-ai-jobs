@@ -2151,6 +2151,7 @@ footer.site-foot {
       <a href="trends.html">Market Trends</a>
       <a href="open-data.html">Open Data</a>
       <a href="cross-census.html">Cross-Census</a>
+      <a href="negotiation.html">Negotiation Planner</a>
       <a href="digest.html">Market Pulse Digest</a>
       <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle color theme">Theme: Light</button>
     </nav>
@@ -4604,6 +4605,12 @@ def render_open_data_bar(manifest_path: Path = MANIFEST_PATH) -> str:
         '<span class="dl-info">'
         '<span class="dl-name">F1000 vs. Open-Market Cross-Census</span>'
         '<span class="dl-meta">Side-by-side pay gap, JF01-JF12, stack &amp; compliance</span>'
+        "</span></a>"
+        '<a class="dl-card" href="negotiation.html">'
+        '<span class="dl-badge">OFFERS</span>'
+        '<span class="dl-info">'
+        '<span class="dl-name">Multi-Offer Negotiation Planner</span>'
+        '<span class="dl-meta">Offer A/B/C total-comp comparator &amp; counter-offer drafter</span>'
         "</span></a>"
         "</div>"
         "</aside>"

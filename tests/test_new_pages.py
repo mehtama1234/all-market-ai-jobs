@@ -19,6 +19,7 @@ NEW_PAGES = (
     "trends.html",
     "open-data.html",
     "cross-census.html",
+    "negotiation.html",
 )
 
 BANNED_CLICHES = (
