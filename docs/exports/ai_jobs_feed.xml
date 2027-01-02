@@ -3,1107 +3,1107 @@
   <title>All-Market AI Jobs Census — Live AI Postings</title>
   <subtitle>Latest 100 deduplicated live AI job postings across audited open public APIs.</subtitle>
   <id>urn:all-market-ai-jobs:feed:v1</id>
-  <updated>2026-12-31T00:00:00Z</updated>
+  <updated>2027-01-02T00:54:44Z</updated>
   <link rel="self" type="application/atom+xml" href="exports/ai_jobs_feed.xml" />
   <link rel="alternate" type="text/html" href="../index.html" />
   <entry>
-    <title>Applied Scientist, Core Search — Amazon</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4455911828/" />
-    <id>urn:all-market-ai-jobs:posting:a87e637945cb8e567bd886d91a8844ef</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <title>Founding Engineer — Clera</title>
+    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/clera/jobs/founding-engineer-2543134896?utm_source=api" />
+    <id>urn:all-market-ai-jobs:posting:c648383920f0fe068a76d9786c4990be</id>
+    <updated>2027-01-02T00:54:44Z</updated>
     <author>
-      <name>Amazon</name>
-    </author>
-    <category term="JF01 · Frontier Research &amp; Pre-Training" />
-    <summary>Region: United States | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>Applied Scientist, Reinforcement Learning, AGI — Amazon</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4498156459/" />
-    <id>urn:all-market-ai-jobs:posting:cc514a6b083f5de1361773a07057164c</id>
-    <updated>2026-12-31T00:00:00Z</updated>
-    <author>
-      <name>Amazon</name>
-    </author>
-    <category term="JF02 · Post-Training, RL &amp; Alignment" />
-    <summary>Region: Other / Regional | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>Principal Applied AI Architect, Applied AI &amp; Data Architecture — Amazon Web Services (AWS)</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4476787839/" />
-    <id>urn:all-market-ai-jobs:posting:00f2a8042f146e31ea76c6234a6648d8</id>
-    <updated>2026-12-31T00:00:00Z</updated>
-    <author>
-      <name>Amazon Web Services (AWS)</name>
+      <name>Clera</name>
     </author>
     <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Other / Regional | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
+    <summary>Region: United States | Work Mode: Remote | Vertical: Fintech, Banking &amp; Insurance | Salary: $200,000–$400,000 USD | Source: himalayas</summary>
   </entry>
   <entry>
-    <title>Senior AI Engineer — Calder Search</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4505741760/" />
-    <id>urn:all-market-ai-jobs:posting:5ab0a1caa6b6ddf9034eed201082413d</id>
-    <updated>2026-12-31T00:00:00Z</updated>
+    <title>Technical Product Manager - AI Investing — Bjak</title>
+    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/bjak/jobs/technical-product-manager-ai-investing-8861551523?utm_source=api" />
+    <id>urn:all-market-ai-jobs:posting:4e05951c5587500ebf2be0a8ea4fc266</id>
+    <updated>2027-01-02T00:49:40Z</updated>
     <author>
-      <name>Calder Search</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: United States | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>Applied AI Data Scientist — Daley And Associates, LLC</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4476381099/" />
-    <id>urn:all-market-ai-jobs:posting:95471b9d524d2acdb386fa44498f7409</id>
-    <updated>2026-12-31T00:00:00Z</updated>
-    <author>
-      <name>Daley And Associates, LLC</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: United States | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>Senior Forward Deployed Engineer, Frontier GenAI — Deloitte</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4419858262/" />
-    <id>urn:all-market-ai-jobs:posting:a14c78a4ef7563a452fdcd106e924dc8</id>
-    <updated>2026-12-31T00:00:00Z</updated>
-    <author>
-      <name>Deloitte</name>
-    </author>
-    <category term="JF11 · Forward-Deployed &amp; AI Solutions/GTM" />
-    <summary>Region: Other / Regional | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>GPU Compiler Engineer - Multiple Levels (Evergreen) — Qualcomm</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4326256332/" />
-    <id>urn:all-market-ai-jobs:posting:c6b64a0913069767e25792f60664051b</id>
-    <updated>2026-12-31T00:00:00Z</updated>
-    <author>
-      <name>Qualcomm</name>
-    </author>
-    <category term="JF06 · GPU Kernels, Compilers &amp; Training Infra" />
-    <summary>Region: Other / Regional | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>Generative AI &amp; Machine Learning Engineer — Thomson Reuters</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4349250403/" />
-    <id>urn:all-market-ai-jobs:posting:77536062c225e45a04663892436c0860</id>
-    <updated>2026-12-31T00:00:00Z</updated>
-    <author>
-      <name>Thomson Reuters</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Other / Regional | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>Sr Machine Learning Engineer — Venmo</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4500495109/" />
-    <id>urn:all-market-ai-jobs:posting:3c8dbed3ddbf7584ab092e4f42005a2b</id>
-    <updated>2026-12-31T00:00:00Z</updated>
-    <author>
-      <name>Venmo</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: United States | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>Senior Consultant – AI Solutions – 1898 &amp; Co. — 1898 &amp; Co.</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4475881272/" />
-    <id>urn:all-market-ai-jobs:posting:64d681041d355f6bcbf161f51d174e6c</id>
-    <updated>2026-12-30T00:00:00Z</updated>
-    <author>
-      <name>1898 &amp; Co.</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Other / Regional | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>Director, AI Product Assurance — 3E</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4499427894/" />
-    <id>urn:all-market-ai-jobs:posting:c4e1592f83d9a6aa42d4d7348ea7bbbc</id>
-    <updated>2026-12-30T00:00:00Z</updated>
-    <author>
-      <name>3E</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Other / Regional | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>Forward Deployed Engineer — Analog Devices</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4454131968/" />
-    <id>urn:all-market-ai-jobs:posting:24f1b574976d17086ca23135e26cfc71</id>
-    <updated>2026-12-30T00:00:00Z</updated>
-    <author>
-      <name>Analog Devices</name>
-    </author>
-    <category term="JF11 · Forward-Deployed &amp; AI Solutions/GTM" />
-    <summary>Region: Other / Regional | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>AI/ML Engineer — Booz Allen Hamilton</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4500074826/" />
-    <id>urn:all-market-ai-jobs:posting:e190bb51c42176247781d0dc56668aca</id>
-    <updated>2026-12-30T00:00:00Z</updated>
-    <author>
-      <name>Booz Allen Hamilton</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Other / Regional | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>AI Engineer Lead — Capital Group</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4490171724/" />
-    <id>urn:all-market-ai-jobs:posting:448dd53e87db92401a71aa1faa896f51</id>
-    <updated>2026-12-30T00:00:00Z</updated>
-    <author>
-      <name>Capital Group</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Other / Regional | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>Artificial Intelligence Scientist IV — Capital Group</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4437014262/" />
-    <id>urn:all-market-ai-jobs:posting:fede4f9073c865a67f71a81396fdd749</id>
-    <updated>2026-12-30T00:00:00Z</updated>
-    <author>
-      <name>Capital Group</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Other / Regional | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>Forward Deployed AI Engineer — Circadia Health</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4488679590/" />
-    <id>urn:all-market-ai-jobs:posting:3bb781da685687eac2a180b8da40928f</id>
-    <updated>2026-12-30T00:00:00Z</updated>
-    <author>
-      <name>Circadia Health</name>
-    </author>
-    <category term="JF11 · Forward-Deployed &amp; AI Solutions/GTM" />
-    <summary>Region: United States | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>Agentic AI Engineer (AVP) — Citi</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4506539708/" />
-    <id>urn:all-market-ai-jobs:posting:1e1f2babda4bdcad422377a16866af87</id>
-    <updated>2026-12-30T00:00:00Z</updated>
-    <author>
-      <name>Citi</name>
-    </author>
-    <category term="JF04 · Agents &amp; Autonomous Coding" />
-    <summary>Region: Other / Regional | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>AI Engineer — Cloud Reboot</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4506545256/" />
-    <id>urn:all-market-ai-jobs:posting:e9afd6ef135a0880a3396aad9d1ef820</id>
-    <updated>2026-12-30T00:00:00Z</updated>
-    <author>
-      <name>Cloud Reboot</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Other / Regional | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>Applied AI /ML Engineer — Cogniify</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4505350643/" />
-    <id>urn:all-market-ai-jobs:posting:fd73e102c8c9bbd85cc49a68e2582476</id>
-    <updated>2026-12-30T00:00:00Z</updated>
-    <author>
-      <name>Cogniify</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: United States | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>Principal Engineer, NLP and Agentic AI — Edwards Lifesciences</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4490475925/" />
-    <id>urn:all-market-ai-jobs:posting:e7fca26051616728d120e70d6125034d</id>
-    <updated>2026-12-30T00:00:00Z</updated>
-    <author>
-      <name>Edwards Lifesciences</name>
-    </author>
-    <category term="JF04 · Agents &amp; Autonomous Coding" />
-    <summary>Region: Other / Regional | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>Senior Data &amp; AI Solutions Architect — Eli Lilly and Company</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4500089111/" />
-    <id>urn:all-market-ai-jobs:posting:387ee102ffd9b0e99ef28e0a4b2930a8</id>
-    <updated>2026-12-30T00:00:00Z</updated>
-    <author>
-      <name>Eli Lilly and Company</name>
-    </author>
-    <category term="JF11 · Forward-Deployed &amp; AI Solutions/GTM" />
-    <summary>Region: Other / Regional | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>Forward Deployed Engineer — HFBAC - Hiring For and Building Awesome Companies</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4507527865/" />
-    <id>urn:all-market-ai-jobs:posting:e314a4eddabc93d4b3d7b9bec54de39f</id>
-    <updated>2026-12-30T00:00:00Z</updated>
-    <author>
-      <name>HFBAC - Hiring For and Building Awesome Companies</name>
-    </author>
-    <category term="JF11 · Forward-Deployed &amp; AI Solutions/GTM" />
-    <summary>Region: United States | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>Vice President, AI Product Manager — JPMorganChase</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4481557090/" />
-    <id>urn:all-market-ai-jobs:posting:2cd3463cc2ea8ce4e6d2abffcbc4f09b</id>
-    <updated>2026-12-30T00:00:00Z</updated>
-    <author>
-      <name>JPMorganChase</name>
+      <name>Bjak</name>
     </author>
     <category term="JF12 · AI Product, Design &amp; Governance Ops" />
-    <summary>Region: United States | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
+    <summary>Region: Europe / UK | Work Mode: Remote | Vertical: Fintech, Banking &amp; Insurance | Source: himalayas</summary>
   </entry>
   <entry>
-    <title>AI/ML Engineer- Digital Experience - Remote — Optum</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4507352985/" />
-    <id>urn:all-market-ai-jobs:posting:79ec93b61e397881a51f623b6c82863d</id>
-    <updated>2026-12-30T00:00:00Z</updated>
+    <title>AI Automation Engineer — Signal Processing Engineer (RF Processing &amp; Analytics)</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.fr/jobs/companies/signal-processing-engineer-rf-processing-analytics/ai-automation-engineer-paris-65324" />
+    <id>urn:all-market-ai-jobs:posting:9155db405b2edf15e853c8a286b4cbc4</id>
+    <updated>2027-01-02T00:40:22Z</updated>
     <author>
-      <name>Optum</name>
+      <name>Signal Processing Engineer (RF Processing &amp; Analytics)</name>
     </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Other / Regional | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
+    <category term="JF04 · Agents &amp; Autonomous Coding" />
+    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Robotics, Mobility &amp; Hardware | Source: arbeitnow</summary>
   </entry>
   <entry>
-    <title>Sr. AI/ML Engineer - Digital Experience - Remote — Optum</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4507360711/" />
-    <id>urn:all-market-ai-jobs:posting:a0da76e918cd2587c3d89e6fabbb7fd7</id>
-    <updated>2026-12-30T00:00:00Z</updated>
+    <title>Software Engineer: Forward Deployed Engineering — Kaluza</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/kaluza/software-engineer-forward-deployed-engineering-bristol-365559" />
+    <id>urn:all-market-ai-jobs:posting:0a3d2b61eb01aba310a6855ed41c8e70</id>
+    <updated>2027-01-02T00:40:20Z</updated>
     <author>
-      <name>Optum</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Other / Regional | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>Staff AI Scientist, Foundation Models — Tempus AI</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4465716112/" />
-    <id>urn:all-market-ai-jobs:posting:3d0e0c46f5992c51041a8987793a4012</id>
-    <updated>2026-12-30T00:00:00Z</updated>
-    <author>
-      <name>Tempus AI</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: United States | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>Chief Transformation Officer (CTO) Artificial Intelligence — Vida Group International</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4506574255/" />
-    <id>urn:all-market-ai-jobs:posting:add61aa6165c4954ba3374c18a665e02</id>
-    <updated>2026-12-30T00:00:00Z</updated>
-    <author>
-      <name>Vida Group International</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Other / Regional | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>Forward Deployed Engineer — Zetta²</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4507531443/" />
-    <id>urn:all-market-ai-jobs:posting:09bca9478e84f44fc225e3d9fb431358</id>
-    <updated>2026-12-30T00:00:00Z</updated>
-    <author>
-      <name>Zetta²</name>
+      <name>Kaluza</name>
     </author>
     <category term="JF11 · Forward-Deployed &amp; AI Solutions/GTM" />
-    <summary>Region: Other / Regional | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
+    <summary>Region: Europe / UK | Work Mode: Hybrid | Vertical: General / Unspecified | Source: arbeitnow</summary>
   </entry>
   <entry>
-    <title>Data Platform &amp; BI Lead (f/m/d) — isaraerospace</title>
-    <link rel="alternate" type="text/html" href="https://www.arbeitnow.com/jobs/companies/isaraerospace/data-platform-bi-lead-parsdorf-bavaria-489896" />
-    <id>urn:all-market-ai-jobs:posting:466facdddbab9fe52177eb4ee89efef8</id>
-    <updated>2026-12-29T21:55:30Z</updated>
+    <title>AWS Data Engineer (Senior) (Freelancer) — Mactores</title>
+    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/174440-aws-data-engineer-senior-freelancer" />
+    <id>urn:all-market-ai-jobs:posting:d46aafcff1a9cc118cadae79991e6ec3</id>
+    <updated>2027-01-01T22:41:23Z</updated>
     <author>
-      <name>isaraerospace</name>
+      <name>Mactores</name>
     </author>
     <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Other / Regional | Work Mode: Onsite | Vertical: Enterprise SaaS &amp; B2B | Source: arbeitnow</summary>
+    <summary>Region: APAC | Work Mode: Remote | Vertical: Enterprise SaaS &amp; B2B | Source: jobicy</summary>
   </entry>
   <entry>
-    <title>Senior Business Data Analyst — Blue Orange Digital</title>
-    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/blue-orange-digital/jobs/senior-business-data-analyst?utm_source=api" />
-    <id>urn:all-market-ai-jobs:posting:f25a3377f4e86991f462269d420459fe</id>
-    <updated>2026-12-29T21:43:13Z</updated>
+    <title>AWS Data Engineer (Senior) — Mactores</title>
+    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/174437-aws-data-engineer-senior-2" />
+    <id>urn:all-market-ai-jobs:posting:9e7dfb0a476beb59629fcdea6d29a249</id>
+    <updated>2027-01-01T22:41:19Z</updated>
     <author>
-      <name>Blue Orange Digital</name>
+      <name>Mactores</name>
     </author>
     <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: United States | Work Mode: Remote | Vertical: Healthcare &amp; Biotech | Salary: $130,000–$160,000 USD | Source: himalayas</summary>
+    <summary>Region: United States | Work Mode: Remote | Vertical: Enterprise SaaS &amp; B2B | Source: jobicy</summary>
   </entry>
   <entry>
-    <title>Senior AI/ML  Engineer - Remote | Romania or Malta — Besedo</title>
-    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/besedo/jobs/senior-ai-ml-engineer-remote-romania-or-malta?utm_source=api" />
-    <id>urn:all-market-ai-jobs:posting:6e764f65231e667d3701570652fc6bcf</id>
-    <updated>2026-12-29T19:36:01Z</updated>
+    <title>AWS Data Engineer (Associate) — Mactores</title>
+    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/174431-aws-data-engineer-associate-2" />
+    <id>urn:all-market-ai-jobs:posting:d6653f268ab727a27f883d0d506baef3</id>
+    <updated>2027-01-01T22:40:45Z</updated>
     <author>
-      <name>Besedo</name>
+      <name>Mactores</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: United States | Work Mode: Remote | Vertical: Enterprise SaaS &amp; B2B | Source: jobicy</summary>
+  </entry>
+  <entry>
+    <title>Database Analyst, Data Operations (SQL Server) — PointClickCare</title>
+    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/174415-database-analyst-data-operations-sql-server" />
+    <id>urn:all-market-ai-jobs:posting:7d38ac804970acc42b07c2b2e02716f1</id>
+    <updated>2027-01-01T21:57:14Z</updated>
+    <author>
+      <name>PointClickCare</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: United States | Work Mode: Remote | Vertical: Healthcare &amp; Biotech | Salary: $84,300–$105,400 USD | Source: jobicy</summary>
+  </entry>
+  <entry>
+    <title>Sr. DevOps Engineer — Cyware</title>
+    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/174412-sr-devops-engineer-2" />
+    <id>urn:all-market-ai-jobs:posting:ccfc15ed0fb7f8c149c1245f24377bed</id>
+    <updated>2027-01-01T21:57:11Z</updated>
+    <author>
+      <name>Cyware</name>
     </author>
     <category term="JF09 · Security, Safety &amp; Model Risk" />
-    <summary>Region: Other / Regional | Work Mode: Remote | Vertical: Fintech, Banking &amp; Insurance | Source: himalayas</summary>
+    <summary>Region: United States | Work Mode: Remote | Vertical: Cybersecurity &amp; Trust | Source: jobicy</summary>
   </entry>
   <entry>
-    <title>Director, Business Solutions — 6sense Insights, Inc.</title>
-    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/6sense-insights-inc/jobs/director-business-solutions?utm_source=api" />
-    <id>urn:all-market-ai-jobs:posting:df3c2f94b6c8503433d35a2bc8dc7b38</id>
-    <updated>2026-12-29T19:35:49Z</updated>
+    <title>Senior Research Scientist — Physicsx</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/physicsx/senior-research-scientist-london-79345" />
+    <id>urn:all-market-ai-jobs:posting:a9de0bcbbd6b0dd0dbf0c010944af062</id>
+    <updated>2027-01-01T21:55:17Z</updated>
     <author>
-      <name>6sense Insights, Inc.</name>
+      <name>Physicsx</name>
+    </author>
+    <category term="JF01 · Frontier Research &amp; Pre-Training" />
+    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Robotics, Mobility &amp; Hardware | Source: arbeitnow</summary>
+  </entry>
+  <entry>
+    <title>Staff Data Scientist, Trust &amp; Safety — Vinteden</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.nl/jobs/companies/vinteden/staff-data-scientist-trust-safety-amsterdam-127159" />
+    <id>urn:all-market-ai-jobs:posting:342309b323594002b61fccceef396832</id>
+    <updated>2027-01-01T21:55:16Z</updated>
+    <author>
+      <name>Vinteden</name>
+    </author>
+    <category term="JF09 · Security, Safety &amp; Model Risk" />
+    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Fintech, Banking &amp; Insurance | Source: arbeitnow</summary>
+  </entry>
+  <entry>
+    <title>Data Scientist H/F - Paris — AVISIA</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.fr/jobs/companies/avisia/data-scientist-h-f-paris-378765" />
+    <id>urn:all-market-ai-jobs:posting:7e6ca0e96b023fc4bd0aaa567b9f5a43</id>
+    <updated>2027-01-01T21:31:35Z</updated>
+    <author>
+      <name>AVISIA</name>
     </author>
     <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: United States | Work Mode: Remote | Vertical: Sales, Marketing &amp; RevOps | Salary: $211,085–$272,591 USD | Source: himalayas</summary>
+    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Commerce, Retail &amp; Media | Source: arbeitnow</summary>
   </entry>
   <entry>
-    <title>AI Data Specialist - Marathi — RWS Group</title>
-    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/rws-group/jobs/ai-data-specialist-marathi?utm_source=api" />
-    <id>urn:all-market-ai-jobs:posting:d9db05d5bf2fb6fa9a4c6b10afdd39e4</id>
-    <updated>2026-12-29T19:35:49Z</updated>
+    <title>Graduate Software Engineer — Synack</title>
+    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/synack/jobs/graduate-software-engineer?utm_source=api" />
+    <id>urn:all-market-ai-jobs:posting:3738d61c48fd8d54295c95176d091dd6</id>
+    <updated>2027-01-01T21:25:16Z</updated>
     <author>
-      <name>RWS Group</name>
+      <name>Synack</name>
     </author>
-    <category term="JF02 · Post-Training, RL &amp; Alignment" />
-    <summary>Region: APAC | Work Mode: Remote | Vertical: Fintech, Banking &amp; Insurance | Source: himalayas</summary>
+    <category term="JF09 · Security, Safety &amp; Model Risk" />
+    <summary>Region: Europe / UK | Work Mode: Remote | Vertical: Cybersecurity &amp; Trust | Source: himalayas</summary>
   </entry>
   <entry>
-    <title>Solutions Architect, AI/ML — Fidus Systems</title>
-    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/fidus-systems/jobs/solutions-architect-ai-ml?utm_source=api" />
-    <id>urn:all-market-ai-jobs:posting:13da59b131d184cb8d9744463fcdf667</id>
-    <updated>2026-12-29T19:35:16Z</updated>
+    <title>Forward Deployed Product Manager — CruxOCM</title>
+    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/cruxocm/jobs/forward-deployed-product-manager?utm_source=api" />
+    <id>urn:all-market-ai-jobs:posting:911e0c2326d9646534e99f0d671c2a4c</id>
+    <updated>2027-01-01T21:25:15Z</updated>
     <author>
-      <name>Fidus Systems</name>
+      <name>CruxOCM</name>
     </author>
     <category term="JF11 · Forward-Deployed &amp; AI Solutions/GTM" />
-    <summary>Region: Canada / North America | Work Mode: Remote | Vertical: Healthcare &amp; Biotech | Source: himalayas</summary>
+    <summary>Region: Canada / North America | Work Mode: Remote | Vertical: Enterprise SaaS &amp; B2B | Salary: CAD 110,000–CAD 150,000 CAD | Source: himalayas</summary>
   </entry>
   <entry>
-    <title>Agentic AI Architect — Tiger Analytics</title>
-    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/tiger-analytics/jobs/agentic-ai-architect?utm_source=api" />
-    <id>urn:all-market-ai-jobs:posting:f78a3fa9c5c932f17532611ec8859c86</id>
-    <updated>2026-12-29T19:34:39Z</updated>
+    <title>Testing Analyst — High Tech Genesis</title>
+    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/high-tech-genesis/jobs/testing-analyst?utm_source=api" />
+    <id>urn:all-market-ai-jobs:posting:8a3651c56f50e5941a22c37e3d530f54</id>
+    <updated>2027-01-01T21:24:56Z</updated>
     <author>
-      <name>Tiger Analytics</name>
+      <name>High Tech Genesis</name>
     </author>
-    <category term="JF04 · Agents &amp; Autonomous Coding" />
-    <summary>Region: United States | Work Mode: Remote | Vertical: Enterprise SaaS &amp; B2B | Source: himalayas</summary>
+    <category term="JF09 · Security, Safety &amp; Model Risk" />
+    <summary>Region: Canada / North America | Work Mode: Remote | Vertical: General / Unspecified | Source: himalayas</summary>
   </entry>
   <entry>
-    <title>Data and BI Developer (Senior) — DecisionPoint Corporation</title>
-    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/decisionpoint-corporation/jobs/data-and-bi-developer-senior?utm_source=api" />
-    <id>urn:all-market-ai-jobs:posting:10535988bac88c9ecaf79f1b14f94093</id>
-    <updated>2026-12-29T19:34:37Z</updated>
+    <title>Engineering Manager, SupportX — SeatGeek</title>
+    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/seatgeek/jobs/engineering-manager-supportx-5257524640?utm_source=api" />
+    <id>urn:all-market-ai-jobs:posting:25c455d4da1140179f27c33d8467eea6</id>
+    <updated>2027-01-01T21:24:55Z</updated>
     <author>
-      <name>DecisionPoint Corporation</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: United States | Work Mode: Remote | Vertical: Robotics, Mobility &amp; Hardware | Source: himalayas</summary>
-  </entry>
-  <entry>
-    <title>Mission Data &amp; AI Business Analyst — DecisionPoint Corporation</title>
-    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/decisionpoint-corporation/jobs/mission-data-ai-business-analyst?utm_source=api" />
-    <id>urn:all-market-ai-jobs:posting:22fedddaf60ce18c8d85741f9278e791</id>
-    <updated>2026-12-29T19:34:37Z</updated>
-    <author>
-      <name>DecisionPoint Corporation</name>
+      <name>SeatGeek</name>
     </author>
     <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: United States | Work Mode: Remote | Vertical: Robotics, Mobility &amp; Hardware | Source: himalayas</summary>
+    <summary>Region: United States | Work Mode: Remote | Vertical: Enterprise SaaS &amp; B2B | Salary: $171,000–$248,000 USD | Source: himalayas</summary>
   </entry>
   <entry>
-    <title>AI Product Engineer Java (m/w/d) — ehotel AG</title>
-    <link rel="alternate" type="text/html" href="https://www.arbeitnow.com/jobs/companies/ehotel-ag/ai-product-engineer-java-berlin-39918" />
-    <id>urn:all-market-ai-jobs:posting:661fb1ab8bed36a4c229986661d262a5</id>
-    <updated>2026-12-29T19:17:22Z</updated>
+    <title>Forward Deployment Engineer — SambaNova Systems</title>
+    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/sambanova/jobs/forward-deployment-engineer-6610574981?utm_source=api" />
+    <id>urn:all-market-ai-jobs:posting:b979ee51c111573bf0b206803dad47b0</id>
+    <updated>2027-01-01T21:24:49Z</updated>
     <author>
-      <name>ehotel AG</name>
-    </author>
-    <category term="JF02 · Post-Training, RL &amp; Alignment" />
-    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: General / Unspecified | Source: arbeitnow</summary>
-  </entry>
-  <entry>
-    <title>Senior Software Engineer — Convera</title>
-    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/173223-senior-software-engineer" />
-    <id>urn:all-market-ai-jobs:posting:68af03a380313b829725cc0031def889</id>
-    <updated>2026-12-29T19:06:33Z</updated>
-    <author>
-      <name>Convera</name>
+      <name>SambaNova Systems</name>
     </author>
     <category term="JF05 · Inference, Serving &amp; AI Platform" />
-    <summary>Region: APAC | Work Mode: Remote | Vertical: DevTools, Cloud &amp; AI Infra | Source: jobicy</summary>
+    <summary>Region: United States | Work Mode: Remote | Vertical: Robotics, Mobility &amp; Hardware | Salary: $138,000–$170,000 USD | Source: himalayas</summary>
   </entry>
   <entry>
-    <title>Fullstack Python Developer - freelance — Lingaro</title>
-    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/173201-fullstack-python-developer-freelance" />
-    <id>urn:all-market-ai-jobs:posting:705ef60fe5a415eab2b141ce8176a65d</id>
-    <updated>2026-12-29T18:12:30Z</updated>
+    <title>Senior AI/ML Engineer — Limbic</title>
+    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/174399-senior-ai-ml-engineer-3" />
+    <id>urn:all-market-ai-jobs:posting:8abaf0857489a3d08e0120cdc242836f</id>
+    <updated>2027-01-01T20:41:19Z</updated>
     <author>
-      <name>Lingaro</name>
+      <name>Limbic</name>
     </author>
     <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Europe / UK | Work Mode: Remote | Vertical: DevTools, Cloud &amp; AI Infra | Source: jobicy</summary>
+    <summary>Region: Canada / North America | Work Mode: Remote | Vertical: Healthcare &amp; Biotech | Salary: CAD 173,000–CAD 192,000 CAD | Source: jobicy</summary>
   </entry>
   <entry>
-    <title>Senior Machine Learning Engineer I // II — Signifyd</title>
-    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/173193-senior-machine-learning-engineer-i-ii-2" />
-    <id>urn:all-market-ai-jobs:posting:ed2b144d7de36c5776f88e54a2718bfb</id>
-    <updated>2026-12-29T17:06:23Z</updated>
+    <title>Senior Machine Learning Engineer — SeatGeek</title>
+    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/174387-senior-machine-learning-engineer-2" />
+    <id>urn:all-market-ai-jobs:posting:6078f2e7ca5b265c122bccf1f35d1316</id>
+    <updated>2027-01-01T19:55:37Z</updated>
     <author>
-      <name>Signifyd</name>
+      <name>SeatGeek</name>
     </author>
     <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: United States | Work Mode: Remote | Vertical: Fintech, Banking &amp; Insurance | Salary: $160,000–$190,000 USD | Source: jobicy</summary>
+    <summary>Region: United States | Work Mode: Remote | Vertical: Fintech, Banking &amp; Insurance | Salary: $145,000–$209,000 USD | Source: jobicy</summary>
   </entry>
   <entry>
-    <title>Staff Software Engineer — AudioEye</title>
-    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/173181-staff-software-engineer" />
-    <id>urn:all-market-ai-jobs:posting:1d77fc44521df89573463550827761b7</id>
-    <updated>2026-12-29T17:05:48Z</updated>
+    <title>Senior Solutions Engineer — Kong Inc.</title>
+    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/174382-senior-solutions-engineer-3" />
+    <id>urn:all-market-ai-jobs:posting:f16a422757dc3be558d2e23466d8010c</id>
+    <updated>2027-01-01T19:52:52Z</updated>
     <author>
-      <name>AudioEye</name>
+      <name>Kong Inc.</name>
     </author>
-    <category term="JF04 · Agents &amp; Autonomous Coding" />
-    <summary>Region: United States | Work Mode: Remote | Vertical: Commerce, Retail &amp; Media | Source: jobicy</summary>
+    <category term="JF11 · Forward-Deployed &amp; AI Solutions/GTM" />
+    <summary>Region: United States | Work Mode: Remote | Vertical: DevTools, Cloud &amp; AI Infra | Salary: $220,000–$250,000 USD | Source: jobicy</summary>
   </entry>
   <entry>
-    <title>Senior AI Engineer (all genders) — GeneralMind</title>
-    <link rel="alternate" type="text/html" href="https://www.arbeitnow.com/jobs/companies/generalmind/senior-ai-engineer-all-genders-berlin-406499" />
-    <id>urn:all-market-ai-jobs:posting:b920d7ad92742ebbf598aee0f630fbbd</id>
-    <updated>2026-12-29T17:02:29Z</updated>
+    <title>Business process, SOX Manager/Senior Manager and AI Specialist - Contractor — Fieldguide</title>
+    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/174380-business-process-sox-manager-senior-manager-and-ai-specialist-contractor" />
+    <id>urn:all-market-ai-jobs:posting:60e12d39a00e04396eba86b29fed5d20</id>
+    <updated>2027-01-01T19:52:50Z</updated>
     <author>
-      <name>GeneralMind</name>
+      <name>Fieldguide</name>
+    </author>
+    <category term="JF07 · AI Hardware &amp; Custom Silicon" />
+    <summary>Region: United States | Work Mode: Remote | Vertical: General / Unspecified | Source: jobicy</summary>
+  </entry>
+  <entry>
+    <title>Senior Data Analyst, Supply — SeatGeek</title>
+    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/174378-senior-data-analyst-supply" />
+    <id>urn:all-market-ai-jobs:posting:c850a7204178a3ab896fc1117dab5e1b</id>
+    <updated>2027-01-01T19:52:47Z</updated>
+    <author>
+      <name>SeatGeek</name>
     </author>
     <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: DevTools, Cloud &amp; AI Infra | Source: arbeitnow</summary>
+    <summary>Region: United States | Work Mode: Remote | Vertical: Commerce, Retail &amp; Media | Salary: $108,000–$157,000 USD | Source: jobicy</summary>
   </entry>
   <entry>
-    <title>Forward Deployed AI Engineer (m/w/d) – Multi-Agent Systems &amp; AI Venture Building — advanced engineering GmbH</title>
-    <link rel="alternate" type="text/html" href="https://www.arbeitnow.com/jobs/companies/advanced-engineering-gmbh/forward-deployed-ai-engineer-multi-agent-systems-ai-venture-building-munich-232597" />
-    <id>urn:all-market-ai-jobs:posting:780218132f7ef7c666bfe4b7e9dc44ad</id>
-    <updated>2026-12-29T17:00:47Z</updated>
+    <title>Staff Product Manager, AI Management — Kong Inc.</title>
+    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/174376-staff-product-manager-ai-management" />
+    <id>urn:all-market-ai-jobs:posting:9551b3ef602a6c23ea584a9b13903253</id>
+    <updated>2027-01-01T19:52:43Z</updated>
     <author>
-      <name>advanced engineering GmbH</name>
+      <name>Kong Inc.</name>
     </author>
-    <category term="JF04 · Agents &amp; Autonomous Coding" />
+    <category term="JF12 · AI Product, Design &amp; Governance Ops" />
+    <summary>Region: United States | Work Mode: Remote | Vertical: General / Unspecified | Salary: $200,000–$220,000 USD | Source: jobicy</summary>
+  </entry>
+  <entry>
+    <title>Software Engineering – Senior Engineer — FICO</title>
+    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/fico/jobs/software-engineering-senior-engineer?utm_source=api" />
+    <id>urn:all-market-ai-jobs:posting:bd0a7130c80c78ae337d64274fc7aeae</id>
+    <updated>2027-01-01T19:51:17Z</updated>
+    <author>
+      <name>FICO</name>
+    </author>
+    <category term="JF09 · Security, Safety &amp; Model Risk" />
+    <summary>Region: United States | Work Mode: Remote | Vertical: DevTools, Cloud &amp; AI Infra | Salary: $122,500–$192,500 USD | Source: himalayas</summary>
+  </entry>
+  <entry>
+    <title>Senior Director, Data Science &amp; Machine Learning — Vibrant Emotional Health</title>
+    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/vibrant-emotional-health/jobs/senior-director-data-science-machine-learning?utm_source=api" />
+    <id>urn:all-market-ai-jobs:posting:7f5a717a201643de2cdc6f059fd5a6b5</id>
+    <updated>2027-01-01T19:31:58Z</updated>
+    <author>
+      <name>Vibrant Emotional Health</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: United States | Work Mode: Remote | Vertical: Enterprise SaaS &amp; B2B | Salary: $140,000–$180,000 USD | Source: himalayas</summary>
+  </entry>
+  <entry>
+    <title>Staff Forward Deployed Engineer — hims &amp;#038; hers</title>
+    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/174365-staff-forward-deployed-engineer-2" />
+    <id>urn:all-market-ai-jobs:posting:164afc43859c80b4669e19080e465bf8</id>
+    <updated>2027-01-01T18:31:32Z</updated>
+    <author>
+      <name>hims &amp;#038; hers</name>
+    </author>
+    <category term="JF11 · Forward-Deployed &amp; AI Solutions/GTM" />
+    <summary>Region: United States | Work Mode: Remote | Vertical: Healthcare &amp; Biotech | Salary: $195,000–$240,000 USD | Source: jobicy</summary>
+  </entry>
+  <entry>
+    <title>Senior Motion Planning Engineer – Autonomous Driving, Land Domain (m/f/d) — Quantum-Systems GmbH</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.com/jobs/companies/quantum-systems-gmbh/senior-motion-planning-engineer-autonomous-driving-land-domain-gilching-174218" />
+    <id>urn:all-market-ai-jobs:posting:8c0c60f1539ad394ca90afea14fc9728</id>
+    <updated>2027-01-01T15:51:44Z</updated>
+    <author>
+      <name>Quantum-Systems GmbH</name>
+    </author>
+    <category term="JF08 · Robotics &amp; Physical AI" />
     <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: General / Unspecified | Source: arbeitnow</summary>
   </entry>
   <entry>
-    <title>Full Stack AI Engineer — 3Y Health</title>
-    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/173178-full-stack-ai-engineer-3" />
-    <id>urn:all-market-ai-jobs:posting:932942d752d4d0a08a17928337093d31</id>
-    <updated>2026-12-29T16:56:12Z</updated>
+    <title>Forward Deployed Engineer — Isembard</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/isembard/forward-deployed-engineer-london-84646" />
+    <id>urn:all-market-ai-jobs:posting:562c33d1bb3e015d7e8779540a380d17</id>
+    <updated>2027-01-01T15:40:16Z</updated>
     <author>
-      <name>3Y Health</name>
+      <name>Isembard</name>
     </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Canada / North America | Work Mode: Remote | Vertical: Healthcare &amp; Biotech | Salary: CAD 150,000–CAD 200,000 CAD | Source: jobicy</summary>
+    <category term="JF11 · Forward-Deployed &amp; AI Solutions/GTM" />
+    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Robotics, Mobility &amp; Hardware | Source: arbeitnow</summary>
   </entry>
   <entry>
-    <title>Embedded Firmware Engineer – Robotics &amp; Embedded Systems — Coprod</title>
-    <link rel="alternate" type="text/html" href="https://www.arbeitnow.ch/jobs/companies/coprod/embedded-firmware-engineer-robotics-embedded-systems-lausanne-29428" />
-    <id>urn:all-market-ai-jobs:posting:b466bd26def4d94704d16b30823b96ad</id>
-    <updated>2026-12-29T15:40:19Z</updated>
+    <title>Forward Deployed Engineer (m/w/d) — Isembard</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.com/jobs/companies/isembard/forward-deployed-engineer-hamburg-410899" />
+    <id>urn:all-market-ai-jobs:posting:7a30d6103ee4d7e4fd89eca868a37db3</id>
+    <updated>2027-01-01T15:40:15Z</updated>
     <author>
-      <name>Coprod</name>
+      <name>Isembard</name>
+    </author>
+    <category term="JF11 · Forward-Deployed &amp; AI Solutions/GTM" />
+    <summary>Region: Other / Regional | Work Mode: Onsite | Vertical: Robotics, Mobility &amp; Hardware | Source: arbeitnow</summary>
+  </entry>
+  <entry>
+    <title>Senior DevOps Engineer &amp; AI Lead (m/w/d) — VanSprint GmbH</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.com/jobs/companies/vansprint-gmbh/devops-engineer-darmstadt-43152" />
+    <id>urn:all-market-ai-jobs:posting:487ffc4ba6b1e3aee6c385a4cc499bf4</id>
+    <updated>2027-01-01T15:32:18Z</updated>
+    <author>
+      <name>VanSprint GmbH</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: Other / Regional | Work Mode: Onsite | Vertical: DevTools, Cloud &amp; AI Infra | Source: arbeitnow</summary>
+  </entry>
+  <entry>
+    <title>Applied Scientist II - Advertiser Optimization — Instacart</title>
+    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/174303-applied-scientist-ii-advertiser-optimization-2" />
+    <id>urn:all-market-ai-jobs:posting:87d3030acbc9a580b913880ef73959a5</id>
+    <updated>2027-01-01T14:41:12Z</updated>
+    <author>
+      <name>Instacart</name>
+    </author>
+    <category term="JF01 · Frontier Research &amp; Pre-Training" />
+    <summary>Region: Canada / North America | Work Mode: Remote | Vertical: Commerce, Retail &amp; Media | Salary: CAD 154,000–CAD 162,500 CAD | Source: jobicy</summary>
+  </entry>
+  <entry>
+    <title>Global Account Manager, Developer Relations - Amazon — NVIDIA</title>
+    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/nvidia/jobs/global-account-manager-developer-relations-amazon?utm_source=api" />
+    <id>urn:all-market-ai-jobs:posting:64c2b9ac0660a0df61c928602eb2145a</id>
+    <updated>2027-01-01T14:10:56Z</updated>
+    <author>
+      <name>NVIDIA</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: United States | Work Mode: Remote | Vertical: Enterprise SaaS &amp; B2B | Salary: $232,500–$546,000 USD | Source: himalayas</summary>
+  </entry>
+  <entry>
+    <title>Business Development Manager – Data Center and AI Infrastructure — Ant-Tech</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.fr/jobs/companies/ant-tech/business-development-manager-data-center-and-ai-infrastructure-paris-227307" />
+    <id>urn:all-market-ai-jobs:posting:aa32507d44957b8c47239b9af453dcee</id>
+    <updated>2027-01-01T13:30:47Z</updated>
+    <author>
+      <name>Ant-Tech</name>
+    </author>
+    <category term="JF05 · Inference, Serving &amp; AI Platform" />
+    <summary>Region: Europe / UK | Work Mode: Hybrid | Vertical: Legal, Gov &amp; Defense | Source: arbeitnow</summary>
+  </entry>
+  <entry>
+    <title>Senior/Staff Machine Learning Scientist, Computer Vision — Relay</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/relay/senior-staff-machine-learning-scientist-computer-vision-london-178884" />
+    <id>urn:all-market-ai-jobs:posting:ba252ba3aac9a4335ad8689c3903f72c</id>
+    <updated>2027-01-01T12:40:13Z</updated>
+    <author>
+      <name>Relay</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: Europe / UK | Work Mode: Hybrid | Vertical: Commerce, Retail &amp; Media | Source: arbeitnow</summary>
+  </entry>
+  <entry>
+    <title>Senior Forward Deployed Engineer — Stratos</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/stratos/senior-forward-deployed-engineer-london-367187" />
+    <id>urn:all-market-ai-jobs:posting:4139a226656ff5cf50c859fa2bb95372</id>
+    <updated>2027-01-01T12:40:13Z</updated>
+    <author>
+      <name>Stratos</name>
+    </author>
+    <category term="JF11 · Forward-Deployed &amp; AI Solutions/GTM" />
+    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Enterprise SaaS &amp; B2B | Source: arbeitnow</summary>
+  </entry>
+  <entry>
+    <title>Lead Machine Learning Engineer — Faculty</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/faculty/lead-machine-learning-engineer-london-277514" />
+    <id>urn:all-market-ai-jobs:posting:c671d1657eb95902a0df81db696385da</id>
+    <updated>2027-01-01T12:40:10Z</updated>
+    <author>
+      <name>Faculty</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Legal, Gov &amp; Defense | Source: arbeitnow</summary>
+  </entry>
+  <entry>
+    <title>Machine Learning Engineer — Faculty</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/faculty/machine-learning-engineer-london-442807" />
+    <id>urn:all-market-ai-jobs:posting:0106e17c253703e952224ac9bbe34a3c</id>
+    <updated>2027-01-01T12:40:10Z</updated>
+    <author>
+      <name>Faculty</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Legal, Gov &amp; Defense | Source: arbeitnow</summary>
+  </entry>
+  <entry>
+    <title>Principal Research Scientist - AI Safety — Faculty</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/faculty/principal-research-scientist-ai-safety-london-426536" />
+    <id>urn:all-market-ai-jobs:posting:6d76dd765156c56b44ee73be695616b6</id>
+    <updated>2027-01-01T12:40:10Z</updated>
+    <author>
+      <name>Faculty</name>
+    </author>
+    <category term="JF09 · Security, Safety &amp; Model Risk" />
+    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Cybersecurity &amp; Trust | Source: arbeitnow</summary>
+  </entry>
+  <entry>
+    <title>Senior Security Engineer, Incident Response — HackerOne</title>
+    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/174231-senior-security-engineer-incident-response" />
+    <id>urn:all-market-ai-jobs:posting:a5c54b1b3c58a141569e1d8380f975a5</id>
+    <updated>2027-01-01T12:31:17Z</updated>
+    <author>
+      <name>HackerOne</name>
+    </author>
+    <category term="JF09 · Security, Safety &amp; Model Risk" />
+    <summary>Region: United States | Work Mode: Remote | Vertical: Fintech, Banking &amp; Insurance | Salary: $143,000–$202,000 USD | Source: jobicy</summary>
+  </entry>
+  <entry>
+    <title>Senior Machine Learning Engineer — Mozilla</title>
+    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/174221-senior-machine-learning-engineer" />
+    <id>urn:all-market-ai-jobs:posting:9ea3f4c0138ad039ee9092304c9ae54c</id>
+    <updated>2027-01-01T12:22:44Z</updated>
+    <author>
+      <name>Mozilla</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: Canada / North America | Work Mode: Remote | Vertical: Commerce, Retail &amp; Media | Salary: CAD 115,000–CAD 170,000 CAD | Source: jobicy</summary>
+  </entry>
+  <entry>
+    <title>Senior Software Engineer — BigID</title>
+    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/174217-senior-software-engineer-4" />
+    <id>urn:all-market-ai-jobs:posting:4f808117860db42ac55c4a70e0e9d31c</id>
+    <updated>2027-01-01T12:22:37Z</updated>
+    <author>
+      <name>BigID</name>
+    </author>
+    <category term="JF09 · Security, Safety &amp; Model Risk" />
+    <summary>Region: Latin America | Work Mode: Remote | Vertical: Cybersecurity &amp; Trust | Source: jobicy</summary>
+  </entry>
+  <entry>
+    <title>Junior AI Automation Engineer (m/w/d) Vollzeit oder Teilzeit — VanSprint GmbH</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.com/jobs/companies/vansprint-gmbh/junior-ai-automation-engineer-vollzeit-oder-teilzeit-darmstadt-158249" />
+    <id>urn:all-market-ai-jobs:posting:f696e8aab8173a3bf87c9bea4c4620b3</id>
+    <updated>2027-01-01T12:02:19Z</updated>
+    <author>
+      <name>VanSprint GmbH</name>
+    </author>
+    <category term="JF04 · Agents &amp; Autonomous Coding" />
+    <summary>Region: Other / Regional | Work Mode: Onsite | Vertical: General / Unspecified | Source: arbeitnow</summary>
+  </entry>
+  <entry>
+    <title>AI Automation Engineer (m/w/d) — VanSprint GmbH</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.com/jobs/companies/vansprint-gmbh/ai-automation-engineer-darmstadt-328488" />
+    <id>urn:all-market-ai-jobs:posting:4bca559d62999be53429abbdb5861a09</id>
+    <updated>2027-01-01T11:17:19Z</updated>
+    <author>
+      <name>VanSprint GmbH</name>
+    </author>
+    <category term="JF04 · Agents &amp; Autonomous Coding" />
+    <summary>Region: Other / Regional | Work Mode: Onsite | Vertical: Commerce, Retail &amp; Media | Source: arbeitnow</summary>
+  </entry>
+  <entry>
+    <title>Robotics Software Engineer – Perception &amp; Autonomy — Kestling</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.ch/jobs/companies/kestling/robotics-software-engineer-perception-autonomy-fullinsdorf-345963" />
+    <id>urn:all-market-ai-jobs:posting:7c9057ddbcf41bd2217143e9b6316340</id>
+    <updated>2027-01-01T11:00:43Z</updated>
+    <author>
+      <name>Kestling</name>
     </author>
     <category term="JF08 · Robotics &amp; Physical AI" />
     <summary>Region: Other / Regional | Work Mode: Onsite | Vertical: Robotics, Mobility &amp; Hardware | Source: arbeitnow</summary>
   </entry>
   <entry>
-    <title>Robotics Research Engineer — Arthur</title>
-    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/arthur/robotics-research-engineer-london-375581" />
-    <id>urn:all-market-ai-jobs:posting:c4f2d29d12881a114a1773edd93f4279</id>
-    <updated>2026-12-29T15:40:18Z</updated>
+    <title>Senior Software Engineer, Internally Deployed Products — ClickUp</title>
+    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/174189-senior-software-engineer-internally-deployed-products-2" />
+    <id>urn:all-market-ai-jobs:posting:9e98b6914341441c0a72aed25d332b24</id>
+    <updated>2027-01-01T10:15:42Z</updated>
     <author>
-      <name>Arthur</name>
-    </author>
-    <category term="JF08 · Robotics &amp; Physical AI" />
-    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Robotics, Mobility &amp; Hardware | Source: arbeitnow</summary>
-  </entry>
-  <entry>
-    <title>Compiler and Tools - Engineer — Invokore</title>
-    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/invokore/compiler-and-tools-engineer-cambridge-330499" />
-    <id>urn:all-market-ai-jobs:posting:b97c669afc52610a8e8cb2414fb900f8</id>
-    <updated>2026-12-29T15:40:18Z</updated>
-    <author>
-      <name>Invokore</name>
-    </author>
-    <category term="JF06 · GPU Kernels, Compilers &amp; Training Infra" />
-    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Robotics, Mobility &amp; Hardware | Source: arbeitnow</summary>
-  </entry>
-  <entry>
-    <title>AI Engineer — Navys</title>
-    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/navys/ai-engineer-london-348768" />
-    <id>urn:all-market-ai-jobs:posting:b02c3150150962de47a63d55ad6f1c38</id>
-    <updated>2026-12-29T15:40:18Z</updated>
-    <author>
-      <name>Navys</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Legal, Gov &amp; Defense | Source: arbeitnow</summary>
-  </entry>
-  <entry>
-    <title>Unpaid Internship- AI-Stable diffusion &amp; Generative AI Image generation — IndieKidz GmbH</title>
-    <link rel="alternate" type="text/html" href="https://www.arbeitnow.com/jobs/companies/indiekidz-gmbh/unpaid-internship-ai-stable-diffusion-generative-ai-image-generation-berlin-291649" />
-    <id>urn:all-market-ai-jobs:posting:4b74ac7f5ce7124d6aad8b3ed446e9dc</id>
-    <updated>2026-12-29T15:30:56Z</updated>
-    <author>
-      <name>IndieKidz GmbH</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Europe / UK | Work Mode: Remote | Vertical: Enterprise SaaS &amp; B2B | Source: arbeitnow</summary>
-  </entry>
-  <entry>
-    <title>Staff Machine Learning Engineer (Credit International ML) — Affirm</title>
-    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/173142-staff-machine-learning-engineer-credit-international-ml" />
-    <id>urn:all-market-ai-jobs:posting:838aeb3cb12f8b18adec9d8c81c364bd</id>
-    <updated>2026-12-29T14:25:30Z</updated>
-    <author>
-      <name>Affirm</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Europe / UK | Work Mode: Remote | Vertical: Fintech, Banking &amp; Insurance | Salary: PLN 365,000–PLN 485,000 PLN | Source: jobicy</summary>
-  </entry>
-  <entry>
-    <title>Founding Senior Software Engineer (Europe – Remote) — Clipbook</title>
-    <link rel="alternate" type="text/html" href="https://www.arbeitnow.nl/jobs/companies/clipbook/founding-senior-software-engineer-europe-remote-amsterdam-424237" />
-    <id>urn:all-market-ai-jobs:posting:d0486a1f1ebaf7677d3ec4eea1e64a77</id>
-    <updated>2026-12-29T12:40:12Z</updated>
-    <author>
-      <name>Clipbook</name>
+      <name>ClickUp</name>
     </author>
     <category term="JF04 · Agents &amp; Autonomous Coding" />
-    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Commerce, Retail &amp; Media | Source: arbeitnow</summary>
+    <summary>Region: United States | Work Mode: Remote | Vertical: DevTools, Cloud &amp; AI Infra | Salary: $160,000–$210,000 USD | Source: jobicy</summary>
   </entry>
   <entry>
-    <title>Founding Senior Software Engineer (Netherlands) — Clipbook</title>
-    <link rel="alternate" type="text/html" href="https://www.arbeitnow.nl/jobs/companies/clipbook/founding-senior-software-engineer-netherlands-amsterdam-312741" />
-    <id>urn:all-market-ai-jobs:posting:22aa3c48ff97b0562222bc6208b77595</id>
-    <updated>2026-12-29T12:40:12Z</updated>
+    <title>Agentic Marketing Associate — Hrtechx</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/hrtechx/agentic-marketing-associate-london-130535" />
+    <id>urn:all-market-ai-jobs:posting:2d97fa7b8b549409d8b992a782c57bc7</id>
+    <updated>2027-01-01T09:55:13Z</updated>
     <author>
-      <name>Clipbook</name>
+      <name>Hrtechx</name>
     </author>
     <category term="JF04 · Agents &amp; Autonomous Coding" />
-    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Commerce, Retail &amp; Media | Source: arbeitnow</summary>
+    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Fintech, Banking &amp; Insurance | Source: arbeitnow</summary>
   </entry>
   <entry>
-    <title>Founding Senior Software Engineer (Germany) — Clipbook</title>
-    <link rel="alternate" type="text/html" href="https://www.arbeitnow.com/jobs/companies/clipbook/founding-senior-software-engineer-germany-berlin-349580" />
-    <id>urn:all-market-ai-jobs:posting:a7394f0d2d780df41cef7af905d8f5f6</id>
-    <updated>2026-12-29T12:40:11Z</updated>
+    <title>Agentic Marketing Engineer — Hrtechx</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/hrtechx/agentic-marketing-engineer-london-431785" />
+    <id>urn:all-market-ai-jobs:posting:bde7204be8531e0c277a119f1eda6234</id>
+    <updated>2027-01-01T09:55:13Z</updated>
     <author>
-      <name>Clipbook</name>
+      <name>Hrtechx</name>
     </author>
     <category term="JF04 · Agents &amp; Autonomous Coding" />
-    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Commerce, Retail &amp; Media | Source: arbeitnow</summary>
+    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Fintech, Banking &amp; Insurance | Source: arbeitnow</summary>
   </entry>
   <entry>
-    <title>Founding Senior Software Engineer (UK + Europe) — Clipbook</title>
-    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/clipbook/founding-senior-software-engineer-uk-europe-london-348139" />
-    <id>urn:all-market-ai-jobs:posting:3342c0afc63851131581b423a77cbc38</id>
-    <updated>2026-12-29T12:40:11Z</updated>
+    <title>AI Automation Engineer — Hrtechx</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/hrtechx/ai-automation-engineer-london-272022" />
+    <id>urn:all-market-ai-jobs:posting:6454f8094db6dd026424a94db400b0ed</id>
+    <updated>2027-01-01T09:55:13Z</updated>
     <author>
-      <name>Clipbook</name>
+      <name>Hrtechx</name>
     </author>
     <category term="JF04 · Agents &amp; Autonomous Coding" />
-    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Commerce, Retail &amp; Media | Source: arbeitnow</summary>
+    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Fintech, Banking &amp; Insurance | Source: arbeitnow</summary>
   </entry>
   <entry>
-    <title>Technical Consultant Voice AI (m/w/d) — Lane One</title>
-    <link rel="alternate" type="text/html" href="https://www.arbeitnow.com/jobs/companies/lane-one/technical-consultant-voice-ai-berlin-68974" />
-    <id>urn:all-market-ai-jobs:posting:b0669ecb91e8e0a0017e81e18d7688a7</id>
-    <updated>2026-12-29T12:01:05Z</updated>
+    <title>AI Engineer — Hrtechx</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/hrtechx/ai-engineer-london-194883" />
+    <id>urn:all-market-ai-jobs:posting:e48c0d278f42448a8cf818f13945e47b</id>
+    <updated>2027-01-01T09:55:13Z</updated>
     <author>
-      <name>Lane One</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Sales, Marketing &amp; RevOps | Source: arbeitnow</summary>
-  </entry>
-  <entry>
-    <title>Staff Data Engineer — Twilio</title>
-    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/173099-staff-data-engineer" />
-    <id>urn:all-market-ai-jobs:posting:1be9dd2c39d435097dc655e62972c6bb</id>
-    <updated>2026-12-29T11:37:38Z</updated>
-    <author>
-      <name>Twilio</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Europe / UK | Work Mode: Remote | Vertical: Enterprise SaaS &amp; B2B | Source: jobicy</summary>
-  </entry>
-  <entry>
-    <title>Senior AI Infrastructure Systems Engineer (R&amp;D / GPU / AI) — Nebius</title>
-    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/173095-senior-ai-infrastructure-systems-engineer-r-d-gpu-ai-2" />
-    <id>urn:all-market-ai-jobs:posting:15bc6a920e159234066b4ccc3ad07cd4</id>
-    <updated>2026-12-29T11:27:54Z</updated>
-    <author>
-      <name>Nebius</name>
-    </author>
-    <category term="JF05 · Inference, Serving &amp; AI Platform" />
-    <summary>Region: Europe / UK | Work Mode: Remote | Vertical: DevTools, Cloud &amp; AI Infra | Source: jobicy</summary>
-  </entry>
-  <entry>
-    <title>Data Scientist — BridgeFund</title>
-    <link rel="alternate" type="text/html" href="https://www.arbeitnow.nl/jobs/companies/bridgefund/data-scientist-amsterdam-106451" />
-    <id>urn:all-market-ai-jobs:posting:9418aab5bf1128772fffa2bb3cf2687b</id>
-    <updated>2026-12-29T09:31:33Z</updated>
-    <author>
-      <name>BridgeFund</name>
+      <name>Hrtechx</name>
     </author>
     <category term="JF03 · Applied AI, RAG &amp; Data Science" />
     <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Fintech, Banking &amp; Insurance | Source: arbeitnow</summary>
   </entry>
   <entry>
-    <title>Data Scientist (m/w/d) — Rewire</title>
-    <link rel="alternate" type="text/html" href="https://www.arbeitnow.com/jobs/companies/rewire/data-scientist-heidelberg-237788" />
-    <id>urn:all-market-ai-jobs:posting:c88f49e12a0235eb06db393769f01a12</id>
-    <updated>2026-12-29T09:31:28Z</updated>
+    <title>AI Engineer, Growth — Hrtechx</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/hrtechx/ai-engineer-growth-london-234231" />
+    <id>urn:all-market-ai-jobs:posting:8e9e8ee5b0f4348b1d4edcdf7dae20b2</id>
+    <updated>2027-01-01T09:55:13Z</updated>
     <author>
-      <name>Rewire</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Sales, Marketing &amp; RevOps | Source: arbeitnow</summary>
-  </entry>
-  <entry>
-    <title>Solution Architect &amp; Tech Lead (w/m/d) – 3D-SaaS und AWS — HydroMapper GmbH</title>
-    <link rel="alternate" type="text/html" href="https://www.arbeitnow.com/jobs/companies/hydromapper-gmbh/solution-architect-tech-lead-3d-saas-und-aws-hamburg-142080" />
-    <id>urn:all-market-ai-jobs:posting:66821cea6dcd13700200a5bcda2ab48d</id>
-    <updated>2026-12-29T08:30:55Z</updated>
-    <author>
-      <name>HydroMapper GmbH</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Other / Regional | Work Mode: Remote | Vertical: Enterprise SaaS &amp; B2B | Source: arbeitnow</summary>
-  </entry>
-  <entry>
-    <title>Staff Engineer, Data &amp; ML Infrastructure — Motional</title>
-    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/173063-staff-engineer-data-ml-infrastructure" />
-    <id>urn:all-market-ai-jobs:posting:0982eaa6b6c860a9b1493ce071dc3b68</id>
-    <updated>2026-12-29T08:26:43Z</updated>
-    <author>
-      <name>Motional</name>
-    </author>
-    <category term="JF08 · Robotics &amp; Physical AI" />
-    <summary>Region: United States | Work Mode: Remote | Vertical: DevTools, Cloud &amp; AI Infra | Salary: $172,000–$229,000 USD | Source: jobicy</summary>
-  </entry>
-  <entry>
-    <title>Staff Product Manager, Agentic Experience — Photoroom</title>
-    <link rel="alternate" type="text/html" href="https://www.arbeitnow.fr/jobs/companies/photoroom/staff-product-manager-agentic-experience-paris-288659" />
-    <id>urn:all-market-ai-jobs:posting:de3a017381bb032492378567674fb1bd</id>
-    <updated>2026-12-29T06:40:17Z</updated>
-    <author>
-      <name>Photoroom</name>
-    </author>
-    <category term="JF04 · Agents &amp; Autonomous Coding" />
-    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Commerce, Retail &amp; Media | Source: arbeitnow</summary>
-  </entry>
-  <entry>
-    <title>Data Engineer, AI &amp; Analytics (Remote - Contractor) — Masabi</title>
-    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/172999-data-engineer-ai-analytics-remote-contractor-2" />
-    <id>urn:all-market-ai-jobs:posting:9191bd7f0e0413eb42a292bca5743c78</id>
-    <updated>2026-12-29T05:18:01Z</updated>
-    <author>
-      <name>Masabi</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Europe / UK | Work Mode: Remote | Vertical: DevTools, Cloud &amp; AI Infra | Source: jobicy</summary>
-  </entry>
-  <entry>
-    <title>AI Engineer (Remote - Contractor) — Masabi</title>
-    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/172997-ai-engineer-remote-contractor-2" />
-    <id>urn:all-market-ai-jobs:posting:0c883bc562333a15720e18b79cc4e0ba</id>
-    <updated>2026-12-29T05:17:58Z</updated>
-    <author>
-      <name>Masabi</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Other / Regional | Work Mode: Remote | Vertical: DevTools, Cloud &amp; AI Infra | Source: jobicy</summary>
-  </entry>
-  <entry>
-    <title>Data Engineer, AI &amp; Analytics (FTC) — Masabi</title>
-    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/172995-data-engineer-ai-analytics-ftc-2" />
-    <id>urn:all-market-ai-jobs:posting:98cb982c588afb2247b87bde9fe18325</id>
-    <updated>2026-12-29T05:17:34Z</updated>
-    <author>
-      <name>Masabi</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Europe / UK | Work Mode: Remote | Vertical: DevTools, Cloud &amp; AI Infra | Source: jobicy</summary>
-  </entry>
-  <entry>
-    <title>AI Engineer (FTC) — Masabi</title>
-    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/172992-ai-engineer-ftc-2" />
-    <id>urn:all-market-ai-jobs:posting:def5168f70df509c088de36d982a463c</id>
-    <updated>2026-12-29T05:17:29Z</updated>
-    <author>
-      <name>Masabi</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Europe / UK | Work Mode: Remote | Vertical: DevTools, Cloud &amp; AI Infra | Source: jobicy</summary>
-  </entry>
-  <entry>
-    <title>Data Scientist, Enterprise Analytics — GitLab</title>
-    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/172975-data-scientist-enterprise-analytics" />
-    <id>urn:all-market-ai-jobs:posting:ca2f0ac97465166908c0ebbdbcd38e9a</id>
-    <updated>2026-12-29T03:20:40Z</updated>
-    <author>
-      <name>GitLab</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Europe / UK | Work Mode: Remote | Vertical: Commerce, Retail &amp; Media | Source: jobicy</summary>
-  </entry>
-  <entry>
-    <title>Senior Data Engineer — WOO X</title>
-    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/172968-senior-data-engineer" />
-    <id>urn:all-market-ai-jobs:posting:b25ca88a413e07c9896f2cbf224a78fb</id>
-    <updated>2026-12-29T03:17:51Z</updated>
-    <author>
-      <name>WOO X</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: APAC | Work Mode: Remote | Vertical: Fintech, Banking &amp; Insurance | Source: jobicy</summary>
-  </entry>
-  <entry>
-    <title>Data Engineer — Oddball</title>
-    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/172948-data-engineer" />
-    <id>urn:all-market-ai-jobs:posting:c06757fb1e4576a4ab5dead5c7a2d75c</id>
-    <updated>2026-12-29T02:16:11Z</updated>
-    <author>
-      <name>Oddball</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: United States | Work Mode: Remote | Vertical: Healthcare &amp; Biotech | Salary: $100,000–$130,000 USD | Source: jobicy</summary>
-  </entry>
-  <entry>
-    <title>Senior Software Engineer, Back-end, (Fraud) — Affirm</title>
-    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/172936-senior-software-engineer-back-end-fraud" />
-    <id>urn:all-market-ai-jobs:posting:b847d9fcdb7eabe02cf2ff0ff964e423</id>
-    <updated>2026-12-29T01:20:25Z</updated>
-    <author>
-      <name>Affirm</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Europe / UK | Work Mode: Remote | Vertical: Fintech, Banking &amp; Insurance | Salary: €86,000–€122,000 EUR | Source: jobicy</summary>
-  </entry>
-  <entry>
-    <title>Senior Software Engineer, Back-end (Fraud) — Affirm</title>
-    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/172934-senior-software-engineer-back-end-fraud-2" />
-    <id>urn:all-market-ai-jobs:posting:d2713f259646e6b0dab21f042e3bdc7d</id>
-    <updated>2026-12-29T01:20:23Z</updated>
-    <author>
-      <name>Affirm</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Europe / UK | Work Mode: Remote | Vertical: Fintech, Banking &amp; Insurance | Salary: PLN 308,000–PLN 428,000 PLN | Source: jobicy</summary>
-  </entry>
-  <entry>
-    <title>Principal AI Security Consultant — Controlplane</title>
-    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/controlplane/principal-ai-security-consultant-397183" />
-    <id>urn:all-market-ai-jobs:posting:3ffd17a307bd209c58a5663eb2425745</id>
-    <updated>2026-12-29T00:55:18Z</updated>
-    <author>
-      <name>Controlplane</name>
-    </author>
-    <category term="JF09 · Security, Safety &amp; Model Risk" />
-    <summary>Region: Global / Worldwide | Work Mode: Onsite | Vertical: Healthcare &amp; Biotech | Source: arbeitnow</summary>
-  </entry>
-  <entry>
-    <title>Lead Data Scientist, Vinted Go Carrier Technology — Vinteden</title>
-    <link rel="alternate" type="text/html" href="https://www.arbeitnow.nl/jobs/companies/vinteden/lead-data-scientist-vinted-go-carrier-technology-amsterdam-251582" />
-    <id>urn:all-market-ai-jobs:posting:c9026d468d4b414ec71985f052b71d89</id>
-    <updated>2026-12-29T00:55:17Z</updated>
-    <author>
-      <name>Vinteden</name>
+      <name>Hrtechx</name>
     </author>
     <category term="JF03 · Applied AI, RAG &amp; Data Science" />
     <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Fintech, Banking &amp; Insurance | Source: arbeitnow</summary>
   </entry>
   <entry>
-    <title>Manager of Data Science &amp; Analytics, Money Movement and Revenue Streams — Vinteden</title>
-    <link rel="alternate" type="text/html" href="https://www.arbeitnow.com/jobs/companies/vinteden/manager-of-data-science-analytics-money-movement-and-revenue-streams-berlin-203150" />
-    <id>urn:all-market-ai-jobs:posting:85314f0a764db201be8f5dfcb5a260fb</id>
-    <updated>2026-12-29T00:55:17Z</updated>
+    <title>Product Manager, Agent Platform — 0G</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.com/jobs/companies/0g/remote-product-manager-agent-platform-88618" />
+    <id>urn:all-market-ai-jobs:posting:00498bb546d087c63942600fe5c5e45d</id>
+    <updated>2027-01-01T09:40:11Z</updated>
     <author>
-      <name>Vinteden</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Fintech, Banking &amp; Insurance | Source: arbeitnow</summary>
-  </entry>
-  <entry>
-    <title>Senior Forward Deployed Google Workspace Engineer (m/f/d) — Zoi</title>
-    <link rel="alternate" type="text/html" href="https://www.arbeitnow.com/jobs/companies/zoi/senior-forward-deployed-google-workspace-engineer-berlin-307839" />
-    <id>urn:all-market-ai-jobs:posting:b1a0c726dfa96b3749a67427320594d1</id>
-    <updated>2026-12-29T00:31:39Z</updated>
-    <author>
-      <name>Zoi</name>
-    </author>
-    <category term="JF11 · Forward-Deployed &amp; AI Solutions/GTM" />
-    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Robotics, Mobility &amp; Hardware | Source: arbeitnow</summary>
-  </entry>
-  <entry>
-    <title>Director of Security Engineering — Everlywell</title>
-    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/172918-director-of-security-engineering" />
-    <id>urn:all-market-ai-jobs:posting:6575554bb2254fdbf5503e94a72097d4</id>
-    <updated>2026-12-29T00:16:54Z</updated>
-    <author>
-      <name>Everlywell</name>
-    </author>
-    <category term="JF09 · Security, Safety &amp; Model Risk" />
-    <summary>Region: United States | Work Mode: Remote | Vertical: Healthcare &amp; Biotech | Salary: $220,000–$260,000 USD | Source: jobicy</summary>
-  </entry>
-  <entry>
-    <title>Senior Machine Learning Engineer — 1872 Consulting</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4498249020/" />
-    <id>urn:all-market-ai-jobs:posting:8d3e89d14f15b445c27545d4581aa033</id>
-    <updated>2026-12-29T00:00:00Z</updated>
-    <author>
-      <name>1872 Consulting</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: United States | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>Senior Engineer - Machine Learning — Berkadia</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4499483431/" />
-    <id>urn:all-market-ai-jobs:posting:a5860d8cb36ae794b95babb5c144fa11</id>
-    <updated>2026-12-29T00:00:00Z</updated>
-    <author>
-      <name>Berkadia</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Other / Regional | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>AI Engineer, Core Product — Clera-US</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4505868623/" />
-    <id>urn:all-market-ai-jobs:posting:8ef32767268bc0ebdca499fb1abfae7c</id>
-    <updated>2026-12-29T00:00:00Z</updated>
-    <author>
-      <name>Clera-US</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: United States | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>Senior Generative AI Engineer — Cognizant</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4498644705/" />
-    <id>urn:all-market-ai-jobs:posting:288f0925b4443f19c0075c2eff33af18</id>
-    <updated>2026-12-29T00:00:00Z</updated>
-    <author>
-      <name>Cognizant</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Other / Regional | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>Forward Deployed Engineer- Palantir — Deloitte</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4419844983/" />
-    <id>urn:all-market-ai-jobs:posting:b4f6695c5821fde2c194744c4bed2e81</id>
-    <updated>2026-12-29T00:00:00Z</updated>
-    <author>
-      <name>Deloitte</name>
-    </author>
-    <category term="JF11 · Forward-Deployed &amp; AI Solutions/GTM" />
-    <summary>Region: Other / Regional | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>LLM / GenAI Engineer — Evlo AI</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4506253112/" />
-    <id>urn:all-market-ai-jobs:posting:c10c773bd6f09a696586083612762a24</id>
-    <updated>2026-12-29T00:00:00Z</updated>
-    <author>
-      <name>Evlo AI</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: United States | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>Machine Learning Engineer — Evlo AI</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4506236734/" />
-    <id>urn:all-market-ai-jobs:posting:3979622aef4cbdafad6a5ee8b23a407c</id>
-    <updated>2026-12-29T00:00:00Z</updated>
-    <author>
-      <name>Evlo AI</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: United States | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>Founding Robotics &amp; Embodied AI Engineer — Ground Kinetics</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4502990397/" />
-    <id>urn:all-market-ai-jobs:posting:01d97c74efef7d06b34c633d283773fc</id>
-    <updated>2026-12-29T00:00:00Z</updated>
-    <author>
-      <name>Ground Kinetics</name>
-    </author>
-    <category term="JF08 · Robotics &amp; Physical AI" />
-    <summary>Region: United States | Work Mode: Unspecified | Vertical: Robotics, Mobility &amp; Hardware | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>Artificial Intelligence Architect - Corporate GenAI Solutions — Mohawk Industries</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4498497143/" />
-    <id>urn:all-market-ai-jobs:posting:9025d4e07b17d36ff342ccbaf546d659</id>
-    <updated>2026-12-29T00:00:00Z</updated>
-    <author>
-      <name>Mohawk Industries</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Other / Regional | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>Senior Machine Learning Engineer — OP</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4505320501/" />
-    <id>urn:all-market-ai-jobs:posting:c5bb9076bc1502564a1d7d8e2da0ebcc</id>
-    <updated>2026-12-29T00:00:00Z</updated>
-    <author>
-      <name>OP</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Other / Regional | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>Lead AI/ML Engineer - Remote — Optum</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4507024782/" />
-    <id>urn:all-market-ai-jobs:posting:d0ae7537b1ec9d07d0af0f40b144b65d</id>
-    <updated>2026-12-29T00:00:00Z</updated>
-    <author>
-      <name>Optum</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Other / Regional | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>Senior AI Data Scientist – Solutions Developer — USAA</title>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4497451868/" />
-    <id>urn:all-market-ai-jobs:posting:b8640b32ec19f15b011af4870b7d9017</id>
-    <updated>2026-12-29T00:00:00Z</updated>
-    <author>
-      <name>USAA</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Other / Regional | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
-  </entry>
-  <entry>
-    <title>Solution Architect – AI / GenAI (Salesforce / ServiceNow) — Neuron7.ai</title>
-    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/172879-solution-architect-ai-genai-salesforce-servicenow" />
-    <id>urn:all-market-ai-jobs:posting:3a69a27d556f688937826b8deb61685d</id>
-    <updated>2026-12-28T22:16:03Z</updated>
-    <author>
-      <name>Neuron7.ai</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: United States | Work Mode: Hybrid | Vertical: Enterprise SaaS &amp; B2B | Source: jobicy</summary>
-  </entry>
-  <entry>
-    <title>Lead Data Scientist — Faculty</title>
-    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/faculty/lead-data-scientist-london-55633" />
-    <id>urn:all-market-ai-jobs:posting:48ec25608638676741d6e657920d6930</id>
-    <updated>2026-12-28T21:40:16Z</updated>
-    <author>
-      <name>Faculty</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Commerce, Retail &amp; Media | Source: arbeitnow</summary>
-  </entry>
-  <entry>
-    <title>Senior Machine Learning Engineer — Faculty</title>
-    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/faculty/senior-machine-learning-engineer-london-291696" />
-    <id>urn:all-market-ai-jobs:posting:ed5d2b9eb87a08db0979dedd3ee00a8a</id>
-    <updated>2026-12-28T21:40:16Z</updated>
-    <author>
-      <name>Faculty</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Legal, Gov &amp; Defense | Source: arbeitnow</summary>
-  </entry>
-  <entry>
-    <title>Software engineer, agents (UK) — Writer</title>
-    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/writer/software-engineer-agents-uk-london-342966" />
-    <id>urn:all-market-ai-jobs:posting:629b48cdc803b647faaa09dffa1fe9a2</id>
-    <updated>2026-12-28T21:40:14Z</updated>
-    <author>
-      <name>Writer</name>
-    </author>
-    <category term="JF05 · Inference, Serving &amp; AI Platform" />
-    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Healthcare &amp; Biotech | Source: arbeitnow</summary>
-  </entry>
-  <entry>
-    <title>Software engineer, generative AI (UK) — Writer</title>
-    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/writer/software-engineer-generative-ai-uk-london-365687" />
-    <id>urn:all-market-ai-jobs:posting:889304477deed37ab45c22f64dbe0baf</id>
-    <updated>2026-12-28T21:40:14Z</updated>
-    <author>
-      <name>Writer</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Healthcare &amp; Biotech | Source: arbeitnow</summary>
-  </entry>
-  <entry>
-    <title>AI Product Manager, Agents &amp; Orchestration — 1mind</title>
-    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/172709-ai-product-manager-agents-orchestration" />
-    <id>urn:all-market-ai-jobs:posting:a7003a836957d6bfe280ce6219044599</id>
-    <updated>2026-12-28T20:17:13Z</updated>
-    <author>
-      <name>1mind</name>
+      <name>0G</name>
     </author>
     <category term="JF12 · AI Product, Design &amp; Governance Ops" />
-    <summary>Region: United States | Work Mode: Remote | Vertical: Sales, Marketing &amp; RevOps | Salary: $185,000–$260,000 USD | Source: jobicy</summary>
+    <summary>Region: Other / Regional | Work Mode: Remote | Vertical: DevTools, Cloud &amp; AI Infra | Source: arbeitnow</summary>
   </entry>
   <entry>
-    <title>Security Engineer, AI Platform — Brain Co.</title>
-    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/172707-security-engineer-ai-platform" />
-    <id>urn:all-market-ai-jobs:posting:672444c35f4bf300ad966e64a2de8d57</id>
-    <updated>2026-12-28T20:16:53Z</updated>
+    <title>AI Research Engineer — Graphcore</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/graphcore/ai-research-engineer-bristol-cambridge-london-80231" />
+    <id>urn:all-market-ai-jobs:posting:d6bdd0d1a4c17c439988f92bbba4e4ae</id>
+    <updated>2027-01-01T06:55:18Z</updated>
     <author>
-      <name>Brain Co.</name>
+      <name>Graphcore</name>
+    </author>
+    <category term="JF08 · Robotics &amp; Physical AI" />
+    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Robotics, Mobility &amp; Hardware | Source: arbeitnow</summary>
+  </entry>
+  <entry>
+    <title>Platform Engineer — Hiverge</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/hiverge/platform-engineer-cambridge-174254" />
+    <id>urn:all-market-ai-jobs:posting:a4d84788be3a79fad6490975bd586390</id>
+    <updated>2027-01-01T06:40:13Z</updated>
+    <author>
+      <name>Hiverge</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: Other / Regional | Work Mode: Onsite | Vertical: DevTools, Cloud &amp; AI Infra | Source: arbeitnow</summary>
+  </entry>
+  <entry>
+    <title>Head of AI - NLP Healthtech — Lifen</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.fr/jobs/companies/lifen/head-of-ai-nlp-healthtech-paris-63315" />
+    <id>urn:all-market-ai-jobs:posting:7840c2c196279ab96baee4ed4d729d3b</id>
+    <updated>2027-01-01T06:40:13Z</updated>
+    <author>
+      <name>Lifen</name>
+    </author>
+    <category term="JF12 · AI Product, Design &amp; Governance Ops" />
+    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Healthcare &amp; Biotech | Source: arbeitnow</summary>
+  </entry>
+  <entry>
+    <title>Senior Product Engineer, UK — Partly.com</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/partlycom/senior-product-engineer-uk-london-118775" />
+    <id>urn:all-market-ai-jobs:posting:f9b4e665efc4771760478fec5455bd10</id>
+    <updated>2027-01-01T06:40:10Z</updated>
+    <author>
+      <name>Partly.com</name>
+    </author>
+    <category term="JF04 · Agents &amp; Autonomous Coding" />
+    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: General / Unspecified | Source: arbeitnow</summary>
+  </entry>
+  <entry>
+    <title>Technical Product Manager (d/f/m) - People Intelligence Apps — Taxfix</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.com/jobs/companies/taxfix/technical-product-manager-people-intelligence-apps-berlin-424784" />
+    <id>urn:all-market-ai-jobs:posting:5b6a0d31d72e3b43f02891dfa94ec26c</id>
+    <updated>2027-01-01T06:40:10Z</updated>
+    <author>
+      <name>Taxfix</name>
+    </author>
+    <category term="JF12 · AI Product, Design &amp; Governance Ops" />
+    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: General / Unspecified | Source: arbeitnow</summary>
+  </entry>
+  <entry>
+    <title>Lead AI Engineering Instructor — Anyone AI</title>
+    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/anyone-ai/jobs/lead-ai-engineering-instructor?utm_source=api" />
+    <id>urn:all-market-ai-jobs:posting:b22190deb8d29d4ace5d13beab9e0f03</id>
+    <updated>2027-01-01T06:40:03Z</updated>
+    <author>
+      <name>Anyone AI</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: Latin America | Work Mode: Remote | Vertical: General / Unspecified | Source: himalayas</summary>
+  </entry>
+  <entry>
+    <title>Senior/Staff Software Engineer, AI Training (Remote, Hourly, United Kingdom) — Anyone AI</title>
+    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/anyone-ai/jobs/senior-staff-software-engineer-ai-training-remote-hourly-united-kingdom?utm_source=api" />
+    <id>urn:all-market-ai-jobs:posting:437f3005fe7d0a45819d610133a62b92</id>
+    <updated>2027-01-01T06:40:03Z</updated>
+    <author>
+      <name>Anyone AI</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: Europe / UK | Work Mode: Remote | Vertical: General / Unspecified | Source: himalayas</summary>
+  </entry>
+  <entry>
+    <title>Software Engineer (Mid/Senior), AI Training (Remote, Hourly, Ireland) — Anyone AI</title>
+    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/anyone-ai/jobs/software-engineer-mid-senior-ai-training-remote-hourly-ireland?utm_source=api" />
+    <id>urn:all-market-ai-jobs:posting:139d9eb03c6972df20922c2c86d899bd</id>
+    <updated>2027-01-01T06:40:03Z</updated>
+    <author>
+      <name>Anyone AI</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: Europe / UK | Work Mode: Remote | Vertical: General / Unspecified | Source: himalayas</summary>
+  </entry>
+  <entry>
+    <title>Software Engineer (Mid/Senior), AI Training (Remote, Hourly, United States) — Anyone AI</title>
+    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/anyone-ai/jobs/software-engineer-mid-senior-ai-training-remote-hourly-united-states?utm_source=api" />
+    <id>urn:all-market-ai-jobs:posting:43ce34ee65faa8293bc538f54309be5c</id>
+    <updated>2027-01-01T06:40:03Z</updated>
+    <author>
+      <name>Anyone AI</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: United States | Work Mode: Remote | Vertical: General / Unspecified | Source: himalayas</summary>
+  </entry>
+  <entry>
+    <title>Full-Stack Developer - AI Trainer (Turkey) — Anyone AI</title>
+    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/anyone-ai/jobs/full-stack-developer-ai-trainer-turkey?utm_source=api" />
+    <id>urn:all-market-ai-jobs:posting:bb50a7ac5f6488f77640b7f8220a9bf9</id>
+    <updated>2027-01-01T06:40:01Z</updated>
+    <author>
+      <name>Anyone AI</name>
+    </author>
+    <category term="JF02 · Post-Training, RL &amp; Alignment" />
+    <summary>Region: Other / Regional | Work Mode: Remote | Vertical: General / Unspecified | Source: himalayas</summary>
+  </entry>
+  <entry>
+    <title>Product Manager - AI Investing — Bjak</title>
+    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/bjak/jobs/product-manager-ai-investing-5317780284?utm_source=api" />
+    <id>urn:all-market-ai-jobs:posting:c0408f89ba6f432a723f35ce5dd88b4e</id>
+    <updated>2027-01-01T04:41:05Z</updated>
+    <author>
+      <name>Bjak</name>
+    </author>
+    <category term="JF12 · AI Product, Design &amp; Governance Ops" />
+    <summary>Region: APAC | Work Mode: Remote | Vertical: Fintech, Banking &amp; Insurance | Source: himalayas</summary>
+  </entry>
+  <entry>
+    <title>Product Engineer - AI Finance — Bjak</title>
+    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/bjak/jobs/product-engineer-ai-finance-8260227295?utm_source=api" />
+    <id>urn:all-market-ai-jobs:posting:b6f1fcff44f914c91fdfa6db5b2ef0e5</id>
+    <updated>2027-01-01T04:40:56Z</updated>
+    <author>
+      <name>Bjak</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: Other / Regional | Work Mode: Remote | Vertical: Fintech, Banking &amp; Insurance | Source: himalayas</summary>
+  </entry>
+  <entry>
+    <title>Technical Product Lead - AI Finance — Bjak</title>
+    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/bjak/jobs/technical-product-lead-ai-finance-3207649231?utm_source=api" />
+    <id>urn:all-market-ai-jobs:posting:c13d8012237ce10ef456d2b63bab5251</id>
+    <updated>2027-01-01T04:40:36Z</updated>
+    <author>
+      <name>Bjak</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: Other / Regional | Work Mode: Remote | Vertical: Fintech, Banking &amp; Insurance | Source: himalayas</summary>
+  </entry>
+  <entry>
+    <title>Technical Product Manager - AI Stockbroking — Bjak</title>
+    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/bjak/jobs/technical-product-manager-ai-stockbroking-294829950?utm_source=api" />
+    <id>urn:all-market-ai-jobs:posting:11a28a0ef3be7552b49ef9c3fca9b3d8</id>
+    <updated>2027-01-01T04:39:29Z</updated>
+    <author>
+      <name>Bjak</name>
+    </author>
+    <category term="JF12 · AI Product, Design &amp; Governance Ops" />
+    <summary>Region: Other / Regional | Work Mode: Remote | Vertical: Fintech, Banking &amp; Insurance | Source: himalayas</summary>
+  </entry>
+  <entry>
+    <title>Product Lead - AI Stockbroking — Bjak</title>
+    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/bjak/jobs/product-lead-ai-stockbroking-9786705582?utm_source=api" />
+    <id>urn:all-market-ai-jobs:posting:483c84d23bc0770212f364ee12aac486</id>
+    <updated>2027-01-01T04:38:59Z</updated>
+    <author>
+      <name>Bjak</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: Europe / UK | Work Mode: Remote | Vertical: Fintech, Banking &amp; Insurance | Source: himalayas</summary>
+  </entry>
+  <entry>
+    <title>Technical Product Lead - AI Stockbroking — Bjak</title>
+    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/bjak/jobs/technical-product-lead-ai-stockbroking-3692908496?utm_source=api" />
+    <id>urn:all-market-ai-jobs:posting:7909ee7c482c10922141a036c15d5fd8</id>
+    <updated>2027-01-01T04:35:17Z</updated>
+    <author>
+      <name>Bjak</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: APAC | Work Mode: Remote | Vertical: Fintech, Banking &amp; Insurance | Source: himalayas</summary>
+  </entry>
+  <entry>
+    <title>Product Manager - AI Finance — Bjak</title>
+    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/bjak/jobs/product-manager-ai-finance-4290097729?utm_source=api" />
+    <id>urn:all-market-ai-jobs:posting:b8a9cab10fb0d493b432b7bfbcf7c798</id>
+    <updated>2027-01-01T04:34:00Z</updated>
+    <author>
+      <name>Bjak</name>
+    </author>
+    <category term="JF12 · AI Product, Design &amp; Governance Ops" />
+    <summary>Region: Other / Regional | Work Mode: Remote | Vertical: Fintech, Banking &amp; Insurance | Source: himalayas</summary>
+  </entry>
+  <entry>
+    <title>Product Manager - AI Stockbroking — Bjak</title>
+    <link rel="alternate" type="text/html" href="https://himalayas.app/companies/bjak/jobs/product-manager-ai-stockbroking-4128768056?utm_source=api" />
+    <id>urn:all-market-ai-jobs:posting:edbd8613135c972b7661ee9af7868345</id>
+    <updated>2027-01-01T04:34:00Z</updated>
+    <author>
+      <name>Bjak</name>
+    </author>
+    <category term="JF12 · AI Product, Design &amp; Governance Ops" />
+    <summary>Region: Europe / UK | Work Mode: Remote | Vertical: Fintech, Banking &amp; Insurance | Source: himalayas</summary>
+  </entry>
+  <entry>
+    <title>Analytics Manager, Full Stack — Affirm</title>
+    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/174123-analytics-manager-full-stack" />
+    <id>urn:all-market-ai-jobs:posting:95cf085bea3eea94a4ca297fd1e73ae4</id>
+    <updated>2027-01-01T04:12:33Z</updated>
+    <author>
+      <name>Affirm</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: United States | Work Mode: Remote | Vertical: Fintech, Banking &amp; Insurance | Salary: $195,000–$280,000 USD | Source: jobicy</summary>
+  </entry>
+  <entry>
+    <title>Forward Deployed Engineer (all genders) — Lio</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.com/jobs/companies/lio/forward-deployed-engineer-all-genders-munich-119270" />
+    <id>urn:all-market-ai-jobs:posting:20508044a7feabbfba9e4fedbc9fa109</id>
+    <updated>2027-01-01T03:40:13Z</updated>
+    <author>
+      <name>Lio</name>
+    </author>
+    <category term="JF11 · Forward-Deployed &amp; AI Solutions/GTM" />
+    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Enterprise SaaS &amp; B2B | Source: arbeitnow</summary>
+  </entry>
+  <entry>
+    <title>Senior Data Scientist &amp; Marketing Effectiveness — Ekimetrics</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/ekimetrics/senior-data-scientist-marketing-effectiveness-london-290238" />
+    <id>urn:all-market-ai-jobs:posting:6330eb011452c1726cdc35c7ddcea726</id>
+    <updated>2027-01-01T03:08:00Z</updated>
+    <author>
+      <name>Ekimetrics</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Commerce, Retail &amp; Media | Source: arbeitnow</summary>
+  </entry>
+  <entry>
+    <title>AI Engineer — Federal Health IT — Rackner</title>
+    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/174094-ai-engineer-federal-health-it-2" />
+    <id>urn:all-market-ai-jobs:posting:e393fd81710aee761d260d2e2ce943ac</id>
+    <updated>2027-01-01T02:12:03Z</updated>
+    <author>
+      <name>Rackner</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: United States | Work Mode: Remote | Vertical: Healthcare &amp; Biotech | Source: jobicy</summary>
+  </entry>
+  <entry>
+    <title>Forward Deployed Engineer, APJ — Arize AI</title>
+    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/174081-forward-deployed-engineer-apj-2" />
+    <id>urn:all-market-ai-jobs:posting:b61115b3266f106572be06874fd78c3f</id>
+    <updated>2027-01-01T01:16:47Z</updated>
+    <author>
+      <name>Arize AI</name>
+    </author>
+    <category term="JF11 · Forward-Deployed &amp; AI Solutions/GTM" />
+    <summary>Region: APAC | Work Mode: Remote | Vertical: DevTools, Cloud &amp; AI Infra | Source: jobicy</summary>
+  </entry>
+  <entry>
+    <title>Forward Deployed Engineer - Emerging Enterprise &amp; DNB — databricks</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/databricks/forward-deployed-engineer-emerging-enterprise-dnb-london-19002" />
+    <id>urn:all-market-ai-jobs:posting:fd488e7d966806548487b325951d8a59</id>
+    <updated>2027-01-01T00:55:22Z</updated>
+    <author>
+      <name>databricks</name>
+    </author>
+    <category term="JF11 · Forward-Deployed &amp; AI Solutions/GTM" />
+    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Enterprise SaaS &amp; B2B | Source: arbeitnow</summary>
+  </entry>
+  <entry>
+    <title>Forward Deployed Engineering - Senior Architect — databricks</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/databricks/forward-deployed-engineering-senior-architect-london-86313" />
+    <id>urn:all-market-ai-jobs:posting:2846d4f82eafb45009cd0049502bf8ee</id>
+    <updated>2027-01-01T00:55:22Z</updated>
+    <author>
+      <name>databricks</name>
+    </author>
+    <category term="JF11 · Forward-Deployed &amp; AI Solutions/GTM" />
+    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: General / Unspecified | Source: arbeitnow</summary>
+  </entry>
+  <entry>
+    <title>Senior Product Engineer (£80k-130k + Equity) — Conveo</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/conveo/senior-product-engineer-ps80k-130k-equity-london-133846" />
+    <id>urn:all-market-ai-jobs:posting:dc206becbc09634396cce48e486d1e78</id>
+    <updated>2027-01-01T00:40:14Z</updated>
+    <author>
+      <name>Conveo</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Sales, Marketing &amp; RevOps | Source: arbeitnow</summary>
+  </entry>
+  <entry>
+    <title>Staff Agent Engineer - US Remote — TRM Labs</title>
+    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/174073-staff-agent-engineer-us-remote-2" />
+    <id>urn:all-market-ai-jobs:posting:e3b487c9f1bb944656adfae507c21ab8</id>
+    <updated>2027-01-01T00:12:01Z</updated>
+    <author>
+      <name>TRM Labs</name>
+    </author>
+    <category term="JF04 · Agents &amp; Autonomous Coding" />
+    <summary>Region: United States | Work Mode: Remote | Vertical: DevTools, Cloud &amp; AI Infra | Salary: $200,000–$275,000 USD | Source: jobicy</summary>
+  </entry>
+  <entry>
+    <title>Agent Engineer - US Remote — TRM Labs</title>
+    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/174072-agent-engineer-us-remote" />
+    <id>urn:all-market-ai-jobs:posting:0da0aebc76070bdfd6c909c3e0829436</id>
+    <updated>2027-01-01T00:12:00Z</updated>
+    <author>
+      <name>TRM Labs</name>
+    </author>
+    <category term="JF04 · Agents &amp; Autonomous Coding" />
+    <summary>Region: United States | Work Mode: Remote | Vertical: DevTools, Cloud &amp; AI Infra | Salary: $200,000–$270,000 USD | Source: jobicy</summary>
+  </entry>
+  <entry>
+    <title>Senior Software Engineer, Data Infrastructure (RDBMS) — TRM Labs</title>
+    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/174071-senior-software-engineer-data-infrastructure-rdbms-2" />
+    <id>urn:all-market-ai-jobs:posting:31da7ba5ab64d6c0877a1cbf2b264039</id>
+    <updated>2027-01-01T00:11:32Z</updated>
+    <author>
+      <name>TRM Labs</name>
     </author>
     <category term="JF05 · Inference, Serving &amp; AI Platform" />
-    <summary>Region: United States | Work Mode: Remote | Vertical: Healthcare &amp; Biotech | Salary: $190,000–$325,000 USD | Source: jobicy</summary>
+    <summary>Region: United States | Work Mode: Remote | Vertical: Enterprise SaaS &amp; B2B | Salary: $200,000–$220,000 USD | Source: jobicy</summary>
   </entry>
   <entry>
-    <title>Cloud Services Software Engineer — NVIDIA</title>
-    <link rel="alternate" type="text/html" href="https://remoteOK.com/remote-jobs/remote-cloud-services-software-engineer-nvidia-1139558" />
-    <id>urn:all-market-ai-jobs:posting:cf766d202b50fbefde02cbeceb9f133f</id>
-    <updated>2026-12-28T19:00:18Z</updated>
+    <title>Senior Data Scientist, Full Stack — TRM Labs</title>
+    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/174068-senior-data-scientist-full-stack-2" />
+    <id>urn:all-market-ai-jobs:posting:cd62cc976f665d2f52885b0dd7c79501</id>
+    <updated>2027-01-01T00:11:29Z</updated>
+    <author>
+      <name>TRM Labs</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: United States | Work Mode: Remote | Vertical: Fintech, Banking &amp; Insurance | Salary: $180,000–$210,000 USD | Source: jobicy</summary>
+  </entry>
+  <entry>
+    <title>Senior Software Engineer (Applied AI) — Teamworks</title>
+    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/174063-senior-software-engineer-applied-ai" />
+    <id>urn:all-market-ai-jobs:posting:3aa87110539a48aedc366c666fb12b98</id>
+    <updated>2027-01-01T00:02:31Z</updated>
+    <author>
+      <name>Teamworks</name>
+    </author>
+    <category term="JF02 · Post-Training, RL &amp; Alignment" />
+    <summary>Region: United States | Work Mode: Remote | Vertical: General / Unspecified | Salary: $180,000–$200,000 USD | Source: jobicy</summary>
+  </entry>
+  <entry>
+    <title>Principal Applied AI Engineer / Forward-Deployed Engineer — Qualified Digital</title>
+    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/174054-principal-applied-ai-engineer-forward-deployed-engineer-2" />
+    <id>urn:all-market-ai-jobs:posting:c202b9723068b20190535a8bd8cf4e6b</id>
+    <updated>2027-01-01T00:02:02Z</updated>
+    <author>
+      <name>Qualified Digital</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: United States | Work Mode: Remote | Vertical: Enterprise SaaS &amp; B2B | Salary: $175,000–$210,000 USD | Source: jobicy</summary>
+  </entry>
+  <entry>
+    <title>Principal Machine Learning &amp; Image Processing Engineer — Akura Medical</title>
+    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4507121148/" />
+    <id>urn:all-market-ai-jobs:posting:a8297bfb1a35b4a89c0ce9c4f812a7ff</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <author>
+      <name>Akura Medical</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: Other / Regional | Work Mode: Unspecified | Vertical: Healthcare &amp; Biotech | Source: linkedin_scrapecreators</summary>
+  </entry>
+  <entry>
+    <title>Staff Software Engineer - GenAI inference — Databricks</title>
+    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4312003724/" />
+    <id>urn:all-market-ai-jobs:posting:51a839169b4bec9423b2e47472281f6a</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <author>
+      <name>Databricks</name>
+    </author>
+    <category term="JF05 · Inference, Serving &amp; AI Platform" />
+    <summary>Region: United States | Work Mode: Unspecified | Vertical: DevTools, Cloud &amp; AI Infra | Salary: $190,900–$232,800 USD | Source: linkedin_scrapecreators</summary>
+  </entry>
+  <entry>
+    <title>MLOps Senior Lead Engineer — NVIDIA</title>
+    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4492567017/" />
+    <id>urn:all-market-ai-jobs:posting:e4302e63e241567c3c8b8012c2cf4e23</id>
+    <updated>2027-01-01T00:00:00Z</updated>
     <author>
       <name>NVIDIA</name>
     </author>
     <category term="JF05 · Inference, Serving &amp; AI Platform" />
-    <summary>Region: United States | Work Mode: Remote | Vertical: DevTools, Cloud &amp; AI Infra | Source: remoteok</summary>
+    <summary>Region: United States | Work Mode: Unspecified | Vertical: DevTools, Cloud &amp; AI Infra | Source: linkedin_scrapecreators</summary>
   </entry>
   <entry>
-    <title>Research Staff, Voice AI Foundations [Remote] — Deepgram</title>
-    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/deepgram/research-staff-voice-ai-foundations-remote-london-101744" />
-    <id>urn:all-market-ai-jobs:posting:1ac01554761300ba49bff15c87809642</id>
-    <updated>2026-12-28T18:40:13Z</updated>
+    <title>Senior Machine Learning Engineer - Humanoid Robotics — NVIDIA</title>
+    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4499793991/" />
+    <id>urn:all-market-ai-jobs:posting:3a824ee9b1ce92f059116f6ae97a02b6</id>
+    <updated>2027-01-01T00:00:00Z</updated>
     <author>
-      <name>Deepgram</name>
+      <name>NVIDIA</name>
     </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: General / Unspecified | Source: arbeitnow</summary>
+    <category term="JF08 · Robotics &amp; Physical AI" />
+    <summary>Region: Other / Regional | Work Mode: Unspecified | Vertical: Robotics, Mobility &amp; Hardware | Source: linkedin_scrapecreators</summary>
   </entry>
   <entry>
-    <title>Senior Data Scientist, Product Analytics — BOLD</title>
-    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/172614-senior-data-scientist-product-analytics-2" />
-    <id>urn:all-market-ai-jobs:posting:e02960db2d44b8c69019dc08bdd2d241</id>
-    <updated>2026-12-28T18:16:15Z</updated>
+    <title>Senior Performance Compiler Engineer - Triton — NVIDIA</title>
+    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4411792820/" />
+    <id>urn:all-market-ai-jobs:posting:e6d0a591026e8f8c03c9f2d6e5b886f9</id>
+    <updated>2027-01-01T00:00:00Z</updated>
     <author>
-      <name>BOLD</name>
-    </author>
-    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
-    <summary>Region: United States | Work Mode: Remote | Vertical: Enterprise SaaS &amp; B2B | Salary: $145,000–$170,000 USD | Source: jobicy</summary>
-  </entry>
-  <entry>
-    <title>Advanced Compiler Engineer - Quantum Software - 1044 — Quantinuum</title>
-    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/quantinuum/advanced-compiler-engineer-quantum-software-1044-uk-cambridge-94757" />
-    <id>urn:all-market-ai-jobs:posting:f627dd36ee4c24d56ed4d17818946140</id>
-    <updated>2026-12-28T18:08:58Z</updated>
-    <author>
-      <name>Quantinuum</name>
+      <name>NVIDIA</name>
     </author>
     <category term="JF06 · GPU Kernels, Compilers &amp; Training Infra" />
+    <summary>Region: United States | Work Mode: Unspecified | Vertical: Robotics, Mobility &amp; Hardware | Source: linkedin_scrapecreators</summary>
+  </entry>
+  <entry>
+    <title>Machine Learning Compiler Engineer — Qualcomm</title>
+    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4491852891/" />
+    <id>urn:all-market-ai-jobs:posting:173c1c890ea61bf14c2b8ba13236c1c9</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <author>
+      <name>Qualcomm</name>
+    </author>
+    <category term="JF06 · GPU Kernels, Compilers &amp; Training Infra" />
+    <summary>Region: United States | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
+  </entry>
+  <entry>
+    <title>Research Scientist - Mobile Manipulation, Behaviors — Toyota Research Institute</title>
+    <link rel="alternate" type="text/html" href="https://www.linkedin.com/jobs/view/4501082148/" />
+    <id>urn:all-market-ai-jobs:posting:f9236f4ffc599c7b73a89f1a9f9039bd</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <author>
+      <name>Toyota Research Institute</name>
+    </author>
+    <category term="JF08 · Robotics &amp; Physical AI" />
+    <summary>Region: Other / Regional | Work Mode: Unspecified | Vertical: General / Unspecified | Source: linkedin_scrapecreators</summary>
+  </entry>
+  <entry>
+    <title>Forward Deployed Engineer - DevOps/SRE — Harness</title>
+    <link rel="alternate" type="text/html" href="https://jobicy.com/jobs/174040-forward-deployed-engineer-devops-sre-2" />
+    <id>urn:all-market-ai-jobs:posting:07f7030a1606a2599337edb8233d9231</id>
+    <updated>2026-12-31T22:11:26Z</updated>
+    <author>
+      <name>Harness</name>
+    </author>
+    <category term="JF11 · Forward-Deployed &amp; AI Solutions/GTM" />
+    <summary>Region: United States | Work Mode: Remote | Vertical: Robotics, Mobility &amp; Hardware | Salary: $180,000–$202,000 USD | Source: jobicy</summary>
+  </entry>
+  <entry>
+    <title>Senior AI Partner Success Manager — Vier</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.com/jobs/companies/vier/senior-ai-partner-success-manager-hannover-372478" />
+    <id>urn:all-market-ai-jobs:posting:62fc40ba49db40cb4286b637e7944c24</id>
+    <updated>2026-12-31T21:32:42Z</updated>
+    <author>
+      <name>Vier</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: Other / Regional | Work Mode: Onsite | Vertical: Sales, Marketing &amp; RevOps | Source: arbeitnow</summary>
+  </entry>
+  <entry>
+    <title>Senior AI Sales Manager (*gn) — Vier</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.com/jobs/companies/vier/senior-ai-sales-manager-gn-hannover-200872" />
+    <id>urn:all-market-ai-jobs:posting:ae30689a020bb29d5f8a05d746e64b31</id>
+    <updated>2026-12-31T21:32:42Z</updated>
+    <author>
+      <name>Vier</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: Other / Regional | Work Mode: Onsite | Vertical: Sales, Marketing &amp; RevOps | Source: arbeitnow</summary>
+  </entry>
+  <entry>
+    <title>Senior Performance Marketing &amp; AI Transformation Manager (all genders) — Westwing Group SE</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.com/jobs/companies/westwing-group-se/senior-performance-marketing-ai-transformation-manager-all-genders-munich-office-344621" />
+    <id>urn:all-market-ai-jobs:posting:015e2997578d8b1384e4f330126853c9</id>
+    <updated>2026-12-31T21:32:41Z</updated>
+    <author>
+      <name>Westwing Group SE</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: Commerce, Retail &amp; Media | Source: arbeitnow</summary>
+  </entry>
+  <entry>
+    <title>Senior Geospatial Data Engineer - Government Solutions (f/m/x) — LiveEO GmbH</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.com/jobs/companies/liveeo-gmbh/senior-geospatial-data-engineer-government-solutions-liveeo-gmbh-berlin-office-hybrid-450794" />
+    <id>urn:all-market-ai-jobs:posting:4dee1d0e76c7b22d6bfa8deac9997d7b</id>
+    <updated>2026-12-31T21:32:38Z</updated>
+    <author>
+      <name>LiveEO GmbH</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: Europe / UK | Work Mode: Hybrid | Vertical: Robotics, Mobility &amp; Hardware | Source: arbeitnow</summary>
+  </entry>
+  <entry>
+    <title>Senior ML Engineer (f/m/x) - Computer Vision and Vision-Language Models for Earth Observation — LiveEO GmbH</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.com/jobs/companies/liveeo-gmbh/senior-ml-engineer-computer-vision-and-vision-language-models-for-earth-observation-liveeo-gmbh-berlin-office-hybrid-59236" />
+    <id>urn:all-market-ai-jobs:posting:5f552d4d97f076cb240f4898e45b0f38</id>
+    <updated>2026-12-31T21:32:38Z</updated>
+    <author>
+      <name>LiveEO GmbH</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: Europe / UK | Work Mode: Hybrid | Vertical: Legal, Gov &amp; Defense | Source: arbeitnow</summary>
+  </entry>
+  <entry>
+    <title>AI Engineer — Holies</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.nl/jobs/companies/holies/ai-engineer-amsterdam-422825" />
+    <id>urn:all-market-ai-jobs:posting:23d97f2d52b054a449fc8f4973a605a8</id>
+    <updated>2026-12-31T21:32:37Z</updated>
+    <author>
+      <name>Holies</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
     <summary>Region: Europe / UK | Work Mode: Onsite | Vertical: General / Unspecified | Source: arbeitnow</summary>
+  </entry>
+  <entry>
+    <title>Data Engineer — Spectrum Life</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.co.uk/jobs/companies/spectrum-life/remote-data-engineer-115536" />
+    <id>urn:all-market-ai-jobs:posting:47e88bae711c92666567db602322aa13</id>
+    <updated>2026-12-31T21:32:35Z</updated>
+    <author>
+      <name>Spectrum Life</name>
+    </author>
+    <category term="JF03 · Applied AI, RAG &amp; Data Science" />
+    <summary>Region: Europe / UK | Work Mode: Remote | Vertical: Healthcare &amp; Biotech | Source: arbeitnow</summary>
+  </entry>
+  <entry>
+    <title>Forward Deployed Engineer (m/w/d) | AI &amp; Value Creation — Certania</title>
+    <link rel="alternate" type="text/html" href="https://www.arbeitnow.com/jobs/companies/certania/forward-deployed-engineer-ai-value-creation-munchen-12801" />
+    <id>urn:all-market-ai-jobs:posting:fc3666611f8470811fbb624a0701461e</id>
+    <updated>2026-12-31T21:32:33Z</updated>
+    <author>
+      <name>Certania</name>
+    </author>
+    <category term="JF11 · Forward-Deployed &amp; AI Solutions/GTM" />
+    <summary>Region: Other / Regional | Work Mode: Onsite | Vertical: Enterprise SaaS &amp; B2B | Source: arbeitnow</summary>
+  </entry>
+  <entry>
+    <title>Applied AI Solution Architect (Remote Opportunity) — VetsEZ</title>
+    <link rel="alternate" type="text/html" href="https://remoteOK.com/remote-jobs/remote-applied-ai-solution-architect-remote-opportunity-vetsez-1139624" />
+    <id>urn:all-market-ai-jobs:posting:63d54eabe4e699d5f79b5fe81700ec14</id>
+    <updated>2026-12-31T20:45:02Z</updated>
+    <author>
+      <name>VetsEZ</name>
+    </author>
+    <category term="JF04 · Agents &amp; Autonomous Coding" />
+    <summary>Region: United States | Work Mode: Remote | Vertical: Healthcare &amp; Biotech | Source: remoteok</summary>
   </entry>
 </feed>

@@ -23,6 +23,17 @@ jobs:
       - name: Run live company-agnostic sweep
         run: python scripts/run_all_market_sweep.py
 
+      - name: Run optional LinkedIn niche sweep & JD enrichment (when SCRAPECREATORS_API_KEY is set)
+        env:
+          SCRAPECREATORS_API_KEY: ${{ secrets.SCRAPECREATORS_API_KEY }}
+        run: |
+          if [ -n "$SCRAPECREATORS_API_KEY" ]; then
+            python scripts/run_linkedin_all_market_sweep.py --pages 4
+            python scripts/enrich_linkedin_jds.py --workers 8 --limit 100
+          else
+            echo "SCRAPECREATORS_API_KEY not configured; skipping LinkedIn sweep."
+          fi
+
       - name: Recompute deterministic analytics
         run: python scripts/analyze_all_market.py
 

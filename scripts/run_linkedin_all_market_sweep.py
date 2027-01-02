@@ -43,6 +43,26 @@ LINKEDIN_QUERIES = (
     "AI Solutions Architect",
 )
 
+NICHE_LINKEDIN_QUERIES = (
+    # JF02 · Post-Training, RL & Alignment
+    "RLHF Post-Training Engineer",
+    "Reinforcement Learning Alignment LLM",
+    "LLM Evaluation Synthetic Data Engineer",
+    # JF06 · GPU Kernels, Compilers & Training Infra
+    "CUDA Kernel Engineer",
+    "Triton MLIR AI Compiler Engineer",
+    "Distributed Training NCCL GPU Infrastructure",
+    # JF08 · Robotics & Physical AI
+    "Embodied AI Robotics Engineer",
+    "Autonomous Vehicle Perception SLAM",
+    "Robotics Manipulation Sim-to-Real",
+    # JF10 · Clinical, Bio & Regulated AI
+    "Clinical AI Engineer HIPAA",
+    "Computational Biology Drug Discovery AI",
+    "Bioinformatics Genomics Machine Learning",
+    "Medical Imaging Radiology AI Engineer",
+)
+
 
 def _fetch_page(query: str, location: str, api_key: str, cursor: str | None = None) -> tuple[int, dict[str, Any] | None]:
     params: dict[str, str] = {"query": query, "location": location}
@@ -76,12 +96,31 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="All-Market LinkedIn AI sweep via ScrapeCreators.")
     parser.add_argument("--pages", type=int, default=6, help="Max pages per query (~10 jobs/page).")
     parser.add_argument("--location", type=str, default="United States")
+    parser.add_argument(
+        "--niche-only",
+        action="store_true",
+        help="Run only targeted niche-track queries (JF02, JF06, JF08, JF10).",
+    )
+    parser.add_argument(
+        "--include-niche",
+        action="store_true",
+        default=True,
+        help="Include targeted niche-track queries in full sweep (default: True).",
+    )
     args = parser.parse_args(argv)
 
-    api_key = os.environ.get("SCRAPECREATORS_API_KEY") or os.environ.get("SCRAPE_CREATORS_API_KEY")
+    api_key = (
+        os.environ.get("SCRAPECREATORS_RAW_KEY")
+        or os.environ.get("SCRAPECREATORS_API_KEY")
+        or os.environ.get("SCRAPE_CREATORS_API_KEY")
+    )
     if not api_key:
         print("ERROR: SCRAPECREATORS_API_KEY not set.", file=sys.stderr)
         return 1
+
+    queries = NICHE_LINKEDIN_QUERIES if args.niche_only else (
+        LINKEDIN_QUERIES + NICHE_LINKEDIN_QUERIES if args.include_niche else LINKEDIN_QUERIES
+    )
 
     db = AllMarketJobsDB(DB_PATH)
     t0 = time.perf_counter()
@@ -91,7 +130,7 @@ def main(argv: list[str] | None = None) -> int:
     last_credits: int | None = None
 
     try:
-        for q in LINKEDIN_QUERIES:
+        for q in queries:
             cursor: str | None = None
             q_scanned = 0
             q_matched = 0

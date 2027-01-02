@@ -1,0 +1,152 @@
+{
+  "schema": "all_market_ai_jobs.snapshot.v1",
+  "date": "2027-01-02",
+  "coverage": {
+    "sources_audited": 9,
+    "sources_ok": 8,
+    "sources_blocked_or_error": 1,
+    "raw_items_scanned": 4211,
+    "deduplicated_ai_postings": 1362,
+    "postings_with_full_jd": 994,
+    "unique_companies_hiring_ai": 873,
+    "single_role_long_tail_companies": 662,
+    "long_tail_company_share_pct": 75.8,
+    "top10_company_posting_share_pct": 8.3
+  },
+  "by_job_family": {
+    "JF03 · Applied AI, RAG & Data Science": 576,
+    "JF04 · Agents & Autonomous Coding": 153,
+    "JF11 · Forward-Deployed & AI Solutions/GTM": 149,
+    "JF08 · Robotics & Physical AI": 129,
+    "JF09 · Security, Safety & Model Risk": 89,
+    "JF01 · Frontier Research & Pre-Training": 64,
+    "JF05 · Inference, Serving & AI Platform": 60,
+    "JF12 · AI Product, Design & Governance Ops": 51,
+    "JF02 · Post-Training, RL & Alignment": 37,
+    "JF06 · GPU Kernels, Compilers & Training Infra": 35,
+    "JF10 · Clinical, Bio & Regulated AI": 12,
+    "JF07 · AI Hardware & Custom Silicon": 7
+  },
+  "cloud_ai_stack_mentions": {
+    "Python": 611,
+    "AWS / Bedrock": 245,
+    "PyTorch": 197,
+    "Kubernetes / Docker": 193,
+    "RAG / Vector Search": 175,
+    "GCP / Vertex AI": 172,
+    "Anthropic / Claude": 161,
+    "TypeScript / Next.js / React": 156,
+    "LangChain / LangGraph / MCP": 148,
+    "Azure / Azure OpenAI": 135,
+    "TensorFlow / JAX": 121,
+    "Databricks": 94,
+    "OpenAI / GPT": 90,
+    "AI Coding & Workflow Tools (Cursor / n8n / Zapier)": 74,
+    "CUDA / Triton Kernels": 69,
+    "Fine-Tuning / LoRA / RLHF": 61,
+    "vLLM / SGLang / TensorRT": 59,
+    "Hugging Face": 55,
+    "Snowflake": 50,
+    "Voice / Realtime Audio (LiveKit / Whisper)": 3
+  },
+  "by_vertical": {
+    "General / Unspecified": 488,
+    "Robotics, Mobility & Hardware": 199,
+    "Healthcare & Biotech": 129,
+    "Fintech, Banking & Insurance": 126,
+    "DevTools, Cloud & AI Infra": 114,
+    "Enterprise SaaS & B2B": 108,
+    "Commerce, Retail & Media": 78,
+    "Cybersecurity & Trust": 51,
+    "Sales, Marketing & RevOps": 45,
+    "Legal, Gov & Defense": 24
+  },
+  "salary_summary": {
+    "usd_postings_with_salary": 189,
+    "median_midpoint_usd": 201943,
+    "p25_midpoint_usd": 175000,
+    "p75_midpoint_usd": 231500
+  },
+  "top_companies": [
+    {
+      "company": "NVIDIA",
+      "ai_postings": 22
+    },
+    {
+      "company": "Nebius",
+      "ai_postings": 15
+    },
+    {
+      "company": "Deloitte",
+      "ai_postings": 15
+    },
+    {
+      "company": "Mistral.ai",
+      "ai_postings": 12
+    },
+    {
+      "company": "Bjak",
+      "ai_postings": 11
+    },
+    {
+      "company": "OpenAI",
+      "ai_postings": 9
+    },
+    {
+      "company": "Amazon",
+      "ai_postings": 8
+    },
+    {
+      "company": "Doctolib",
+      "ai_postings": 7
+    },
+    {
+      "company": "Faculty",
+      "ai_postings": 7
+    },
+    {
+      "company": "Theodo",
+      "ai_postings": 7
+    },
+    {
+      "company": "adesso Netherlands",
+      "ai_postings": 7
+    },
+    {
+      "company": "databricks",
+      "ai_postings": 7
+    },
+    {
+      "company": "isaraerospace",
+      "ai_postings": 7
+    },
+    {
+      "company": "Amazon Science",
+      "ai_postings": 7
+    },
+    {
+      "company": "Booz Allen Hamilton",
+      "ai_postings": 7
+    },
+    {
+      "company": "Lockheed Martin",
+      "ai_postings": 7
+    },
+    {
+      "company": "Prima",
+      "ai_postings": 6
+    },
+    {
+      "company": "Relay",
+      "ai_postings": 6
+    },
+    {
+      "company": "TRM Labs",
+      "ai_postings": 6
+    },
+    {
+      "company": "FieldAI",
+      "ai_postings": 6
+    }
+  ]
+}
