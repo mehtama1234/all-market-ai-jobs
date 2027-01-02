@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Desk &middot; Live AI Stack Co-Occurrence &amp; Skill Pay Premium Matrix</title>
+<meta name="description" content="Zero-CDN Signal Desk interactive AI Stack Co-Occurrence and Skill Pay Premium Matrix backed by 1,362 live AI job postings (1,355 full JDs, 365 USD salary bands).">
+<style>
+:root {
+  --paper: #f3ede2;
+  --card: #faf6ee;
+  --card-alt: #ede4d5;
+  --ink: #1f1b18;
+  --ink-muted: #574e46;
+  --ink-faint: #786d63;
+  --rule: #d8cebe;
+  --rule-strong: #b9ab96;
+  --rust: #9a4a22;
+  --rust-dark: #783717;
+  --rust-soft: #f2e1d5;
+  --rust-border: #d4a48a;
+  --shadow: 0 1px 2px rgba(31, 27, 24, 0.06), 0 8px 22px rgba(31, 27, 24, 0.05);
+  --radius: 8px;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--rust);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--rust-dark);
+  text-decoration: underline;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--card-alt);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(243, 237, 226, 0.95);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 0;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--card);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--rust);
+  font-weight: 700;
+}
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+}
+
+.nav-link:hover {
+  border-color: var(--rust);
+  color: var(--rust);
+  text-decoration: none;
+}
+
+.nav-link.primary {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: var(--card);
+}
+
+.nav-link.primary:hover {
+  background: var(--rust-dark);
+  border-color: var(--rust-dark);
+  color: var(--card);
+}
+
+/* Masthead */
+.masthead {
+  padding: 28px 0 20px;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--rust);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.masthead h1 {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 3.6vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.deck {
+  margin: 0 0 16px;
+  max-width: 78ch;
+  font-size: 15.5px;
+  color: var(--ink-muted);
+}
+
+.meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--card);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.meta-pill strong {
+  color: var(--ink);
+}
+
+/* KPI Strip */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.kpi-card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+}
+
+.kpi-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.kpi-value {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.kpi-value.accent {
+  color: var(--rust);
+}
+
+.kpi-note {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* Panels */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.panel-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.panel-sub {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-faint);
+}
+
+/* Filter Controls */
+.controls-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.4fr) minmax(180px, 1fr) minmax(200px, 1.1fr) auto;
+  gap: 12px;
+  align-items: end;
+}
+
+@media (max-width: 900px) {
+  .controls-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 580px) {
+  .controls-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+
+.field select,
+.field input[type="search"] {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+}
+
+.field select:focus,
+.field input[type="search"]:focus {
+  outline: 2px solid var(--rust-soft);
+  border-color: var(--rust);
+  background: var(--card);
+}
+
+.cat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.cat-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.cat-pill:hover {
+  border-color: var(--rust);
+  color: var(--rust);
+}
+
+.cat-pill.active {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: var(--card);
+}
+
+.reset-btn {
+  padding: 9px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  background: var(--card-alt);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reset-btn:hover {
+  border-color: var(--rust);
+  color: var(--rust);
+}
+
+/* Skill Frequency & Pay Premium Table */
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  background: var(--card);
+}
+
+table.skill-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+table.skill-table thead th {
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--card-alt);
+  border-bottom: 1px solid var(--rule-strong);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+table.skill-table thead th.num,
+table.skill-table tbody td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+table.skill-table tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+}
+
+table.skill-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+table.skill-table tbody tr:hover {
+  background: var(--paper);
+}
+
+.rank-num {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  font-weight: 700;
+}
+
+.skill-name {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.cat-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink-muted);
+  vertical-align: middle;
+}
+
+.cat-badge.cloud_ai {
+  background: var(--rust-soft);
+  border-color: var(--rust-border);
+  color: var(--rust-dark);
+}
+
+.cat-badge.legacy {
+  background: var(--card-alt);
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+.cat-badge.compliance {
+  background: var(--paper);
+  border-color: var(--ink-faint);
+  color: var(--ink);
+}
+
+/* Pure-CSS Rust Frequency Bar */
+.bar-cell {
+  min-width: 170px;
+}
+
+.bar-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--card-alt);
+  border: 1px solid var(--rule);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--rust);
+  transition: width 0.2s ease;
+}
+
+.bar-caption {
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+.pay-val {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.pay-sample {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+.prem-pill {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.prem-pill.above {
+  background: var(--rust-soft);
+  border: 1px solid var(--rust-border);
+  color: var(--rust-dark);
+}
+
+.prem-pill.below {
+  background: var(--card-alt);
+  border: 1px solid var(--rule-strong);
+  color: var(--ink-muted);
+}
+
+.prem-pill.flat {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  color: var(--ink-faint);
+}
+
+.empty-state {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+/* Co-Occurrence Section */
+.cooc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 12px;
+}
+
+.pair-card {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pair-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.pair-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.pair-plus {
+  color: var(--rust);
+  font-family: var(--font-mono);
+  padding: 0 3px;
+}
+
+.lift-badge {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--rust-soft);
+  border: 1px solid var(--rust-border);
+  color: var(--rust-dark);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.pair-bar-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--card-alt);
+  border: 1px solid var(--rule);
+  overflow: hidden;
+}
+
+.pair-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--rust);
+}
+
+.pair-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+/* Co-Occurrence Heatmap Matrix (Pure CSS, Rust Scale) */
+.matrix-wrap {
+  margin-top: 18px;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  background: var(--card);
+}
+
+table.cooc-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+table.cooc-matrix th,
+table.cooc-matrix td {
+  padding: 6px 7px;
+  border: 1px solid var(--rule);
+  text-align: center;
+  white-space: nowrap;
+}
+
+table.cooc-matrix thead th {
+  background: var(--card-alt);
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+
+table.cooc-matrix tbody th {
+  text-align: left;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+  position: sticky;
+  left: 0;
+  z-index: 2;
+}
+
+table.cooc-matrix td.diag {
+  background: var(--card-alt);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Boundary Box */
+.boundary-box {
+  background: var(--card);
+  border: 1px solid var(--rule-strong);
+  border-left: 4px solid var(--rust);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-top: 22px;
+}
+
+.boundary-box h2 {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.boundary-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.boundary-list strong {
+  color: var(--ink);
+}
+
+/* Footer */
+.page-footer {
+  margin: 24px 0 36px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-faint);
+}
+
+.footer-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.footer-pill {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.footer-pill:hover {
+  border-color: var(--rust);
+  color: var(--rust);
+  text-decoration: none;
+}
+
+@media print {
+  .topbar, .controls-grid, .cat-pills { display: none !important; }
+  body { background: #ffffff; }
+  .panel, .kpi-card { box-shadow: none; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">SD</span>
+      <span class="brand-name">Signal Desk</span>
+      <span class="brand-sub">Skills &amp; Co-Occurrence Matrix</span>
+    </div>
+    <nav class="top-nav" aria-label="Primary Navigation">
+      <a class="nav-link" href="index.html">3-Way Web Atlas</a>
+      <a class="nav-link" href="digest.html">Market Pulse Digest</a>
+      <a class="nav-link" href="interviews.html">12-Track Interviews</a>
+      <a class="nav-link" href="comp-benchmark.html">Comp Benchmark</a>
+      <button type="button" class="nav-link primary" id="printBtn">Print / PDF</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="masthead">
+    <div class="eyebrow">Signal Desk &middot; Live Stack Telemetry &amp; Pay Premiums</div>
+    <h1>Live AI Stack Co-Occurrence &amp; Skill Pay Premium Matrix</h1>
+    <p class="deck">
+      Empirical skill frequency, disclosed USD base salary midpoints, and co-occurrence lift across
+      <strong>1,362 live AI job postings</strong> (1,355 full job descriptions,
+      365 disclosed USD salary bands) spanning 881 hiring companies.
+      Filter by technical track (<code>JF01</code>&ndash;<code>JF12</code>), stack category, or keyword to inspect
+      which skills dominate demand and which correlate with higher disclosed base bands.
+    </p>
+    <div class="meta-strip">
+      <span class="meta-pill">Corpus: <strong>1,362 live postings</strong></span>
+      <span class="meta-pill">Full JDs: <strong>1,355</strong></span>
+      <span class="meta-pill">USD Bands: <strong>365 (Median $200,000)</strong></span>
+      <span class="meta-pill">Tracked Patterns: <strong>34 skills</strong></span>
+      <span class="meta-pill">Snapshot: <strong>2027-01-02</strong></span>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Slice Summary Metrics">
+    <div class="kpi-card">
+      <div class="kpi-label">Active Slice Postings</div>
+      <div class="kpi-value" id="kpiPostings">1,362</div>
+      <div class="kpi-note" id="kpiFullJd">1,355 with full JD text</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Slice Median USD Base</div>
+      <div class="kpi-value accent" id="kpiMedian">$200,000</div>
+      <div class="kpi-note" id="kpiUsdN">Across 365 disclosed USD bands</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Top Skill in Slice</div>
+      <div class="kpi-value" id="kpiTopSkill">&mdash;</div>
+      <div class="kpi-note" id="kpiTopSkillNote">Highest posting frequency</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Highest-Paying Skill (n&ge;5)</div>
+      <div class="kpi-value accent" id="kpiTopPay">&mdash;</div>
+      <div class="kpi-note" id="kpiTopPayNote">Disclosed USD base midpoint</div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Skill Filters and Ranked Pay Premium Matrix">
+    <div class="panel-head">
+      <h2 class="panel-title">Skill Frequency &amp; Disclosed USD Pay Premium Matrix</h2>
+      <span class="panel-sub" id="sliceSummary">Loading skill telemetry...</span>
+    </div>
+
+    <div class="controls-grid">
+      <div class="field">
+        <label for="trackSelect">Track Filter (JF01&ndash;JF12)</label>
+        <select id="trackSelect">
+          <option value="All">All Tracks (JF01&ndash;JF12 &middot; 1,362 postings)</option><option value="JF01">JF01 · Frontier Research &amp; Pre-Training (64)</option><option value="JF02">JF02 · Post-Training, RL &amp; Alignment (41)</option><option value="JF03">JF03 · Applied AI, RAG &amp; Data Science (532)</option><option value="JF04">JF04 · Agents &amp; Autonomous Coding (159)</option><option value="JF05">JF05 · Inference, Serving &amp; AI Platform (70)</option><option value="JF06">JF06 · GPU Kernels, Compilers &amp; Training Infra (36)</option><option value="JF07">JF07 · AI Hardware &amp; Custom Silicon (7)</option><option value="JF08">JF08 · Robotics &amp; Physical AI (132)</option><option value="JF09">JF09 · Security, Safety &amp; Model Risk (100)</option><option value="JF10">JF10 · Clinical, Bio &amp; Regulated AI (19)</option><option value="JF11">JF11 · Forward-Deployed &amp; AI Solutions/GTM (150)</option><option value="JF12">JF12 · AI Product, Design &amp; Governance Ops (52)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sortSelect">Sort Skills By</label>
+        <select id="sortSelect">
+          <option value="freq">Posting Frequency (High &rarr; Low)</option>
+          <option value="median">Median USD Base (High &rarr; Low)</option>
+          <option value="premium">Pay Premium vs Slice Median</option>
+          <option value="name">Skill Name (A &rarr; Z)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="searchInput">Search Skills</label>
+        <input id="searchInput" type="search" placeholder="e.g. PyTorch, HIPAA, Kubernetes, Bedrock..." autocomplete="off">
+      </div>
+      <button type="button" class="reset-btn" id="resetBtn">Reset</button>
+    </div>
+
+    <div class="cat-pills" role="group" aria-label="Category Filter">
+      <button type="button" class="cat-pill active" data-cat="All">All Categories (34)</button>
+      <button type="button" class="cat-pill" data-cat="cloud_ai">Cloud &amp; AI (20)</button>
+      <button type="button" class="cat-pill" data-cat="legacy">Legacy Enterprise (7)</button>
+      <button type="button" class="cat-pill" data-cat="compliance">Compliance (7)</button>
+    </div>
+
+    <div class="table-scroll" style="margin-top: 16px;">
+      <table class="skill-table" aria-label="Ranked Skills Table">
+        <thead>
+          <tr>
+            <th style="width: 44px;">#</th>
+            <th>Skill &amp; Category</th>
+            <th class="num">Postings</th>
+            <th class="num">% Full JDs</th>
+            <th class="bar-cell">Demand Share</th>
+            <th class="num">Median USD Base</th>
+            <th class="num">vs Slice Median</th>
+          </tr>
+        </thead>
+        <tbody id="skillsBody">
+          <tr><td colspan="7" class="empty-state">Loading ranked skills...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Top Co-Occurring Skill Pairs">
+    <div class="panel-head">
+      <h2 class="panel-title">Top Co-Occurring Skill Pairs</h2>
+      <span class="panel-sub" id="coocSummary">Corpus-wide stack pairings from stack_cooccurrence.json</span>
+    </div>
+    <div class="cooc-grid" id="pairsGrid"></div>
+
+    <div class="panel-head" style="margin-top: 24px;">
+      <h3 class="panel-title" style="font-size: 17px;">Top-12 Stack Co-Occurrence Matrix (Shared Postings)</h3>
+      <span class="panel-sub">Diagonal = total skill postings; off-diagonal = co-mentions (rust intensity = lift)</span>
+    </div>
+    <div class="matrix-wrap">
+      <table class="cooc-matrix" id="coocMatrix" aria-label="Skill Co-Occurrence Matrix"></table>
+    </div>
+  </section>
+
+  <noscript>
+    <section class="panel">
+      <h2 class="panel-title">Static Preview (JavaScript Disabled)</h2>
+      <p>Top skills across 1,362 live AI job postings:</p>
+      <ul>
+        <li><strong>Python</strong> (Cloud &amp; AI) &mdash; 862 postings (63.6% of full JDs) &middot; Median USD base: $197,500 (n=255)</li>
+<li><strong>AWS / Bedrock</strong> (Cloud &amp; AI) &mdash; 372 postings (27.5% of full JDs) &middot; Median USD base: $185,000 (n=99)</li>
+<li><strong>PyTorch</strong> (Cloud &amp; AI) &mdash; 343 postings (25.3% of full JDs) &middot; Median USD base: $200,000 (n=110)</li>
+<li><strong>RAG / Vector Search</strong> (Cloud &amp; AI) &mdash; 310 postings (22.9% of full JDs) &middot; Median USD base: $190,000 (n=93)</li>
+<li><strong>Kubernetes / Docker</strong> (Cloud &amp; AI) &mdash; 267 postings (19.7% of full JDs) &middot; Median USD base: $192,500 (n=69)</li>
+<li><strong>GCP / Vertex AI</strong> (Cloud &amp; AI) &mdash; 265 postings (19.6% of full JDs) &middot; Median USD base: $192,225 (n=64)</li>
+<li><strong>Azure / Azure OpenAI</strong> (Cloud &amp; AI) &mdash; 242 postings (17.9% of full JDs) &middot; Median USD base: $183,500 (n=67)</li>
+<li><strong>LangChain / LangGraph / MCP</strong> (Cloud &amp; AI) &mdash; 232 postings (17.1% of full JDs) &middot; Median USD base: $196,560 (n=69)</li>
+<li><strong>TensorFlow / JAX</strong> (Cloud &amp; AI) &mdash; 218 postings (16.1% of full JDs) &middot; Median USD base: $200,000 (n=67)</li>
+<li><strong>Anthropic / Claude</strong> (Cloud &amp; AI) &mdash; 206 postings (15.2% of full JDs) &middot; Median USD base: $201,250 (n=56)</li>
+<li><strong>TypeScript / Next.js / React</strong> (Cloud &amp; AI) &mdash; 183 postings (13.5% of full JDs) &middot; Median USD base: $192,500 (n=35)</li>
+<li><strong>OpenAI / GPT</strong> (Cloud &amp; AI) &mdash; 147 postings (10.8% of full JDs) &middot; Median USD base: $201,650 (n=52)</li>
+      </ul>
+    </section>
+  </noscript>
+
+  <section class="boundary-box" aria-label="What This Does Not Show">
+    <h2>What This Does Not Show</h2>
+    <ul class="boundary-list">
+      <li><strong>No Causal Pay Attribution:</strong> A skill&rsquo;s median USD base midpoint reflects the postings that mention that skill, not an isolated causal raise. Seniority mix, employer tier, and geography confound raw skill premiums.</li>
+      <li><strong>Base Salary Bands Only (No Equity or Bonus):</strong> Disclosed USD figures represent posted base-salary midpoints from 365 postings. Equity grants, sign-on bonuses, and variable cash are excluded because public JDs rarely disclose them consistently.</li>
+      <li><strong>Small-Sample Noise in Narrow Tracks:</strong> Filtering to a single track (such as <code>JF07</code> or <code>JF10</code>) can reduce disclosed USD sample counts (<code>n</code>) below 5. Always inspect the <code>n=</code> sample badge before drawing conclusions.</li>
+      <li><strong>Regex Pattern Scope:</strong> Skill detection uses deterministic regex patterns from <code>extractor.py</code> across title and full JD text (1,355 of 1,362 postings have full JD text). Unlisted niche libraries or implicit requirements are not counted.</li>
+      <li><strong>Co-Occurrence Is Corpus-Wide:</strong> The Top Co-Occurring Skill Pairs and 12&times;12 matrix are precomputed across the full corpus in <code>data/stack_cooccurrence.json</code> and do not filter by individual track.</li>
+    </ul>
+  </section>
+
+  <footer class="page-footer">
+    <div>Signal Desk &middot; Zero-CDN Static Telemetry &middot; Snapshot 2027-01-02</div>
+    <div class="footer-links">
+      <a class="footer-pill" href="index.html">3-Way Web Atlas</a>
+      <a class="footer-pill" href="digest.html">Market Pulse Digest</a>
+      <a class="footer-pill" href="interviews.html">12-Track Interviews</a>
+      <a class="footer-pill" href="comp-benchmark.html">Comp Benchmark</a>
+    </div>
+  </footer>
+</main>
+
+<script id="skillsData" type="application/json">{"schema":"all_market_ai_jobs.skills_matrix.v1","snapshot_date":"2027-01-02","generated_at_utc":"2027-01-02T02:41:17.569716+00:00","total_postings":1362,"full_jd_postings":1355,"usd_postings":365,"unique_companies":881,"skill_count_total":34,"baseline_median_usd":200000,"tracks":[{"id":"JF01","label":"JF01 · Frontier Research & Pre-Training","total":64,"full_jd":63,"usd_n":20},{"id":"JF02","label":"JF02 · Post-Training, RL & Alignment","total":41,"full_jd":41,"usd_n":12},{"id":"JF03","label":"JF03 · Applied AI, RAG & Data Science","total":532,"full_jd":526,"usd_n":141},{"id":"JF04","label":"JF04 · Agents & Autonomous Coding","total":159,"full_jd":159,"usd_n":31},{"id":"JF05","label":"JF05 · Inference, Serving & AI Platform","total":70,"full_jd":70,"usd_n":13},{"id":"JF06","label":"JF06 · GPU Kernels, Compilers & Training Infra","total":36,"full_jd":36,"usd_n":9},{"id":"JF07","label":"JF07 · AI Hardware & Custom Silicon","total":7,"full_jd":7,"usd_n":0},{"id":"JF08","label":"JF08 · Robotics & Physical AI","total":132,"full_jd":132,"usd_n":36},{"id":"JF09","label":"JF09 · Security, Safety & Model Risk","total":100,"full_jd":100,"usd_n":27},{"id":"JF10","label":"JF10 · Clinical, Bio & Regulated AI","total":19,"full_jd":19,"usd_n":11},{"id":"JF11","label":"JF11 · Forward-Deployed & AI Solutions/GTM","total":150,"full_jd":150,"usd_n":50},{"id":"JF12","label":"JF12 · AI Product, Design & Governance Ops","total":52,"full_jd":52,"usd_n":15}],"slices":{"All":{"total_postings":1362,"full_jd_postings":1355,"usd_postings":365,"baseline_median_usd":200000,"skills":[{"name":"Python","cat":"cloud_ai","cat_label":"Cloud & AI","count":862,"pct_jd":63.6,"usd_n":255,"median_usd":197500,"premium_usd":-2500},{"name":"AWS / Bedrock","cat":"cloud_ai","cat_label":"Cloud & AI","count":372,"pct_jd":27.5,"usd_n":99,"median_usd":185000,"premium_usd":-15000},{"name":"Azure / Azure OpenAI","cat":"cloud_ai","cat_label":"Cloud & AI","count":242,"pct_jd":17.9,"usd_n":67,"median_usd":183500,"premium_usd":-16500},{"name":"GCP / Vertex AI","cat":"cloud_ai","cat_label":"Cloud & AI","count":265,"pct_jd":19.6,"usd_n":64,"median_usd":192225,"premium_usd":-7775},{"name":"OpenAI / GPT","cat":"cloud_ai","cat_label":"Cloud & AI","count":147,"pct_jd":10.8,"usd_n":52,"median_usd":201650,"premium_usd":1650},{"name":"Anthropic / Claude","cat":"cloud_ai","cat_label":"Cloud & AI","count":206,"pct_jd":15.2,"usd_n":56,"median_usd":201250,"premium_usd":1250},{"name":"PyTorch","cat":"cloud_ai","cat_label":"Cloud & AI","count":343,"pct_jd":25.3,"usd_n":110,"median_usd":200000,"premium_usd":0},{"name":"TensorFlow / JAX","cat":"cloud_ai","cat_label":"Cloud & AI","count":218,"pct_jd":16.1,"usd_n":67,"median_usd":200000,"premium_usd":0},{"name":"RAG / Vector Search","cat":"cloud_ai","cat_label":"Cloud & AI","count":310,"pct_jd":22.9,"usd_n":93,"median_usd":190000,"premium_usd":-10000},{"name":"LangChain / LangGraph / MCP","cat":"cloud_ai","cat_label":"Cloud & AI","count":232,"pct_jd":17.1,"usd_n":69,"median_usd":196560,"premium_usd":-3440},{"name":"Kubernetes / Docker","cat":"cloud_ai","cat_label":"Cloud & AI","count":267,"pct_jd":19.7,"usd_n":69,"median_usd":192500,"premium_usd":-7500},{"name":"Hugging Face","cat":"cloud_ai","cat_label":"Cloud & AI","count":123,"pct_jd":9.1,"usd_n":49,"median_usd":200000,"premium_usd":0},{"name":"Fine-Tuning / LoRA / RLHF","cat":"cloud_ai","cat_label":"Cloud & AI","count":116,"pct_jd":8.6,"usd_n":38,"median_usd":219400,"premium_usd":19400},{"name":"vLLM / SGLang / TensorRT","cat":"cloud_ai","cat_label":"Cloud & AI","count":81,"pct_jd":6.0,"usd_n":27,"median_usd":196560,"premium_usd":-3440},{"name":"CUDA / Triton Kernels","cat":"cloud_ai","cat_label":"Cloud & AI","count":96,"pct_jd":7.1,"usd_n":31,"median_usd":212500,"premium_usd":12500},{"name":"Databricks","cat":"cloud_ai","cat_label":"Cloud & AI","count":141,"pct_jd":10.4,"usd_n":30,"median_usd":183000,"premium_usd":-17000},{"name":"Snowflake","cat":"cloud_ai","cat_label":"Cloud & AI","count":70,"pct_jd":5.2,"usd_n":19,"median_usd":170000,"premium_usd":-30000},{"name":"TypeScript / Next.js / React","cat":"cloud_ai","cat_label":"Cloud & AI","count":183,"pct_jd":13.5,"usd_n":35,"median_usd":192500,"premium_usd":-7500},{"name":"AI Coding & Workflow Tools (Cursor / n8n / Zapier)","cat":"cloud_ai","cat_label":"Cloud & AI","count":88,"pct_jd":6.5,"usd_n":20,"median_usd":181000,"premium_usd":-19000},{"name":"Voice / Realtime Audio (LiveKit / Whisper)","cat":"cloud_ai","cat_label":"Cloud & AI","count":6,"pct_jd":0.4,"usd_n":2,"median_usd":238000,"premium_usd":38000},{"name":"Kafka / Spark / Airflow / dbt","cat":"legacy","cat_label":"Legacy Enterprise","count":123,"pct_jd":9.1,"usd_n":39,"median_usd":195000,"premium_usd":-5000},{"name":"Salesforce / HubSpot CRM","cat":"legacy","cat_label":"Legacy Enterprise","count":27,"pct_jd":2.0,"usd_n":10,"median_usd":204280,"premium_usd":4280},{"name":"SAP / S4HANA","cat":"legacy","cat_label":"Legacy Enterprise","count":25,"pct_jd":1.8,"usd_n":1,"median_usd":190621,"premium_usd":-9379},{"name":"ServiceNow","cat":"legacy","cat_label":"Legacy Enterprise","count":18,"pct_jd":1.3,"usd_n":9,"median_usd":191000,"premium_usd":-9000},{"name":"SharePoint / M365","cat":"legacy","cat_label":"Legacy Enterprise","count":33,"pct_jd":2.4,"usd_n":7,"median_usd":177250,"premium_usd":-22750},{"name":"Epic / HL7 / FHIR","cat":"legacy","cat_label":"Legacy Enterprise","count":41,"pct_jd":3.0,"usd_n":23,"median_usd":201500,"premium_usd":1500},{"name":"Oracle ERP / DB","cat":"legacy","cat_label":"Legacy Enterprise","count":5,"pct_jd":0.4,"usd_n":1,"median_usd":195150,"premium_usd":-4850},{"name":"GDPR / CCPA / Privacy","cat":"compliance","cat_label":"Compliance","count":92,"pct_jd":6.8,"usd_n":28,"median_usd":186550,"premium_usd":-13450},{"name":"SOC 2 / ISO 27001 / ISO 42001","cat":"compliance","cat_label":"Compliance","count":27,"pct_jd":2.0,"usd_n":4,"median_usd":144750,"premium_usd":-55250},{"name":"HIPAA / PHI","cat":"compliance","cat_label":"Compliance","count":40,"pct_jd":3.0,"usd_n":19,"median_usd":196500,"premium_usd":-3500},{"name":"FedRAMP / Clearance / CMMC","cat":"compliance","cat_label":"Compliance","count":27,"pct_jd":2.0,"usd_n":12,"median_usd":170374,"premium_usd":-29626},{"name":"EU AI Act / NIST AI RMF","cat":"compliance","cat_label":"Compliance","count":54,"pct_jd":4.0,"usd_n":12,"median_usd":175425,"premium_usd":-24575},{"name":"FDA / 21 CFR / GxP","cat":"compliance","cat_label":"Compliance","count":16,"pct_jd":1.2,"usd_n":8,"median_usd":203625,"premium_usd":3625},{"name":"SR 11-7 / PCI-DSS / SOX","cat":"compliance","cat_label":"Compliance","count":29,"pct_jd":2.1,"usd_n":15,"median_usd":199800,"premium_usd":-200}]},"JF01":{"total_postings":64,"full_jd_postings":63,"usd_postings":20,"baseline_median_usd":198250,"skills":[{"name":"Python","cat":"cloud_ai","cat_label":"Cloud & AI","count":38,"pct_jd":60.3,"usd_n":10,"median_usd":198250,"premium_usd":0},{"name":"AWS / Bedrock","cat":"cloud_ai","cat_label":"Cloud & AI","count":3,"pct_jd":4.8,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Azure / Azure OpenAI","cat":"cloud_ai","cat_label":"Cloud & AI","count":2,"pct_jd":3.2,"usd_n":2,"median_usd":193025,"premium_usd":-5225},{"name":"GCP / Vertex AI","cat":"cloud_ai","cat_label":"Cloud & AI","count":1,"pct_jd":1.6,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"OpenAI / GPT","cat":"cloud_ai","cat_label":"Cloud & AI","count":4,"pct_jd":6.3,"usd_n":4,"median_usd":324400,"premium_usd":126150},{"name":"Anthropic / Claude","cat":"cloud_ai","cat_label":"Cloud & AI","count":2,"pct_jd":3.2,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"PyTorch","cat":"cloud_ai","cat_label":"Cloud & AI","count":30,"pct_jd":47.6,"usd_n":12,"median_usd":198250,"premium_usd":0},{"name":"TensorFlow / JAX","cat":"cloud_ai","cat_label":"Cloud & AI","count":22,"pct_jd":34.9,"usd_n":5,"median_usd":232500,"premium_usd":34250},{"name":"RAG / Vector Search","cat":"cloud_ai","cat_label":"Cloud & AI","count":7,"pct_jd":11.1,"usd_n":3,"median_usd":177250,"premium_usd":-21000},{"name":"LangChain / LangGraph / MCP","cat":"cloud_ai","cat_label":"Cloud & AI","count":2,"pct_jd":3.2,"usd_n":1,"median_usd":232500,"premium_usd":34250},{"name":"Kubernetes / Docker","cat":"cloud_ai","cat_label":"Cloud & AI","count":4,"pct_jd":6.3,"usd_n":2,"median_usd":211250,"premium_usd":13000},{"name":"Hugging Face","cat":"cloud_ai","cat_label":"Cloud & AI","count":6,"pct_jd":9.5,"usd_n":4,"median_usd":198250,"premium_usd":0},{"name":"Fine-Tuning / LoRA / RLHF","cat":"cloud_ai","cat_label":"Cloud & AI","count":19,"pct_jd":30.2,"usd_n":3,"median_usd":264500,"premium_usd":66250},{"name":"vLLM / SGLang / TensorRT","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"CUDA / Triton Kernels","cat":"cloud_ai","cat_label":"Cloud & AI","count":4,"pct_jd":6.3,"usd_n":2,"median_usd":189825,"premium_usd":-8425},{"name":"Databricks","cat":"cloud_ai","cat_label":"Cloud & AI","count":2,"pct_jd":3.2,"usd_n":1,"median_usd":227500,"premium_usd":29250},{"name":"Snowflake","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"TypeScript / Next.js / React","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"AI Coding & Workflow Tools (Cursor / n8n / Zapier)","cat":"cloud_ai","cat_label":"Cloud & AI","count":2,"pct_jd":3.2,"usd_n":1,"median_usd":208800,"premium_usd":10550},{"name":"Voice / Realtime Audio (LiveKit / Whisper)","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Kafka / Spark / Airflow / dbt","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Salesforce / HubSpot CRM","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"SAP / S4HANA","cat":"legacy","cat_label":"Legacy Enterprise","count":1,"pct_jd":1.6,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"ServiceNow","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"SharePoint / M365","cat":"legacy","cat_label":"Legacy Enterprise","count":1,"pct_jd":1.6,"usd_n":1,"median_usd":177250,"premium_usd":-21000},{"name":"Epic / HL7 / FHIR","cat":"legacy","cat_label":"Legacy Enterprise","count":2,"pct_jd":3.2,"usd_n":2,"median_usd":230000,"premium_usd":31750},{"name":"Oracle ERP / DB","cat":"legacy","cat_label":"Legacy Enterprise","count":1,"pct_jd":1.6,"usd_n":1,"median_usd":195150,"premium_usd":-3100},{"name":"GDPR / CCPA / Privacy","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"SOC 2 / ISO 27001 / ISO 42001","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"HIPAA / PHI","cat":"compliance","cat_label":"Compliance","count":2,"pct_jd":3.2,"usd_n":2,"median_usd":211250,"premium_usd":13000},{"name":"FedRAMP / Clearance / CMMC","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"EU AI Act / NIST AI RMF","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"FDA / 21 CFR / GxP","cat":"compliance","cat_label":"Compliance","count":3,"pct_jd":4.8,"usd_n":3,"median_usd":210000,"premium_usd":11750},{"name":"SR 11-7 / PCI-DSS / SOX","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null}]},"JF02":{"total_postings":41,"full_jd_postings":41,"usd_postings":12,"baseline_median_usd":204500,"skills":[{"name":"Python","cat":"cloud_ai","cat_label":"Cloud & AI","count":27,"pct_jd":65.9,"usd_n":10,"median_usd":209500,"premium_usd":5000},{"name":"AWS / Bedrock","cat":"cloud_ai","cat_label":"Cloud & AI","count":3,"pct_jd":7.3,"usd_n":1,"median_usd":155250,"premium_usd":-49250},{"name":"Azure / Azure OpenAI","cat":"cloud_ai","cat_label":"Cloud & AI","count":2,"pct_jd":4.9,"usd_n":2,"median_usd":182125,"premium_usd":-22375},{"name":"GCP / Vertex AI","cat":"cloud_ai","cat_label":"Cloud & AI","count":1,"pct_jd":2.4,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"OpenAI / GPT","cat":"cloud_ai","cat_label":"Cloud & AI","count":3,"pct_jd":7.3,"usd_n":1,"median_usd":209000,"premium_usd":4500},{"name":"Anthropic / Claude","cat":"cloud_ai","cat_label":"Cloud & AI","count":3,"pct_jd":7.3,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"PyTorch","cat":"cloud_ai","cat_label":"Cloud & AI","count":16,"pct_jd":39.0,"usd_n":4,"median_usd":181250,"premium_usd":-23250},{"name":"TensorFlow / JAX","cat":"cloud_ai","cat_label":"Cloud & AI","count":8,"pct_jd":19.5,"usd_n":1,"median_usd":162500,"premium_usd":-42000},{"name":"RAG / Vector Search","cat":"cloud_ai","cat_label":"Cloud & AI","count":7,"pct_jd":17.1,"usd_n":3,"median_usd":209000,"premium_usd":4500},{"name":"LangChain / LangGraph / MCP","cat":"cloud_ai","cat_label":"Cloud & AI","count":3,"pct_jd":7.3,"usd_n":1,"median_usd":209000,"premium_usd":4500},{"name":"Kubernetes / Docker","cat":"cloud_ai","cat_label":"Cloud & AI","count":4,"pct_jd":9.8,"usd_n":1,"median_usd":209000,"premium_usd":4500},{"name":"Hugging Face","cat":"cloud_ai","cat_label":"Cloud & AI","count":3,"pct_jd":7.3,"usd_n":1,"median_usd":209000,"premium_usd":4500},{"name":"Fine-Tuning / LoRA / RLHF","cat":"cloud_ai","cat_label":"Cloud & AI","count":18,"pct_jd":43.9,"usd_n":7,"median_usd":215000,"premium_usd":10500},{"name":"vLLM / SGLang / TensorRT","cat":"cloud_ai","cat_label":"Cloud & AI","count":4,"pct_jd":9.8,"usd_n":1,"median_usd":142500,"premium_usd":-62000},{"name":"CUDA / Triton Kernels","cat":"cloud_ai","cat_label":"Cloud & AI","count":2,"pct_jd":4.9,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Databricks","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Snowflake","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"TypeScript / Next.js / React","cat":"cloud_ai","cat_label":"Cloud & AI","count":5,"pct_jd":12.2,"usd_n":2,"median_usd":240000,"premium_usd":35500},{"name":"AI Coding & Workflow Tools (Cursor / n8n / Zapier)","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Voice / Realtime Audio (LiveKit / Whisper)","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Kafka / Spark / Airflow / dbt","cat":"legacy","cat_label":"Legacy Enterprise","count":1,"pct_jd":2.4,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Salesforce / HubSpot CRM","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"SAP / S4HANA","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"ServiceNow","cat":"legacy","cat_label":"Legacy Enterprise","count":2,"pct_jd":4.9,"usd_n":2,"median_usd":240000,"premium_usd":35500},{"name":"SharePoint / M365","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Epic / HL7 / FHIR","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Oracle ERP / DB","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"GDPR / CCPA / Privacy","cat":"compliance","cat_label":"Compliance","count":2,"pct_jd":4.9,"usd_n":2,"median_usd":240000,"premium_usd":35500},{"name":"SOC 2 / ISO 27001 / ISO 42001","cat":"compliance","cat_label":"Compliance","count":1,"pct_jd":2.4,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"HIPAA / PHI","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"FedRAMP / Clearance / CMMC","cat":"compliance","cat_label":"Compliance","count":1,"pct_jd":2.4,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"EU AI Act / NIST AI RMF","cat":"compliance","cat_label":"Compliance","count":2,"pct_jd":4.9,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"FDA / 21 CFR / GxP","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"SR 11-7 / PCI-DSS / SOX","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null}]},"JF03":{"total_postings":532,"full_jd_postings":526,"usd_postings":141,"baseline_median_usd":202500,"skills":[{"name":"Python","cat":"cloud_ai","cat_label":"Cloud & AI","count":378,"pct_jd":71.9,"usd_n":113,"median_usd":197500,"premium_usd":-5000},{"name":"AWS / Bedrock","cat":"cloud_ai","cat_label":"Cloud & AI","count":174,"pct_jd":33.1,"usd_n":39,"median_usd":183500,"premium_usd":-19000},{"name":"Azure / Azure OpenAI","cat":"cloud_ai","cat_label":"Cloud & AI","count":114,"pct_jd":21.7,"usd_n":24,"median_usd":167975,"premium_usd":-34525},{"name":"GCP / Vertex AI","cat":"cloud_ai","cat_label":"Cloud & AI","count":122,"pct_jd":23.2,"usd_n":29,"median_usd":183500,"premium_usd":-19000},{"name":"OpenAI / GPT","cat":"cloud_ai","cat_label":"Cloud & AI","count":53,"pct_jd":10.1,"usd_n":14,"median_usd":184325,"premium_usd":-18175},{"name":"Anthropic / Claude","cat":"cloud_ai","cat_label":"Cloud & AI","count":73,"pct_jd":13.9,"usd_n":20,"median_usd":195780,"premium_usd":-6720},{"name":"PyTorch","cat":"cloud_ai","cat_label":"Cloud & AI","count":163,"pct_jd":31.0,"usd_n":57,"median_usd":202500,"premium_usd":0},{"name":"TensorFlow / JAX","cat":"cloud_ai","cat_label":"Cloud & AI","count":107,"pct_jd":20.3,"usd_n":38,"median_usd":203750,"premium_usd":1250},{"name":"RAG / Vector Search","cat":"cloud_ai","cat_label":"Cloud & AI","count":146,"pct_jd":27.8,"usd_n":43,"median_usd":196560,"premium_usd":-5940},{"name":"LangChain / LangGraph / MCP","cat":"cloud_ai","cat_label":"Cloud & AI","count":91,"pct_jd":17.3,"usd_n":23,"median_usd":196560,"premium_usd":-5940},{"name":"Kubernetes / Docker","cat":"cloud_ai","cat_label":"Cloud & AI","count":112,"pct_jd":21.3,"usd_n":29,"median_usd":200000,"premium_usd":-2500},{"name":"Hugging Face","cat":"cloud_ai","cat_label":"Cloud & AI","count":70,"pct_jd":13.3,"usd_n":29,"median_usd":195250,"premium_usd":-7250},{"name":"Fine-Tuning / LoRA / RLHF","cat":"cloud_ai","cat_label":"Cloud & AI","count":45,"pct_jd":8.6,"usd_n":15,"median_usd":210000,"premium_usd":7500},{"name":"vLLM / SGLang / TensorRT","cat":"cloud_ai","cat_label":"Cloud & AI","count":28,"pct_jd":5.3,"usd_n":7,"median_usd":189000,"premium_usd":-13500},{"name":"CUDA / Triton Kernels","cat":"cloud_ai","cat_label":"Cloud & AI","count":25,"pct_jd":4.8,"usd_n":11,"median_usd":220000,"premium_usd":17500},{"name":"Databricks","cat":"cloud_ai","cat_label":"Cloud & AI","count":70,"pct_jd":13.3,"usd_n":17,"median_usd":167500,"premium_usd":-35000},{"name":"Snowflake","cat":"cloud_ai","cat_label":"Cloud & AI","count":40,"pct_jd":7.6,"usd_n":12,"median_usd":161185,"premium_usd":-41315},{"name":"TypeScript / Next.js / React","cat":"cloud_ai","cat_label":"Cloud & AI","count":71,"pct_jd":13.5,"usd_n":9,"median_usd":200000,"premium_usd":-2500},{"name":"AI Coding & Workflow Tools (Cursor / n8n / Zapier)","cat":"cloud_ai","cat_label":"Cloud & AI","count":20,"pct_jd":3.8,"usd_n":5,"median_usd":177000,"premium_usd":-25500},{"name":"Voice / Realtime Audio (LiveKit / Whisper)","cat":"cloud_ai","cat_label":"Cloud & AI","count":4,"pct_jd":0.8,"usd_n":1,"median_usd":265000,"premium_usd":62500},{"name":"Kafka / Spark / Airflow / dbt","cat":"legacy","cat_label":"Legacy Enterprise","count":61,"pct_jd":11.6,"usd_n":24,"median_usd":180250,"premium_usd":-22250},{"name":"Salesforce / HubSpot CRM","cat":"legacy","cat_label":"Legacy Enterprise","count":12,"pct_jd":2.3,"usd_n":3,"median_usd":216300,"premium_usd":13800},{"name":"SAP / S4HANA","cat":"legacy","cat_label":"Legacy Enterprise","count":9,"pct_jd":1.7,"usd_n":1,"median_usd":190621,"premium_usd":-11879},{"name":"ServiceNow","cat":"legacy","cat_label":"Legacy Enterprise","count":3,"pct_jd":0.6,"usd_n":1,"median_usd":112000,"premium_usd":-90500},{"name":"SharePoint / M365","cat":"legacy","cat_label":"Legacy Enterprise","count":13,"pct_jd":2.5,"usd_n":2,"median_usd":193419,"premium_usd":-9081},{"name":"Epic / HL7 / FHIR","cat":"legacy","cat_label":"Legacy Enterprise","count":28,"pct_jd":5.3,"usd_n":14,"median_usd":199500,"premium_usd":-3000},{"name":"Oracle ERP / DB","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"GDPR / CCPA / Privacy","cat":"compliance","cat_label":"Compliance","count":35,"pct_jd":6.7,"usd_n":10,"median_usd":148912,"premium_usd":-53588},{"name":"SOC 2 / ISO 27001 / ISO 42001","cat":"compliance","cat_label":"Compliance","count":4,"pct_jd":0.8,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"HIPAA / PHI","cat":"compliance","cat_label":"Compliance","count":21,"pct_jd":4.0,"usd_n":9,"median_usd":167300,"premium_usd":-35200},{"name":"FedRAMP / Clearance / CMMC","cat":"compliance","cat_label":"Compliance","count":7,"pct_jd":1.3,"usd_n":4,"median_usd":148912,"premium_usd":-53588},{"name":"EU AI Act / NIST AI RMF","cat":"compliance","cat_label":"Compliance","count":10,"pct_jd":1.9,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"FDA / 21 CFR / GxP","cat":"compliance","cat_label":"Compliance","count":9,"pct_jd":1.7,"usd_n":3,"median_usd":202500,"premium_usd":0},{"name":"SR 11-7 / PCI-DSS / SOX","cat":"compliance","cat_label":"Compliance","count":6,"pct_jd":1.1,"usd_n":3,"median_usd":160000,"premium_usd":-42500}]},"JF04":{"total_postings":159,"full_jd_postings":159,"usd_postings":31,"baseline_median_usd":192500,"skills":[{"name":"Python","cat":"cloud_ai","cat_label":"Cloud & AI","count":93,"pct_jd":58.5,"usd_n":23,"median_usd":192500,"premium_usd":0},{"name":"AWS / Bedrock","cat":"cloud_ai","cat_label":"Cloud & AI","count":60,"pct_jd":37.7,"usd_n":12,"median_usd":173750,"premium_usd":-18750},{"name":"Azure / Azure OpenAI","cat":"cloud_ai","cat_label":"Cloud & AI","count":28,"pct_jd":17.6,"usd_n":6,"median_usd":181750,"premium_usd":-10750},{"name":"GCP / Vertex AI","cat":"cloud_ai","cat_label":"Cloud & AI","count":41,"pct_jd":25.8,"usd_n":9,"median_usd":185000,"premium_usd":-7500},{"name":"OpenAI / GPT","cat":"cloud_ai","cat_label":"Cloud & AI","count":38,"pct_jd":23.9,"usd_n":9,"median_usd":235000,"premium_usd":42500},{"name":"Anthropic / Claude","cat":"cloud_ai","cat_label":"Cloud & AI","count":56,"pct_jd":35.2,"usd_n":14,"median_usd":225800,"premium_usd":33300},{"name":"PyTorch","cat":"cloud_ai","cat_label":"Cloud & AI","count":16,"pct_jd":10.1,"usd_n":2,"median_usd":206575,"premium_usd":14075},{"name":"TensorFlow / JAX","cat":"cloud_ai","cat_label":"Cloud & AI","count":10,"pct_jd":6.3,"usd_n":1,"median_usd":167000,"premium_usd":-25500},{"name":"RAG / Vector Search","cat":"cloud_ai","cat_label":"Cloud & AI","count":61,"pct_jd":38.4,"usd_n":16,"median_usd":198950,"premium_usd":6450},{"name":"LangChain / LangGraph / MCP","cat":"cloud_ai","cat_label":"Cloud & AI","count":60,"pct_jd":37.7,"usd_n":18,"median_usd":190750,"premium_usd":-1750},{"name":"Kubernetes / Docker","cat":"cloud_ai","cat_label":"Cloud & AI","count":42,"pct_jd":26.4,"usd_n":4,"median_usd":165850,"premium_usd":-26650},{"name":"Hugging Face","cat":"cloud_ai","cat_label":"Cloud & AI","count":12,"pct_jd":7.5,"usd_n":4,"median_usd":223775,"premium_usd":31275},{"name":"Fine-Tuning / LoRA / RLHF","cat":"cloud_ai","cat_label":"Cloud & AI","count":10,"pct_jd":6.3,"usd_n":4,"median_usd":219150,"premium_usd":26650},{"name":"vLLM / SGLang / TensorRT","cat":"cloud_ai","cat_label":"Cloud & AI","count":5,"pct_jd":3.1,"usd_n":2,"median_usd":188500,"premium_usd":-4000},{"name":"CUDA / Triton Kernels","cat":"cloud_ai","cat_label":"Cloud & AI","count":2,"pct_jd":1.3,"usd_n":1,"median_usd":246150,"premium_usd":53650},{"name":"Databricks","cat":"cloud_ai","cat_label":"Cloud & AI","count":13,"pct_jd":8.2,"usd_n":1,"median_usd":167000,"premium_usd":-25500},{"name":"Snowflake","cat":"cloud_ai","cat_label":"Cloud & AI","count":6,"pct_jd":3.8,"usd_n":2,"median_usd":202800,"premium_usd":10300},{"name":"TypeScript / Next.js / React","cat":"cloud_ai","cat_label":"Cloud & AI","count":38,"pct_jd":23.9,"usd_n":4,"median_usd":150000,"premium_usd":-42500},{"name":"AI Coding & Workflow Tools (Cursor / n8n / Zapier)","cat":"cloud_ai","cat_label":"Cloud & AI","count":30,"pct_jd":18.9,"usd_n":4,"median_usd":180000,"premium_usd":-12500},{"name":"Voice / Realtime Audio (LiveKit / Whisper)","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Kafka / Spark / Airflow / dbt","cat":"legacy","cat_label":"Legacy Enterprise","count":17,"pct_jd":10.7,"usd_n":2,"median_usd":173750,"premium_usd":-18750},{"name":"Salesforce / HubSpot CRM","cat":"legacy","cat_label":"Legacy Enterprise","count":7,"pct_jd":4.4,"usd_n":3,"median_usd":220000,"premium_usd":27500},{"name":"SAP / S4HANA","cat":"legacy","cat_label":"Legacy Enterprise","count":4,"pct_jd":2.5,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"ServiceNow","cat":"legacy","cat_label":"Legacy Enterprise","count":4,"pct_jd":2.5,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"SharePoint / M365","cat":"legacy","cat_label":"Legacy Enterprise","count":7,"pct_jd":4.4,"usd_n":1,"median_usd":82500,"premium_usd":-110000},{"name":"Epic / HL7 / FHIR","cat":"legacy","cat_label":"Legacy Enterprise","count":3,"pct_jd":1.9,"usd_n":2,"median_usd":205900,"premium_usd":13400},{"name":"Oracle ERP / DB","cat":"legacy","cat_label":"Legacy Enterprise","count":1,"pct_jd":0.6,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"GDPR / CCPA / Privacy","cat":"compliance","cat_label":"Compliance","count":17,"pct_jd":10.7,"usd_n":5,"median_usd":185000,"premium_usd":-7500},{"name":"SOC 2 / ISO 27001 / ISO 42001","cat":"compliance","cat_label":"Compliance","count":2,"pct_jd":1.3,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"HIPAA / PHI","cat":"compliance","cat_label":"Compliance","count":6,"pct_jd":3.8,"usd_n":4,"median_usd":213250,"premium_usd":20750},{"name":"FedRAMP / Clearance / CMMC","cat":"compliance","cat_label":"Compliance","count":2,"pct_jd":1.3,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"EU AI Act / NIST AI RMF","cat":"compliance","cat_label":"Compliance","count":3,"pct_jd":1.9,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"FDA / 21 CFR / GxP","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"SR 11-7 / PCI-DSS / SOX","cat":"compliance","cat_label":"Compliance","count":4,"pct_jd":2.5,"usd_n":1,"median_usd":241800,"premium_usd":49300}]},"JF05":{"total_postings":70,"full_jd_postings":70,"usd_postings":13,"baseline_median_usd":210000,"skills":[{"name":"Python","cat":"cloud_ai","cat_label":"Cloud & AI","count":49,"pct_jd":70.0,"usd_n":10,"median_usd":190575,"premium_usd":-19425},{"name":"AWS / Bedrock","cat":"cloud_ai","cat_label":"Cloud & AI","count":22,"pct_jd":31.4,"usd_n":5,"median_usd":180000,"premium_usd":-30000},{"name":"Azure / Azure OpenAI","cat":"cloud_ai","cat_label":"Cloud & AI","count":13,"pct_jd":18.6,"usd_n":3,"median_usd":170000,"premium_usd":-40000},{"name":"GCP / Vertex AI","cat":"cloud_ai","cat_label":"Cloud & AI","count":13,"pct_jd":18.6,"usd_n":2,"median_usd":205750,"premium_usd":-4250},{"name":"OpenAI / GPT","cat":"cloud_ai","cat_label":"Cloud & AI","count":4,"pct_jd":5.7,"usd_n":1,"median_usd":170000,"premium_usd":-40000},{"name":"Anthropic / Claude","cat":"cloud_ai","cat_label":"Cloud & AI","count":6,"pct_jd":8.6,"usd_n":2,"median_usd":190000,"premium_usd":-20000},{"name":"PyTorch","cat":"cloud_ai","cat_label":"Cloud & AI","count":23,"pct_jd":32.9,"usd_n":5,"median_usd":191150,"premium_usd":-18850},{"name":"TensorFlow / JAX","cat":"cloud_ai","cat_label":"Cloud & AI","count":14,"pct_jd":20.0,"usd_n":4,"median_usd":196000,"premium_usd":-14000},{"name":"RAG / Vector Search","cat":"cloud_ai","cat_label":"Cloud & AI","count":13,"pct_jd":18.6,"usd_n":2,"median_usd":162000,"premium_usd":-48000},{"name":"LangChain / LangGraph / MCP","cat":"cloud_ai","cat_label":"Cloud & AI","count":11,"pct_jd":15.7,"usd_n":5,"median_usd":191150,"premium_usd":-18850},{"name":"Kubernetes / Docker","cat":"cloud_ai","cat_label":"Cloud & AI","count":28,"pct_jd":40.0,"usd_n":6,"median_usd":185000,"premium_usd":-25000},{"name":"Hugging Face","cat":"cloud_ai","cat_label":"Cloud & AI","count":9,"pct_jd":12.9,"usd_n":2,"median_usd":180575,"premium_usd":-29425},{"name":"Fine-Tuning / LoRA / RLHF","cat":"cloud_ai","cat_label":"Cloud & AI","count":8,"pct_jd":11.4,"usd_n":1,"median_usd":300000,"premium_usd":90000},{"name":"vLLM / SGLang / TensorRT","cat":"cloud_ai","cat_label":"Cloud & AI","count":15,"pct_jd":21.4,"usd_n":4,"median_usd":190000,"premium_usd":-20000},{"name":"CUDA / Triton Kernels","cat":"cloud_ai","cat_label":"Cloud & AI","count":19,"pct_jd":27.1,"usd_n":5,"median_usd":190000,"premium_usd":-20000},{"name":"Databricks","cat":"cloud_ai","cat_label":"Cloud & AI","count":14,"pct_jd":20.0,"usd_n":2,"median_usd":201500,"premium_usd":-8500},{"name":"Snowflake","cat":"cloud_ai","cat_label":"Cloud & AI","count":5,"pct_jd":7.1,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"TypeScript / Next.js / React","cat":"cloud_ai","cat_label":"Cloud & AI","count":8,"pct_jd":11.4,"usd_n":1,"median_usd":257500,"premium_usd":47500},{"name":"AI Coding & Workflow Tools (Cursor / n8n / Zapier)","cat":"cloud_ai","cat_label":"Cloud & AI","count":2,"pct_jd":2.9,"usd_n":1,"median_usd":170000,"premium_usd":-40000},{"name":"Voice / Realtime Audio (LiveKit / Whisper)","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Kafka / Spark / Airflow / dbt","cat":"legacy","cat_label":"Legacy Enterprise","count":8,"pct_jd":11.4,"usd_n":1,"median_usd":180000,"premium_usd":-30000},{"name":"Salesforce / HubSpot CRM","cat":"legacy","cat_label":"Legacy Enterprise","count":1,"pct_jd":1.4,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"SAP / S4HANA","cat":"legacy","cat_label":"Legacy Enterprise","count":1,"pct_jd":1.4,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"ServiceNow","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"SharePoint / M365","cat":"legacy","cat_label":"Legacy Enterprise","count":2,"pct_jd":2.9,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Epic / HL7 / FHIR","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Oracle ERP / DB","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"GDPR / CCPA / Privacy","cat":"compliance","cat_label":"Compliance","count":7,"pct_jd":10.0,"usd_n":1,"median_usd":257500,"premium_usd":47500},{"name":"SOC 2 / ISO 27001 / ISO 42001","cat":"compliance","cat_label":"Compliance","count":3,"pct_jd":4.3,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"HIPAA / PHI","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"FedRAMP / Clearance / CMMC","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"EU AI Act / NIST AI RMF","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"FDA / 21 CFR / GxP","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"SR 11-7 / PCI-DSS / SOX","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null}]},"JF06":{"total_postings":36,"full_jd_postings":36,"usd_postings":9,"baseline_median_usd":230000,"skills":[{"name":"Python","cat":"cloud_ai","cat_label":"Cloud & AI","count":17,"pct_jd":47.2,"usd_n":6,"median_usd":226000,"premium_usd":-4000},{"name":"AWS / Bedrock","cat":"cloud_ai","cat_label":"Cloud & AI","count":1,"pct_jd":2.8,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Azure / Azure OpenAI","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"GCP / Vertex AI","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"OpenAI / GPT","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Anthropic / Claude","cat":"cloud_ai","cat_label":"Cloud & AI","count":1,"pct_jd":2.8,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"PyTorch","cat":"cloud_ai","cat_label":"Cloud & AI","count":18,"pct_jd":50.0,"usd_n":4,"median_usd":220000,"premium_usd":-10000},{"name":"TensorFlow / JAX","cat":"cloud_ai","cat_label":"Cloud & AI","count":9,"pct_jd":25.0,"usd_n":4,"median_usd":220000,"premium_usd":-10000},{"name":"RAG / Vector Search","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"LangChain / LangGraph / MCP","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Kubernetes / Docker","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Hugging Face","cat":"cloud_ai","cat_label":"Cloud & AI","count":3,"pct_jd":8.3,"usd_n":1,"median_usd":200000,"premium_usd":-30000},{"name":"Fine-Tuning / LoRA / RLHF","cat":"cloud_ai","cat_label":"Cloud & AI","count":2,"pct_jd":5.6,"usd_n":1,"median_usd":200000,"premium_usd":-30000},{"name":"vLLM / SGLang / TensorRT","cat":"cloud_ai","cat_label":"Cloud & AI","count":4,"pct_jd":11.1,"usd_n":3,"median_usd":220000,"premium_usd":-10000},{"name":"CUDA / Triton Kernels","cat":"cloud_ai","cat_label":"Cloud & AI","count":20,"pct_jd":55.6,"usd_n":5,"median_usd":220000,"premium_usd":-10000},{"name":"Databricks","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Snowflake","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"TypeScript / Next.js / React","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"AI Coding & Workflow Tools (Cursor / n8n / Zapier)","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Voice / Realtime Audio (LiveKit / Whisper)","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Kafka / Spark / Airflow / dbt","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Salesforce / HubSpot CRM","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"SAP / S4HANA","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"ServiceNow","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"SharePoint / M365","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Epic / HL7 / FHIR","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Oracle ERP / DB","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"GDPR / CCPA / Privacy","cat":"compliance","cat_label":"Compliance","count":1,"pct_jd":2.8,"usd_n":1,"median_usd":232000,"premium_usd":2000},{"name":"SOC 2 / ISO 27001 / ISO 42001","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"HIPAA / PHI","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"FedRAMP / Clearance / CMMC","cat":"compliance","cat_label":"Compliance","count":2,"pct_jd":5.6,"usd_n":2,"median_usd":246750,"premium_usd":16750},{"name":"EU AI Act / NIST AI RMF","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"FDA / 21 CFR / GxP","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"SR 11-7 / PCI-DSS / SOX","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null}]},"JF07":{"total_postings":7,"full_jd_postings":7,"usd_postings":0,"baseline_median_usd":null,"skills":[{"name":"Python","cat":"cloud_ai","cat_label":"Cloud & AI","count":5,"pct_jd":71.4,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"AWS / Bedrock","cat":"cloud_ai","cat_label":"Cloud & AI","count":2,"pct_jd":28.6,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Azure / Azure OpenAI","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"GCP / Vertex AI","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"OpenAI / GPT","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Anthropic / Claude","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"PyTorch","cat":"cloud_ai","cat_label":"Cloud & AI","count":2,"pct_jd":28.6,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"TensorFlow / JAX","cat":"cloud_ai","cat_label":"Cloud & AI","count":1,"pct_jd":14.3,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"RAG / Vector Search","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"LangChain / LangGraph / MCP","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Kubernetes / Docker","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Hugging Face","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Fine-Tuning / LoRA / RLHF","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"vLLM / SGLang / TensorRT","cat":"cloud_ai","cat_label":"Cloud & AI","count":2,"pct_jd":28.6,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"CUDA / Triton Kernels","cat":"cloud_ai","cat_label":"Cloud & AI","count":1,"pct_jd":14.3,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Databricks","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Snowflake","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"TypeScript / Next.js / React","cat":"cloud_ai","cat_label":"Cloud & AI","count":1,"pct_jd":14.3,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"AI Coding & Workflow Tools (Cursor / n8n / Zapier)","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Voice / Realtime Audio (LiveKit / Whisper)","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Kafka / Spark / Airflow / dbt","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Salesforce / HubSpot CRM","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"SAP / S4HANA","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"ServiceNow","cat":"legacy","cat_label":"Legacy Enterprise","count":2,"pct_jd":28.6,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"SharePoint / M365","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Epic / HL7 / FHIR","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Oracle ERP / DB","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"GDPR / CCPA / Privacy","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"SOC 2 / ISO 27001 / ISO 42001","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"HIPAA / PHI","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"FedRAMP / Clearance / CMMC","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"EU AI Act / NIST AI RMF","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"FDA / 21 CFR / GxP","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"SR 11-7 / PCI-DSS / SOX","cat":"compliance","cat_label":"Compliance","count":1,"pct_jd":14.3,"usd_n":0,"median_usd":null,"premium_usd":null}]},"JF08":{"total_postings":132,"full_jd_postings":132,"usd_postings":36,"baseline_median_usd":201000,"skills":[{"name":"Python","cat":"cloud_ai","cat_label":"Cloud & AI","count":94,"pct_jd":71.2,"usd_n":30,"median_usd":200000,"premium_usd":-1000},{"name":"AWS / Bedrock","cat":"cloud_ai","cat_label":"Cloud & AI","count":5,"pct_jd":3.8,"usd_n":2,"median_usd":192750,"premium_usd":-8250},{"name":"Azure / Azure OpenAI","cat":"cloud_ai","cat_label":"Cloud & AI","count":4,"pct_jd":3.0,"usd_n":1,"median_usd":200500,"premium_usd":-500},{"name":"GCP / Vertex AI","cat":"cloud_ai","cat_label":"Cloud & AI","count":5,"pct_jd":3.8,"usd_n":1,"median_usd":200500,"premium_usd":-500},{"name":"OpenAI / GPT","cat":"cloud_ai","cat_label":"Cloud & AI","count":1,"pct_jd":0.8,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Anthropic / Claude","cat":"cloud_ai","cat_label":"Cloud & AI","count":3,"pct_jd":2.3,"usd_n":1,"median_usd":185000,"premium_usd":-16000},{"name":"PyTorch","cat":"cloud_ai","cat_label":"Cloud & AI","count":35,"pct_jd":26.5,"usd_n":13,"median_usd":201943,"premium_usd":943},{"name":"TensorFlow / JAX","cat":"cloud_ai","cat_label":"Cloud & AI","count":27,"pct_jd":20.5,"usd_n":8,"median_usd":193750,"premium_usd":-7250},{"name":"RAG / Vector Search","cat":"cloud_ai","cat_label":"Cloud & AI","count":2,"pct_jd":1.5,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"LangChain / LangGraph / MCP","cat":"cloud_ai","cat_label":"Cloud & AI","count":2,"pct_jd":1.5,"usd_n":1,"median_usd":185000,"premium_usd":-16000},{"name":"Kubernetes / Docker","cat":"cloud_ai","cat_label":"Cloud & AI","count":19,"pct_jd":14.4,"usd_n":7,"median_usd":192500,"premium_usd":-8500},{"name":"Hugging Face","cat":"cloud_ai","cat_label":"Cloud & AI","count":5,"pct_jd":3.8,"usd_n":3,"median_usd":200000,"premium_usd":-1000},{"name":"Fine-Tuning / LoRA / RLHF","cat":"cloud_ai","cat_label":"Cloud & AI","count":1,"pct_jd":0.8,"usd_n":1,"median_usd":185000,"premium_usd":-16000},{"name":"vLLM / SGLang / TensorRT","cat":"cloud_ai","cat_label":"Cloud & AI","count":13,"pct_jd":9.8,"usd_n":7,"median_usd":201943,"premium_usd":943},{"name":"CUDA / Triton Kernels","cat":"cloud_ai","cat_label":"Cloud & AI","count":15,"pct_jd":11.4,"usd_n":6,"median_usd":207222,"premium_usd":6222},{"name":"Databricks","cat":"cloud_ai","cat_label":"Cloud & AI","count":3,"pct_jd":2.3,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Snowflake","cat":"cloud_ai","cat_label":"Cloud & AI","count":1,"pct_jd":0.8,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"TypeScript / Next.js / React","cat":"cloud_ai","cat_label":"Cloud & AI","count":7,"pct_jd":5.3,"usd_n":2,"median_usd":189442,"premium_usd":-11558},{"name":"AI Coding & Workflow Tools (Cursor / n8n / Zapier)","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Voice / Realtime Audio (LiveKit / Whisper)","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Kafka / Spark / Airflow / dbt","cat":"legacy","cat_label":"Legacy Enterprise","count":2,"pct_jd":1.5,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Salesforce / HubSpot CRM","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"SAP / S4HANA","cat":"legacy","cat_label":"Legacy Enterprise","count":1,"pct_jd":0.8,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"ServiceNow","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"SharePoint / M365","cat":"legacy","cat_label":"Legacy Enterprise","count":1,"pct_jd":0.8,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Epic / HL7 / FHIR","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Oracle ERP / DB","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"GDPR / CCPA / Privacy","cat":"compliance","cat_label":"Compliance","count":5,"pct_jd":3.8,"usd_n":2,"median_usd":239805,"premium_usd":38805},{"name":"SOC 2 / ISO 27001 / ISO 42001","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"HIPAA / PHI","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"FedRAMP / Clearance / CMMC","cat":"compliance","cat_label":"Compliance","count":4,"pct_jd":3.0,"usd_n":1,"median_usd":104000,"premium_usd":-97000},{"name":"EU AI Act / NIST AI RMF","cat":"compliance","cat_label":"Compliance","count":1,"pct_jd":0.8,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"FDA / 21 CFR / GxP","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"SR 11-7 / PCI-DSS / SOX","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null}]},"JF09":{"total_postings":100,"full_jd_postings":100,"usd_postings":27,"baseline_median_usd":185000,"skills":[{"name":"Python","cat":"cloud_ai","cat_label":"Cloud & AI","count":60,"pct_jd":60.0,"usd_n":14,"median_usd":171675,"premium_usd":-13325},{"name":"AWS / Bedrock","cat":"cloud_ai","cat_label":"Cloud & AI","count":39,"pct_jd":39.0,"usd_n":10,"median_usd":169900,"premium_usd":-15100},{"name":"Azure / Azure OpenAI","cat":"cloud_ai","cat_label":"Cloud & AI","count":26,"pct_jd":26.0,"usd_n":5,"median_usd":167500,"premium_usd":-17500},{"name":"GCP / Vertex AI","cat":"cloud_ai","cat_label":"Cloud & AI","count":26,"pct_jd":26.0,"usd_n":2,"median_usd":162250,"premium_usd":-22750},{"name":"OpenAI / GPT","cat":"cloud_ai","cat_label":"Cloud & AI","count":13,"pct_jd":13.0,"usd_n":6,"median_usd":193750,"premium_usd":8750},{"name":"Anthropic / Claude","cat":"cloud_ai","cat_label":"Cloud & AI","count":15,"pct_jd":15.0,"usd_n":3,"median_usd":172500,"premium_usd":-12500},{"name":"PyTorch","cat":"cloud_ai","cat_label":"Cloud & AI","count":19,"pct_jd":19.0,"usd_n":3,"median_usd":167300,"premium_usd":-17700},{"name":"TensorFlow / JAX","cat":"cloud_ai","cat_label":"Cloud & AI","count":10,"pct_jd":10.0,"usd_n":2,"median_usd":195800,"premium_usd":10800},{"name":"RAG / Vector Search","cat":"cloud_ai","cat_label":"Cloud & AI","count":30,"pct_jd":30.0,"usd_n":8,"median_usd":167300,"premium_usd":-17700},{"name":"LangChain / LangGraph / MCP","cat":"cloud_ai","cat_label":"Cloud & AI","count":29,"pct_jd":29.0,"usd_n":4,"median_usd":187500,"premium_usd":2500},{"name":"Kubernetes / Docker","cat":"cloud_ai","cat_label":"Cloud & AI","count":31,"pct_jd":31.0,"usd_n":7,"median_usd":172500,"premium_usd":-12500},{"name":"Hugging Face","cat":"cloud_ai","cat_label":"Cloud & AI","count":5,"pct_jd":5.0,"usd_n":1,"median_usd":167300,"premium_usd":-17700},{"name":"Fine-Tuning / LoRA / RLHF","cat":"cloud_ai","cat_label":"Cloud & AI","count":6,"pct_jd":6.0,"usd_n":3,"median_usd":326000,"premium_usd":141000},{"name":"vLLM / SGLang / TensorRT","cat":"cloud_ai","cat_label":"Cloud & AI","count":5,"pct_jd":5.0,"usd_n":1,"median_usd":167300,"premium_usd":-17700},{"name":"CUDA / Triton Kernels","cat":"cloud_ai","cat_label":"Cloud & AI","count":7,"pct_jd":7.0,"usd_n":1,"median_usd":235000,"premium_usd":50000},{"name":"Databricks","cat":"cloud_ai","cat_label":"Cloud & AI","count":8,"pct_jd":8.0,"usd_n":2,"median_usd":161950,"premium_usd":-23050},{"name":"Snowflake","cat":"cloud_ai","cat_label":"Cloud & AI","count":3,"pct_jd":3.0,"usd_n":1,"median_usd":230000,"premium_usd":45000},{"name":"TypeScript / Next.js / React","cat":"cloud_ai","cat_label":"Cloud & AI","count":15,"pct_jd":15.0,"usd_n":5,"median_usd":240000,"premium_usd":55000},{"name":"AI Coding & Workflow Tools (Cursor / n8n / Zapier)","cat":"cloud_ai","cat_label":"Cloud & AI","count":9,"pct_jd":9.0,"usd_n":2,"median_usd":218750,"premium_usd":33750},{"name":"Voice / Realtime Audio (LiveKit / Whisper)","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Kafka / Spark / Airflow / dbt","cat":"legacy","cat_label":"Legacy Enterprise","count":7,"pct_jd":7.0,"usd_n":2,"median_usd":162400,"premium_usd":-22600},{"name":"Salesforce / HubSpot CRM","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"SAP / S4HANA","cat":"legacy","cat_label":"Legacy Enterprise","count":1,"pct_jd":1.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"ServiceNow","cat":"legacy","cat_label":"Legacy Enterprise","count":2,"pct_jd":2.0,"usd_n":1,"median_usd":185000,"premium_usd":0},{"name":"SharePoint / M365","cat":"legacy","cat_label":"Legacy Enterprise","count":2,"pct_jd":2.0,"usd_n":2,"median_usd":198750,"premium_usd":13750},{"name":"Epic / HL7 / FHIR","cat":"legacy","cat_label":"Legacy Enterprise","count":2,"pct_jd":2.0,"usd_n":1,"median_usd":240000,"premium_usd":55000},{"name":"Oracle ERP / DB","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"GDPR / CCPA / Privacy","cat":"compliance","cat_label":"Compliance","count":12,"pct_jd":12.0,"usd_n":2,"median_usd":148050,"premium_usd":-36950},{"name":"SOC 2 / ISO 27001 / ISO 42001","cat":"compliance","cat_label":"Compliance","count":13,"pct_jd":13.0,"usd_n":2,"median_usd":189750,"premium_usd":4750},{"name":"HIPAA / PHI","cat":"compliance","cat_label":"Compliance","count":5,"pct_jd":5.0,"usd_n":1,"median_usd":240000,"premium_usd":55000},{"name":"FedRAMP / Clearance / CMMC","cat":"compliance","cat_label":"Compliance","count":7,"pct_jd":7.0,"usd_n":2,"median_usd":166275,"premium_usd":-18725},{"name":"EU AI Act / NIST AI RMF","cat":"compliance","cat_label":"Compliance","count":28,"pct_jd":28.0,"usd_n":9,"median_usd":170850,"premium_usd":-14150},{"name":"FDA / 21 CFR / GxP","cat":"compliance","cat_label":"Compliance","count":1,"pct_jd":1.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"SR 11-7 / PCI-DSS / SOX","cat":"compliance","cat_label":"Compliance","count":4,"pct_jd":4.0,"usd_n":2,"median_usd":198300,"premium_usd":13300}]},"JF10":{"total_postings":19,"full_jd_postings":19,"usd_postings":11,"baseline_median_usd":204750,"skills":[{"name":"Python","cat":"cloud_ai","cat_label":"Cloud & AI","count":12,"pct_jd":63.2,"usd_n":7,"median_usd":204750,"premium_usd":0},{"name":"AWS / Bedrock","cat":"cloud_ai","cat_label":"Cloud & AI","count":5,"pct_jd":26.3,"usd_n":2,"median_usd":167225,"premium_usd":-37525},{"name":"Azure / Azure OpenAI","cat":"cloud_ai","cat_label":"Cloud & AI","count":1,"pct_jd":5.3,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"GCP / Vertex AI","cat":"cloud_ai","cat_label":"Cloud & AI","count":4,"pct_jd":21.1,"usd_n":1,"median_usd":191950,"premium_usd":-12800},{"name":"OpenAI / GPT","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Anthropic / Claude","cat":"cloud_ai","cat_label":"Cloud & AI","count":3,"pct_jd":15.8,"usd_n":2,"median_usd":173750,"premium_usd":-31000},{"name":"PyTorch","cat":"cloud_ai","cat_label":"Cloud & AI","count":12,"pct_jd":63.2,"usd_n":6,"median_usd":222375,"premium_usd":17625},{"name":"TensorFlow / JAX","cat":"cloud_ai","cat_label":"Cloud & AI","count":7,"pct_jd":36.8,"usd_n":3,"median_usd":191950,"premium_usd":-12800},{"name":"RAG / Vector Search","cat":"cloud_ai","cat_label":"Cloud & AI","count":4,"pct_jd":21.1,"usd_n":1,"median_usd":142500,"premium_usd":-62250},{"name":"LangChain / LangGraph / MCP","cat":"cloud_ai","cat_label":"Cloud & AI","count":3,"pct_jd":15.8,"usd_n":2,"median_usd":173750,"premium_usd":-31000},{"name":"Kubernetes / Docker","cat":"cloud_ai","cat_label":"Cloud & AI","count":4,"pct_jd":21.1,"usd_n":4,"median_usd":198350,"premium_usd":-6400},{"name":"Hugging Face","cat":"cloud_ai","cat_label":"Cloud & AI","count":5,"pct_jd":26.3,"usd_n":2,"median_usd":222375,"premium_usd":17625},{"name":"Fine-Tuning / LoRA / RLHF","cat":"cloud_ai","cat_label":"Cloud & AI","count":2,"pct_jd":10.5,"usd_n":1,"median_usd":240000,"premium_usd":35250},{"name":"vLLM / SGLang / TensorRT","cat":"cloud_ai","cat_label":"Cloud & AI","count":2,"pct_jd":10.5,"usd_n":1,"median_usd":240000,"premium_usd":35250},{"name":"CUDA / Triton Kernels","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Databricks","cat":"cloud_ai","cat_label":"Cloud & AI","count":2,"pct_jd":10.5,"usd_n":1,"median_usd":142500,"premium_usd":-62250},{"name":"Snowflake","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"TypeScript / Next.js / React","cat":"cloud_ai","cat_label":"Cloud & AI","count":1,"pct_jd":5.3,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"AI Coding & Workflow Tools (Cursor / n8n / Zapier)","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Voice / Realtime Audio (LiveKit / Whisper)","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Kafka / Spark / Airflow / dbt","cat":"legacy","cat_label":"Legacy Enterprise","count":1,"pct_jd":5.3,"usd_n":1,"median_usd":142500,"premium_usd":-62250},{"name":"Salesforce / HubSpot CRM","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"SAP / S4HANA","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"ServiceNow","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"SharePoint / M365","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Epic / HL7 / FHIR","cat":"legacy","cat_label":"Legacy Enterprise","count":3,"pct_jd":15.8,"usd_n":2,"median_usd":191250,"premium_usd":-13500},{"name":"Oracle ERP / DB","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"GDPR / CCPA / Privacy","cat":"compliance","cat_label":"Compliance","count":1,"pct_jd":5.3,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"SOC 2 / ISO 27001 / ISO 42001","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"HIPAA / PHI","cat":"compliance","cat_label":"Compliance","count":1,"pct_jd":5.3,"usd_n":1,"median_usd":142500,"premium_usd":-62250},{"name":"FedRAMP / Clearance / CMMC","cat":"compliance","cat_label":"Compliance","count":1,"pct_jd":5.3,"usd_n":1,"median_usd":142500,"premium_usd":-62250},{"name":"EU AI Act / NIST AI RMF","cat":"compliance","cat_label":"Compliance","count":2,"pct_jd":10.5,"usd_n":1,"median_usd":142500,"premium_usd":-62250},{"name":"FDA / 21 CFR / GxP","cat":"compliance","cat_label":"Compliance","count":1,"pct_jd":5.3,"usd_n":1,"median_usd":204750,"premium_usd":0},{"name":"SR 11-7 / PCI-DSS / SOX","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null}]},"JF11":{"total_postings":150,"full_jd_postings":150,"usd_postings":50,"baseline_median_usd":199800,"skills":[{"name":"Python","cat":"cloud_ai","cat_label":"Cloud & AI","count":83,"pct_jd":55.3,"usd_n":29,"median_usd":195000,"premium_usd":-4800},{"name":"AWS / Bedrock","cat":"cloud_ai","cat_label":"Cloud & AI","count":52,"pct_jd":34.7,"usd_n":25,"median_usd":199800,"premium_usd":0},{"name":"Azure / Azure OpenAI","cat":"cloud_ai","cat_label":"Cloud & AI","count":47,"pct_jd":31.3,"usd_n":20,"median_usd":199800,"premium_usd":0},{"name":"GCP / Vertex AI","cat":"cloud_ai","cat_label":"Cloud & AI","count":46,"pct_jd":30.7,"usd_n":17,"median_usd":199800,"premium_usd":0},{"name":"OpenAI / GPT","cat":"cloud_ai","cat_label":"Cloud & AI","count":27,"pct_jd":18.0,"usd_n":16,"median_usd":199900,"premium_usd":100},{"name":"Anthropic / Claude","cat":"cloud_ai","cat_label":"Cloud & AI","count":39,"pct_jd":26.0,"usd_n":14,"median_usd":206750,"premium_usd":6950},{"name":"PyTorch","cat":"cloud_ai","cat_label":"Cloud & AI","count":7,"pct_jd":4.7,"usd_n":4,"median_usd":180075,"premium_usd":-19725},{"name":"TensorFlow / JAX","cat":"cloud_ai","cat_label":"Cloud & AI","count":2,"pct_jd":1.3,"usd_n":1,"median_usd":199700,"premium_usd":-100},{"name":"RAG / Vector Search","cat":"cloud_ai","cat_label":"Cloud & AI","count":32,"pct_jd":21.3,"usd_n":15,"median_usd":199700,"premium_usd":-100},{"name":"LangChain / LangGraph / MCP","cat":"cloud_ai","cat_label":"Cloud & AI","count":27,"pct_jd":18.0,"usd_n":12,"median_usd":201900,"premium_usd":2100},{"name":"Kubernetes / Docker","cat":"cloud_ai","cat_label":"Cloud & AI","count":21,"pct_jd":14.0,"usd_n":7,"median_usd":191000,"premium_usd":-8800},{"name":"Hugging Face","cat":"cloud_ai","cat_label":"Cloud & AI","count":4,"pct_jd":2.7,"usd_n":2,"median_usd":220000,"premium_usd":20200},{"name":"Fine-Tuning / LoRA / RLHF","cat":"cloud_ai","cat_label":"Cloud & AI","count":3,"pct_jd":2.0,"usd_n":1,"median_usd":285000,"premium_usd":85200},{"name":"vLLM / SGLang / TensorRT","cat":"cloud_ai","cat_label":"Cloud & AI","count":3,"pct_jd":2.0,"usd_n":1,"median_usd":285000,"premium_usd":85200},{"name":"CUDA / Triton Kernels","cat":"cloud_ai","cat_label":"Cloud & AI","count":1,"pct_jd":0.7,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Databricks","cat":"cloud_ai","cat_label":"Cloud & AI","count":27,"pct_jd":18.0,"usd_n":6,"median_usd":199850,"premium_usd":50},{"name":"Snowflake","cat":"cloud_ai","cat_label":"Cloud & AI","count":14,"pct_jd":9.3,"usd_n":4,"median_usd":196100,"premium_usd":-3700},{"name":"TypeScript / Next.js / React","cat":"cloud_ai","cat_label":"Cloud & AI","count":36,"pct_jd":24.0,"usd_n":11,"median_usd":170000,"premium_usd":-29800},{"name":"AI Coding & Workflow Tools (Cursor / n8n / Zapier)","cat":"cloud_ai","cat_label":"Cloud & AI","count":21,"pct_jd":14.0,"usd_n":7,"median_usd":212500,"premium_usd":12700},{"name":"Voice / Realtime Audio (LiveKit / Whisper)","cat":"cloud_ai","cat_label":"Cloud & AI","count":2,"pct_jd":1.3,"usd_n":1,"median_usd":211000,"premium_usd":11200},{"name":"Kafka / Spark / Airflow / dbt","cat":"legacy","cat_label":"Legacy Enterprise","count":25,"pct_jd":16.7,"usd_n":9,"median_usd":199800,"premium_usd":0},{"name":"Salesforce / HubSpot CRM","cat":"legacy","cat_label":"Legacy Enterprise","count":7,"pct_jd":4.7,"usd_n":4,"median_usd":173780,"premium_usd":-26020},{"name":"SAP / S4HANA","cat":"legacy","cat_label":"Legacy Enterprise","count":8,"pct_jd":5.3,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"ServiceNow","cat":"legacy","cat_label":"Legacy Enterprise","count":4,"pct_jd":2.7,"usd_n":4,"median_usd":194280,"premium_usd":-5520},{"name":"SharePoint / M365","cat":"legacy","cat_label":"Legacy Enterprise","count":5,"pct_jd":3.3,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Epic / HL7 / FHIR","cat":"legacy","cat_label":"Legacy Enterprise","count":1,"pct_jd":0.7,"usd_n":1,"median_usd":200000,"premium_usd":200},{"name":"Oracle ERP / DB","cat":"legacy","cat_label":"Legacy Enterprise","count":2,"pct_jd":1.3,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"GDPR / CCPA / Privacy","cat":"compliance","cat_label":"Compliance","count":11,"pct_jd":7.3,"usd_n":5,"median_usd":200000,"premium_usd":200},{"name":"SOC 2 / ISO 27001 / ISO 42001","cat":"compliance","cat_label":"Compliance","count":4,"pct_jd":2.7,"usd_n":2,"median_usd":142500,"premium_usd":-57300},{"name":"HIPAA / PHI","cat":"compliance","cat_label":"Compliance","count":4,"pct_jd":2.7,"usd_n":2,"median_usd":167500,"premium_usd":-32300},{"name":"FedRAMP / Clearance / CMMC","cat":"compliance","cat_label":"Compliance","count":3,"pct_jd":2.0,"usd_n":2,"median_usd":247500,"premium_usd":47700},{"name":"EU AI Act / NIST AI RMF","cat":"compliance","cat_label":"Compliance","count":3,"pct_jd":2.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"FDA / 21 CFR / GxP","cat":"compliance","cat_label":"Compliance","count":1,"pct_jd":0.7,"usd_n":1,"median_usd":199700,"premium_usd":-100},{"name":"SR 11-7 / PCI-DSS / SOX","cat":"compliance","cat_label":"Compliance","count":11,"pct_jd":7.3,"usd_n":8,"median_usd":199800,"premium_usd":0}]},"JF12":{"total_postings":52,"full_jd_postings":52,"usd_postings":15,"baseline_median_usd":199800,"skills":[{"name":"Python","cat":"cloud_ai","cat_label":"Cloud & AI","count":6,"pct_jd":11.5,"usd_n":3,"median_usd":187500,"premium_usd":-12300},{"name":"AWS / Bedrock","cat":"cloud_ai","cat_label":"Cloud & AI","count":6,"pct_jd":11.5,"usd_n":3,"median_usd":185000,"premium_usd":-14800},{"name":"Azure / Azure OpenAI","cat":"cloud_ai","cat_label":"Cloud & AI","count":5,"pct_jd":9.6,"usd_n":4,"median_usd":182500,"premium_usd":-17300},{"name":"GCP / Vertex AI","cat":"cloud_ai","cat_label":"Cloud & AI","count":6,"pct_jd":11.5,"usd_n":3,"median_usd":185000,"premium_usd":-14800},{"name":"OpenAI / GPT","cat":"cloud_ai","cat_label":"Cloud & AI","count":4,"pct_jd":7.7,"usd_n":1,"median_usd":180000,"premium_usd":-19800},{"name":"Anthropic / Claude","cat":"cloud_ai","cat_label":"Cloud & AI","count":5,"pct_jd":9.6,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"PyTorch","cat":"cloud_ai","cat_label":"Cloud & AI","count":2,"pct_jd":3.8,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"TensorFlow / JAX","cat":"cloud_ai","cat_label":"Cloud & AI","count":1,"pct_jd":1.9,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"RAG / Vector Search","cat":"cloud_ai","cat_label":"Cloud & AI","count":8,"pct_jd":15.4,"usd_n":2,"median_usd":161250,"premium_usd":-38550},{"name":"LangChain / LangGraph / MCP","cat":"cloud_ai","cat_label":"Cloud & AI","count":4,"pct_jd":7.7,"usd_n":2,"median_usd":180000,"premium_usd":-19800},{"name":"Kubernetes / Docker","cat":"cloud_ai","cat_label":"Cloud & AI","count":2,"pct_jd":3.8,"usd_n":2,"median_usd":218500,"premium_usd":18700},{"name":"Hugging Face","cat":"cloud_ai","cat_label":"Cloud & AI","count":1,"pct_jd":1.9,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Fine-Tuning / LoRA / RLHF","cat":"cloud_ai","cat_label":"Cloud & AI","count":2,"pct_jd":3.8,"usd_n":1,"median_usd":222500,"premium_usd":22700},{"name":"vLLM / SGLang / TensorRT","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"CUDA / Triton Kernels","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Databricks","cat":"cloud_ai","cat_label":"Cloud & AI","count":2,"pct_jd":3.8,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Snowflake","cat":"cloud_ai","cat_label":"Cloud & AI","count":1,"pct_jd":1.9,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"TypeScript / Next.js / React","cat":"cloud_ai","cat_label":"Cloud & AI","count":1,"pct_jd":1.9,"usd_n":1,"median_usd":227000,"premium_usd":27200},{"name":"AI Coding & Workflow Tools (Cursor / n8n / Zapier)","cat":"cloud_ai","cat_label":"Cloud & AI","count":4,"pct_jd":7.7,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Voice / Realtime Audio (LiveKit / Whisper)","cat":"cloud_ai","cat_label":"Cloud & AI","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Kafka / Spark / Airflow / dbt","cat":"legacy","cat_label":"Legacy Enterprise","count":1,"pct_jd":1.9,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"Salesforce / HubSpot CRM","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"SAP / S4HANA","cat":"legacy","cat_label":"Legacy Enterprise","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"ServiceNow","cat":"legacy","cat_label":"Legacy Enterprise","count":1,"pct_jd":1.9,"usd_n":1,"median_usd":180000,"premium_usd":-19800},{"name":"SharePoint / M365","cat":"legacy","cat_label":"Legacy Enterprise","count":2,"pct_jd":3.8,"usd_n":1,"median_usd":180000,"premium_usd":-19800},{"name":"Epic / HL7 / FHIR","cat":"legacy","cat_label":"Legacy Enterprise","count":2,"pct_jd":3.8,"usd_n":1,"median_usd":150000,"premium_usd":-49800},{"name":"Oracle ERP / DB","cat":"legacy","cat_label":"Legacy Enterprise","count":1,"pct_jd":1.9,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"GDPR / CCPA / Privacy","cat":"compliance","cat_label":"Compliance","count":1,"pct_jd":1.9,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"SOC 2 / ISO 27001 / ISO 42001","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"HIPAA / PHI","cat":"compliance","cat_label":"Compliance","count":1,"pct_jd":1.9,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"FedRAMP / Clearance / CMMC","cat":"compliance","cat_label":"Compliance","count":0,"pct_jd":0.0,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"EU AI Act / NIST AI RMF","cat":"compliance","cat_label":"Compliance","count":5,"pct_jd":9.6,"usd_n":2,"median_usd":215000,"premium_usd":15200},{"name":"FDA / 21 CFR / GxP","cat":"compliance","cat_label":"Compliance","count":1,"pct_jd":1.9,"usd_n":0,"median_usd":null,"premium_usd":null},{"name":"SR 11-7 / PCI-DSS / SOX","cat":"compliance","cat_label":"Compliance","count":3,"pct_jd":5.8,"usd_n":1,"median_usd":185000,"premium_usd":-14800}]}},"cooccurrence":{"total_postings":1362,"postings_with_any_skill":1161,"skills":["Python","AWS / Bedrock","PyTorch","RAG / Vector Search","Kubernetes / Docker","GCP / Vertex AI","Azure / Azure OpenAI","LangChain / LangGraph / MCP","TensorFlow / JAX","Anthropic / Claude","TypeScript / Next.js / React","OpenAI / GPT"],"skill_counts":{"Python":862,"AWS / Bedrock":372,"PyTorch":343,"RAG / Vector Search":310,"Kubernetes / Docker":267,"GCP / Vertex AI":265,"Azure / Azure OpenAI":242,"LangChain / LangGraph / MCP":232,"TensorFlow / JAX":218,"Anthropic / Claude":206,"TypeScript / Next.js / React":183,"OpenAI / GPT":147},"counts_matrix":[[862,292,298,237,223,206,190,186,187,137,149,97],[292,372,108,152,152,210,198,118,77,101,85,76],[298,108,343,73,92,78,68,43,210,30,8,23],[237,152,73,310,99,119,124,143,50,85,67,72],[223,152,92,99,267,111,90,85,61,66,59,45],[206,210,78,119,111,265,170,99,58,87,48,53],[190,198,68,124,90,170,242,95,54,63,37,59],[186,118,43,143,85,99,95,232,24,91,54,71],[187,77,210,50,61,58,54,24,218,19,3,14],[137,101,30,85,66,87,63,91,19,206,52,89],[149,85,8,67,59,48,37,54,3,52,183,36],[97,76,23,72,45,53,59,71,14,89,36,147]],"lift_matrix":[[1.58,1.24,1.37,1.21,1.32,1.23,1.24,1.27,1.36,1.05,1.29,1.04],[1.24,3.66,1.15,1.8,2.08,2.9,3.0,1.86,1.29,1.8,1.7,1.89],[1.37,1.15,3.97,0.94,1.37,1.17,1.12,0.74,3.83,0.58,0.17,0.62],[1.21,1.8,0.94,4.39,1.63,1.97,2.25,2.71,1.01,1.81,1.61,2.15],[1.32,2.08,1.37,1.63,5.1,2.14,1.9,1.87,1.43,1.63,1.64,1.56],[1.23,2.9,1.17,1.97,2.14,5.14,3.61,2.19,1.37,2.17,1.35,1.85],[1.24,3.0,1.12,2.25,1.9,3.61,5.63,2.3,1.39,1.72,1.14,2.26],[1.27,1.86,0.74,2.71,1.87,2.19,2.3,5.87,0.65,2.59,1.73,2.84],[1.36,1.29,3.83,1.01,1.43,1.37,1.39,0.65,6.25,0.58,0.1,0.6],[1.05,1.8,0.58,1.81,1.63,2.17,1.72,2.59,0.58,6.61,1.88,4.0],[1.29,1.7,0.17,1.61,1.64,1.35,1.14,1.73,0.1,1.88,7.44,1.82],[1.04,1.89,0.62,2.15,1.56,1.85,2.26,2.84,0.6,4.0,1.82,9.27]],"top_pairs":[{"skill_a":"Python","skill_b":"PyTorch","co_mentions":298,"pct_of_a":34.6,"pct_of_b":86.9,"lift":1.37},{"skill_a":"Python","skill_b":"AWS / Bedrock","co_mentions":292,"pct_of_a":33.9,"pct_of_b":78.5,"lift":1.24},{"skill_a":"Python","skill_b":"RAG / Vector Search","co_mentions":237,"pct_of_a":27.5,"pct_of_b":76.5,"lift":1.21},{"skill_a":"Python","skill_b":"Kubernetes / Docker","co_mentions":223,"pct_of_a":25.9,"pct_of_b":83.5,"lift":1.32},{"skill_a":"PyTorch","skill_b":"TensorFlow / JAX","co_mentions":210,"pct_of_a":61.2,"pct_of_b":96.3,"lift":3.83},{"skill_a":"AWS / Bedrock","skill_b":"GCP / Vertex AI","co_mentions":210,"pct_of_a":56.5,"pct_of_b":79.2,"lift":2.9},{"skill_a":"Python","skill_b":"GCP / Vertex AI","co_mentions":206,"pct_of_a":23.9,"pct_of_b":77.7,"lift":1.23},{"skill_a":"AWS / Bedrock","skill_b":"Azure / Azure OpenAI","co_mentions":198,"pct_of_a":53.2,"pct_of_b":81.8,"lift":3.0},{"skill_a":"Python","skill_b":"Azure / Azure OpenAI","co_mentions":190,"pct_of_a":22.0,"pct_of_b":78.5,"lift":1.24},{"skill_a":"Python","skill_b":"TensorFlow / JAX","co_mentions":187,"pct_of_a":21.7,"pct_of_b":85.8,"lift":1.36},{"skill_a":"Python","skill_b":"LangChain / LangGraph / MCP","co_mentions":186,"pct_of_a":21.6,"pct_of_b":80.2,"lift":1.27},{"skill_a":"GCP / Vertex AI","skill_b":"Azure / Azure OpenAI","co_mentions":170,"pct_of_a":64.2,"pct_of_b":70.2,"lift":3.61},{"skill_a":"AWS / Bedrock","skill_b":"Kubernetes / Docker","co_mentions":152,"pct_of_a":40.9,"pct_of_b":56.9,"lift":2.08},{"skill_a":"AWS / Bedrock","skill_b":"RAG / Vector Search","co_mentions":152,"pct_of_a":40.9,"pct_of_b":49.0,"lift":1.8},{"skill_a":"Python","skill_b":"TypeScript / Next.js / React","co_mentions":149,"pct_of_a":17.3,"pct_of_b":81.4,"lift":1.29}]}}</script>
+<script>
+(function () {
+  "use strict";
+
+  var dataEl = document.getElementById("skillsData");
+  if (!dataEl) {
+    return;
+  }
+  var DATA = JSON.parse(dataEl.textContent || "{}");
+
+  var state = {
+    track: "All",
+    category: "All",
+    sort: "freq",
+    query: ""
+  };
+
+  var trackSelect = document.getElementById("trackSelect");
+  var sortSelect = document.getElementById("sortSelect");
+  var searchInput = document.getElementById("searchInput");
+  var resetBtn = document.getElementById("resetBtn");
+  var printBtn = document.getElementById("printBtn");
+  var catButtons = Array.prototype.slice.call(document.querySelectorAll(".cat-pill"));
+  var skillsBody = document.getElementById("skillsBody");
+  var sliceSummary = document.getElementById("sliceSummary");
+  var kpiPostings = document.getElementById("kpiPostings");
+  var kpiFullJd = document.getElementById("kpiFullJd");
+  var kpiMedian = document.getElementById("kpiMedian");
+  var kpiUsdN = document.getElementById("kpiUsdN");
+  var kpiTopSkill = document.getElementById("kpiTopSkill");
+  var kpiTopSkillNote = document.getElementById("kpiTopSkillNote");
+  var kpiTopPay = document.getElementById("kpiTopPay");
+  var kpiTopPayNote = document.getElementById("kpiTopPayNote");
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function fmtInt(n) {
+    return Number(n || 0).toLocaleString("en-US");
+  }
+
+  function fmtUsd(n) {
+    if (n == null || isNaN(n)) {
+      return "N/A";
+    }
+    return "$" + Math.round(Number(n)).toLocaleString("en-US");
+  }
+
+  function fmtDelta(n) {
+    if (n == null || isNaN(n)) {
+      return "n/a";
+    }
+    var v = Math.round(Number(n));
+    if (v === 0) {
+      return "$0";
+    }
+    return (v > 0 ? "+$" : "-$") + Math.abs(v).toLocaleString("en-US");
+  }
+
+  function shortLabel(name) {
+    var map = {
+      "AWS / Bedrock": "AWS",
+      "Azure / Azure OpenAI": "Azure",
+      "GCP / Vertex AI": "GCP",
+      "RAG / Vector Search": "RAG",
+      "Kubernetes / Docker": "K8s/Docker",
+      "LangChain / LangGraph / MCP": "Lang/MCP",
+      "TensorFlow / JAX": "TF/JAX",
+      "Anthropic / Claude": "Claude",
+      "TypeScript / Next.js / React": "TS/React",
+      "OpenAI / GPT": "OpenAI"
+    };
+    return map[name] || name;
+  }
+
+  function renderSkillsTable() {
+    var slice = (DATA.slices && DATA.slices[state.track]) || DATA.slices.All;
+    if (!slice) {
+      return;
+    }
+
+    kpiPostings.textContent = fmtInt(slice.total_postings);
+    kpiFullJd.textContent = fmtInt(slice.full_jd_postings) + " with full JD text";
+    kpiMedian.textContent = fmtUsd(slice.baseline_median_usd);
+    kpiUsdN.textContent = "Across " + fmtInt(slice.usd_postings) + " disclosed USD bands";
+
+    var allSliceSkills = slice.skills || [];
+    var byFreq = allSliceSkills.slice().sort(function (a, b) {
+      return (b.count - a.count) || a.name.localeCompare(b.name);
+    });
+    if (byFreq.length > 0 && byFreq[0].count > 0) {
+      kpiTopSkill.textContent = shortLabel(byFreq[0].name);
+      kpiTopSkillNote.textContent = fmtInt(byFreq[0].count) + " postings (" + byFreq[0].pct_jd.toFixed(1) + "% of full JDs)";
+    } else {
+      kpiTopSkill.textContent = "—";
+      kpiTopSkillNote.textContent = "No matched skills in slice";
+    }
+
+    var qualifiedPay = allSliceSkills.filter(function (s) {
+      return s.median_usd != null && s.usd_n >= 5;
+    }).sort(function (a, b) {
+      return (b.median_usd - a.median_usd) || (b.usd_n - a.usd_n);
+    });
+    if (qualifiedPay.length === 0) {
+      qualifiedPay = allSliceSkills.filter(function (s) {
+        return s.median_usd != null && s.usd_n > 0;
+      }).sort(function (a, b) {
+        return (b.median_usd - a.median_usd) || (b.usd_n - a.usd_n);
+      });
+    }
+    if (qualifiedPay.length > 0) {
+      kpiTopPay.textContent = shortLabel(qualifiedPay[0].name);
+      kpiTopPayNote.textContent = fmtUsd(qualifiedPay[0].median_usd) + " median (n=" + qualifiedPay[0].usd_n + ")";
+    } else {
+      kpiTopPay.textContent = "—";
+      kpiTopPayNote.textContent = "No disclosed USD bands";
+    }
+
+    var q = state.query.trim().toLowerCase();
+    var filtered = allSliceSkills.filter(function (sk) {
+      if (state.category !== "All" && sk.cat !== state.category) {
+        return false;
+      }
+      if (q) {
+        var hay = (sk.name + " " + sk.cat_label).toLowerCase();
+        if (hay.indexOf(q) === -1) {
+          return false;
+        }
+      }
+      return true;
+    });
+
+    filtered.sort(function (a, b) {
+      if (state.sort === "median") {
+        var am = a.median_usd == null ? -1 : a.median_usd;
+        var bm = b.median_usd == null ? -1 : b.median_usd;
+        return (bm - am) || (b.count - a.count) || a.name.localeCompare(b.name);
+      }
+      if (state.sort === "premium") {
+        var ap = a.premium_usd == null ? -9999999 : a.premium_usd;
+        var bp = b.premium_usd == null ? -9999999 : b.premium_usd;
+        return (bp - ap) || (b.usd_n - a.usd_n) || a.name.localeCompare(b.name);
+      }
+      if (state.sort === "name") {
+        return a.name.localeCompare(b.name);
+      }
+      return (b.count - a.count) || a.name.localeCompare(b.name);
+    });
+
+    var maxCount = 1;
+    for (var i = 0; i < filtered.length; i += 1) {
+      if (filtered[i].count > maxCount) {
+        maxCount = filtered[i].count;
+      }
+    }
+
+    sliceSummary.textContent =
+      "Showing " + filtered.length + " of " + allSliceSkills.length + " skills · " +
+      (state.track === "All" ? "All Tracks" : state.track) +
+      " (" + fmtInt(slice.full_jd_postings) + " full JDs · " + fmtInt(slice.usd_postings) + " USD bands)";
+
+    if (filtered.length === 0) {
+      skillsBody.innerHTML = '<tr><td colspan="7" class="empty-state">No skills match your current filter.</td></tr>';
+      return;
+    }
+
+    var rowsHtml = filtered.map(function (sk, idx) {
+      var barPct = sk.count > 0 ? Math.max(2, Math.round((sk.count / maxCount) * 100)) : 0;
+      var medHtml = sk.median_usd != null
+        ? '<span class="pay-val">' + esc(fmtUsd(sk.median_usd)) + '</span><span class="pay-sample">n=' + fmtInt(sk.usd_n) + '</span>'
+        : '<span class="pay-sample">n=0</span>';
+
+      var premClass = "flat";
+      if (sk.premium_usd != null) {
+        if (sk.premium_usd > 0) {
+          premClass = "above";
+        } else if (sk.premium_usd < 0) {
+          premClass = "below";
+        }
+      }
+      var premHtml = '<span class="prem-pill ' + premClass + '">' + esc(fmtDelta(sk.premium_usd)) + '</span>';
+
+      return (
+        "<tr>" +
+          '<td class="rank-num">' + (idx + 1) + "</td>" +
+          '<td><span class="skill-name">' + esc(sk.name) + '</span>' +
+            '<span class="cat-badge ' + esc(sk.cat) + '">' + esc(sk.cat_label) + "</span></td>" +
+          '<td class="num"><strong>' + fmtInt(sk.count) + "</strong></td>" +
+          '<td class="num">' + sk.pct_jd.toFixed(1) + "%</td>" +
+          '<td class="bar-cell">' +
+            '<div class="bar-track"><div class="bar-fill" style="width:' + barPct + '%"></div></div>' +
+            '<div class="bar-caption">' + sk.pct_jd.toFixed(1) + "% of slice full JDs</div>" +
+          "</td>" +
+          '<td class="num">' + medHtml + "</td>" +
+          '<td class="num">' + premHtml + "</td>" +
+        "</tr>"
+      );
+    });
+
+    skillsBody.innerHTML = rowsHtml.join("");
+  }
+
+  function renderCooccurrence() {
+    var cooc = DATA.cooccurrence || {};
+    var pairs = cooc.top_pairs || [];
+    var pairsGrid = document.getElementById("pairsGrid");
+    var coocSummary = document.getElementById("coocSummary");
+
+    if (coocSummary) {
+      coocSummary.textContent =
+        fmtInt(cooc.postings_with_any_skill) + " of " + fmtInt(cooc.total_postings) +
+        " postings matched >=1 tracked skill · Top " + pairs.length + " pairings";
+    }
+
+    if (pairsGrid) {
+      var maxCo = 1;
+      for (var i = 0; i < pairs.length; i += 1) {
+        if (pairs[i].co_mentions > maxCo) {
+          maxCo = pairs[i].co_mentions;
+        }
+      }
+      pairsGrid.innerHTML = pairs.map(function (p, idx) {
+        var w = Math.max(4, Math.round((p.co_mentions / maxCo) * 100));
+        return (
+          '<article class="pair-card">' +
+            '<div class="pair-head">' +
+              '<div class="pair-title">#' + (idx + 1) + " " + esc(p.skill_a) +
+                '<span class="pair-plus">+</span>' + esc(p.skill_b) + "</div>" +
+              '<span class="lift-badge">' + Number(p.lift).toFixed(2) + "x lift</span>" +
+            "</div>" +
+            '<div class="pair-bar-track"><div class="pair-bar-fill" style="width:' + w + '%"></div></div>' +
+            '<div class="pair-meta">' +
+              "<span><strong>" + fmtInt(p.co_mentions) + "</strong> shared postings</span>" +
+              "<span>" + Number(p.pct_of_a).toFixed(1) + "% of A &middot; " + Number(p.pct_of_b).toFixed(1) + "% of B</span>" +
+            "</div>" +
+          "</article>"
+        );
+      }).join("");
+    }
+
+    var matrixEl = document.getElementById("coocMatrix");
+    var skills = cooc.skills || [];
+    var counts = cooc.counts_matrix || [];
+    var lifts = cooc.lift_matrix || [];
+    if (!matrixEl || skills.length === 0) {
+      return;
+    }
+
+    var thead = "<thead><tr><th>Skill</th>" + skills.map(function (s) {
+      return '<th title="' + esc(s) + '">' + esc(shortLabel(s)) + "</th>";
+    }).join("") + "</tr></thead>";
+
+    var tbodyRows = skills.map(function (rowSkill, r) {
+      var cells = skills.map(function (colSkill, c) {
+        var val = (counts[r] && counts[r][c]) || 0;
+        var lift = (lifts[r] && lifts[r][c]) || 0;
+        if (r === c) {
+          return '<td class="diag" title="' + esc(rowSkill) + ': ' + fmtInt(val) + ' postings">' + fmtInt(val) + "</td>";
+        }
+        var alpha = Math.min(0.45, Math.max(0.03, (lift / 4.2) * 0.42));
+        var bg = "rgba(154, 74, 34, " + alpha.toFixed(2) + ")";
+        var textColor = alpha >= 0.28 ? "#1f1b18" : "#574e46";
+        return (
+          '<td style="background:' + bg + ";color:" + textColor + '" ' +
+            'title="' + esc(rowSkill) + " + " + esc(colSkill) + ": " + fmtInt(val) +
+            " shared (" + Number(lift).toFixed(2) + 'x lift)">' + fmtInt(val) + "</td>"
+        );
+      }).join("");
+      return '<tr><th title="' + esc(rowSkill) + '">' + esc(shortLabel(rowSkill)) + "</th>" + cells + "</tr>";
+    }).join("");
+
+    matrixEl.innerHTML = thead + "<tbody>" + tbodyRows + "</tbody>";
+  }
+
+  if (trackSelect) {
+    trackSelect.addEventListener("change", function () {
+      state.track = trackSelect.value || "All";
+      renderSkillsTable();
+    });
+  }
+
+  if (sortSelect) {
+    sortSelect.addEventListener("change", function () {
+      state.sort = sortSelect.value || "freq";
+      renderSkillsTable();
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("input", function () {
+      state.query = searchInput.value || "";
+      renderSkillsTable();
+    });
+  }
+
+  catButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.category = btn.getAttribute("data-cat") || "All";
+      catButtons.forEach(function (b) {
+        b.classList.toggle("active", b === btn);
+      });
+      renderSkillsTable();
+    });
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", function () {
+      state.track = "All";
+      state.category = "All";
+      state.sort = "freq";
+      state.query = "";
+      if (trackSelect) trackSelect.value = "All";
+      if (sortSelect) sortSelect.value = "freq";
+      if (searchInput) searchInput.value = "";
+      catButtons.forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-cat") === "All");
+      });
+      renderSkillsTable();
+    });
+  }
+
+  if (printBtn) {
+    printBtn.addEventListener("click", function () {
+      window.print();
+    });
+  }
+
+  renderSkillsTable();
+  renderCooccurrence();
+})();
+</script>
+</body>
+</html>

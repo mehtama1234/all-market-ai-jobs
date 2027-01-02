@@ -2144,6 +2144,7 @@ footer.site-foot {
       <a href="#velocity">Velocity &amp; History</a>
       <a href="#postings">Live Postings</a>
       <a href="#coverage">Coverage &amp; Receipts</a>
+      <a href="skills.html">Skills Matrix</a>
       <a href="comp-benchmark.html">Comp Benchmark</a>
       <a href="interviews.html">12-Track Interview Simulator</a>
       <a href="digest.html">Market Pulse Digest</a>
@@ -4569,6 +4570,12 @@ def render_open_data_bar(manifest_path: Path = MANIFEST_PATH) -> str:
         '<span class="dl-info">'
         '<span class="dl-name">Compensation Benchmark</span>'
         '<span class="dl-meta">Live USD salary bands &amp; percentiles</span>'
+        "</span></a>"
+        '<a class="dl-card" href="skills.html">'
+        '<span class="dl-badge">STACK</span>'
+        '<span class="dl-info">'
+        '<span class="dl-name">Skills &amp; Co-Occurrence Matrix</span>'
+        '<span class="dl-meta">Live stack frequency &amp; pay premiums</span>'
         "</span></a>"
         "</div>"
         "</aside>"
