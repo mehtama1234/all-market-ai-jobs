@@ -21,7 +21,7 @@ DEFAULT_SENIORITY = "Senior"
 
 PDF_TRACK_LINKS: dict[str, str] = {
     track_id: f"interview-pdfs/{track_id}_interview_pack_2027.pdf"
-    for track_id in ("JF02", "JF04", "JF05", "JF06", "JF08", "JF09")
+    for track_id in TECHNICAL_FAMILY_IDS
 }
 
 

@@ -3,49 +3,91 @@
   "generator": "scripts/export_interview_pdfs.py",
   "engine": "playwright-chromium",
   "page_format": "Letter",
-  "count": 6,
+  "count": 12,
   "files": [
+    {
+      "track_id": "JF01",
+      "source_markdown": "reports/interview-packs/JF01_senior_interview_pack.md",
+      "filename": "JF01_interview_pack_2027.pdf",
+      "bytes": 105837,
+      "sha256": "3572787366720ac263e17d0450511e8bf955c4c1ea7dc2c86e5a5fe1173a8abd"
+    },
     {
       "track_id": "JF02",
       "source_markdown": "reports/interview-packs/JF02_senior_interview_pack.md",
       "filename": "JF02_interview_pack_2027.pdf",
       "bytes": 105522,
-      "sha256": "5118b19d07b4d90d9e45cf03f6cee201d6c5ca56cb6bc5472e78553cddb68527"
+      "sha256": "0c42deff397e10acd59f247133549da7f275b6e64c758921fc2c76e93dc2f97e"
+    },
+    {
+      "track_id": "JF03",
+      "source_markdown": "reports/interview-packs/JF03_senior_interview_pack.md",
+      "filename": "JF03_interview_pack_2027.pdf",
+      "bytes": 106583,
+      "sha256": "d69989b0ffda55eb411cbcf2c0846806c9bad69909883a17eec1ad30d26fe492"
     },
     {
       "track_id": "JF04",
       "source_markdown": "reports/interview-packs/JF04_senior_interview_pack.md",
       "filename": "JF04_interview_pack_2027.pdf",
       "bytes": 106222,
-      "sha256": "adaf8e9582b28ec7d73706db3ee513deabfbcdc814f59717235ad39862a0ad38"
+      "sha256": "b55068ccd940612e3824729ad0adb17c6503880073e7908e4a8e5c371dc8b49e"
     },
     {
       "track_id": "JF05",
       "source_markdown": "reports/interview-packs/JF05_senior_interview_pack.md",
       "filename": "JF05_interview_pack_2027.pdf",
       "bytes": 107849,
-      "sha256": "177342f52efc757d8d3e35af43abcc94b5a90d3e3e411f433623ba68e4de33a9"
+      "sha256": "a86977ee5feaf7d3059694afc73c27bf3e0e62116aa86daf18268c5c2c65fe2e"
     },
     {
       "track_id": "JF06",
       "source_markdown": "reports/interview-packs/JF06_senior_interview_pack.md",
       "filename": "JF06_interview_pack_2027.pdf",
       "bytes": 110335,
-      "sha256": "789b3db8bc1b5fa41f4af2055e23b54ad20076777bd435d38eab9667aa79d12f"
+      "sha256": "5e102b46517fe0ae892eb579d4dd0446e49524639cfb3fb79c2f67e2c1a05560"
+    },
+    {
+      "track_id": "JF07",
+      "source_markdown": "reports/interview-packs/JF07_senior_interview_pack.md",
+      "filename": "JF07_interview_pack_2027.pdf",
+      "bytes": 108218,
+      "sha256": "e0f668cc13dbc24544c27a2d0ab1611fac1b8b39ca53b0ccf874db3349e55eee"
     },
     {
       "track_id": "JF08",
       "source_markdown": "reports/interview-packs/JF08_senior_interview_pack.md",
       "filename": "JF08_interview_pack_2027.pdf",
       "bytes": 106836,
-      "sha256": "287bc5fac53676b083dc8954c62f1ded0287946f1f063f817ce55f9ad13d70a0"
+      "sha256": "1ac33bae1fcf91645250388c4407c9a470a301877e642d079f8923d24853e5fa"
     },
     {
       "track_id": "JF09",
       "source_markdown": "reports/interview-packs/JF09_senior_interview_pack.md",
       "filename": "JF09_interview_pack_2027.pdf",
       "bytes": 106470,
-      "sha256": "c4db701301aee6444daa566f33f511ba8c8a9fb6a66da55014ee40ad09f15e75"
+      "sha256": "c41f8022cc4df176da7f79ccf9e529821bebd5368769883e763b5f059352ada3"
+    },
+    {
+      "track_id": "JF10",
+      "source_markdown": "reports/interview-packs/JF10_senior_interview_pack.md",
+      "filename": "JF10_interview_pack_2027.pdf",
+      "bytes": 106308,
+      "sha256": "63c099cb7252c7c076d1b1c5bb8222bd4fa77f9143268d0032d4601dc1ffbc8e"
+    },
+    {
+      "track_id": "JF11",
+      "source_markdown": "reports/interview-packs/JF11_senior_interview_pack.md",
+      "filename": "JF11_interview_pack_2027.pdf",
+      "bytes": 106183,
+      "sha256": "e0ede921e25e3dee21ba5cb9471a70cd91531891887aa6efe1bc1dba307940c1"
+    },
+    {
+      "track_id": "JF12",
+      "source_markdown": "reports/interview-packs/JF12_senior_interview_pack.md",
+      "filename": "JF12_interview_pack_2027.pdf",
+      "bytes": 106358,
+      "sha256": "f8bf501acff1fe0b380ee8e9968b9ab8b8ba7be63e8c156dc7b16a160ac214b3"
     }
   ]
 }

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Deterministic Playwright Chromium US-Letter PDF exporter for Signal Desk 5-Round Interview Packs.
 
-Reads reports/interview-packs/{JF02,JF04,JF05,JF06,JF08,JF09}_senior_interview_pack.md,
+Reads reports/interview-packs/JF01..JF12_senior_interview_pack.md (all 12 technical tracks),
 wraps each in a zero-CDN Signal Desk Ink-and-Paper print HTML template with an explicit
 "What This Does Not Show" boundary footer, renders via headless Chromium
 page.pdf(format="Letter", print_background=True) to:
@@ -32,14 +32,7 @@ MANIFEST_FILENAME = "interview_pdf_manifest.json"
 CONTRACT_VERSION = "all_market_ai_jobs.interview_pdf_manifest.v1"
 MIN_PDF_BYTES = 10 * 1024
 
-HIGH_DEMAND_TRACKS: tuple[str, ...] = (
-    "JF02",
-    "JF04",
-    "JF05",
-    "JF06",
-    "JF08",
-    "JF09",
-)
+ALL_TECHNICAL_TRACKS: tuple[str, ...] = tuple(f"JF{i:02d}" for i in range(1, 13))
 
 INLINE_ALLOWED_SCHEMES = frozenset({"data", "blob", "about"})
 
@@ -614,9 +607,9 @@ def _verify_pdf(pdf_path: Path, min_bytes: int = MIN_PDF_BYTES) -> int:
 def export_interview_pdfs(
     packs_dir: Path = DEFAULT_PACKS_DIR,
     out_dir: Path = DEFAULT_OUT_DIR,
-    tracks: tuple[str, ...] = HIGH_DEMAND_TRACKS,
+    tracks: tuple[str, ...] = ALL_TECHNICAL_TRACKS,
 ) -> dict[str, Any]:
-    """Render high-demand interview packs to US-Letter PDFs and write LF-only manifest."""
+    """Render all technical interview packs to US-Letter PDFs and write LF-only manifest."""
     if not packs_dir.is_dir():
         raise FileNotFoundError(f"Interview packs directory not found: {packs_dir}")
 
@@ -726,8 +719,8 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--tracks",
         nargs="+",
-        default=list(HIGH_DEMAND_TRACKS),
-        help="Track IDs to export (default: JF02 JF04 JF05 JF06 JF08 JF09).",
+        default=list(ALL_TECHNICAL_TRACKS),
+        help="Track IDs to export (default: JF01..JF12).",
     )
     return parser.parse_args(argv)
 
