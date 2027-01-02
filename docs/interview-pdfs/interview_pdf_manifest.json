@@ -1,0 +1,51 @@
+{
+  "contract": "all_market_ai_jobs.interview_pdf_manifest.v1",
+  "generator": "scripts/export_interview_pdfs.py",
+  "engine": "playwright-chromium",
+  "page_format": "Letter",
+  "count": 6,
+  "files": [
+    {
+      "track_id": "JF02",
+      "source_markdown": "reports/interview-packs/JF02_senior_interview_pack.md",
+      "filename": "JF02_interview_pack_2027.pdf",
+      "bytes": 105522,
+      "sha256": "5118b19d07b4d90d9e45cf03f6cee201d6c5ca56cb6bc5472e78553cddb68527"
+    },
+    {
+      "track_id": "JF04",
+      "source_markdown": "reports/interview-packs/JF04_senior_interview_pack.md",
+      "filename": "JF04_interview_pack_2027.pdf",
+      "bytes": 106222,
+      "sha256": "adaf8e9582b28ec7d73706db3ee513deabfbcdc814f59717235ad39862a0ad38"
+    },
+    {
+      "track_id": "JF05",
+      "source_markdown": "reports/interview-packs/JF05_senior_interview_pack.md",
+      "filename": "JF05_interview_pack_2027.pdf",
+      "bytes": 107849,
+      "sha256": "177342f52efc757d8d3e35af43abcc94b5a90d3e3e411f433623ba68e4de33a9"
+    },
+    {
+      "track_id": "JF06",
+      "source_markdown": "reports/interview-packs/JF06_senior_interview_pack.md",
+      "filename": "JF06_interview_pack_2027.pdf",
+      "bytes": 110335,
+      "sha256": "789b3db8bc1b5fa41f4af2055e23b54ad20076777bd435d38eab9667aa79d12f"
+    },
+    {
+      "track_id": "JF08",
+      "source_markdown": "reports/interview-packs/JF08_senior_interview_pack.md",
+      "filename": "JF08_interview_pack_2027.pdf",
+      "bytes": 106836,
+      "sha256": "287bc5fac53676b083dc8954c62f1ded0287946f1f063f817ce55f9ad13d70a0"
+    },
+    {
+      "track_id": "JF09",
+      "source_markdown": "reports/interview-packs/JF09_senior_interview_pack.md",
+      "filename": "JF09_interview_pack_2027.pdf",
+      "bytes": 106470,
+      "sha256": "c4db701301aee6444daa566f33f511ba8c8a9fb6a66da55014ee40ad09f15e75"
+    }
+  ]
+}

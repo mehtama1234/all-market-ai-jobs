@@ -19,6 +19,11 @@ DEFAULT_ANALYTICS = REPO_ROOT / "data" / "all_market_analytics.json"
 DEFAULT_OUT = REPO_ROOT / "docs" / "interviews.html"
 DEFAULT_SENIORITY = "Senior"
 
+PDF_TRACK_LINKS: dict[str, str] = {
+    track_id: f"interview-pdfs/{track_id}_interview_pack_2027.pdf"
+    for track_id in ("JF02", "JF04", "JF05", "JF06", "JF08", "JF09")
+}
+
 
 def _load_postings_from_sqlite(db_path: Path) -> list[dict[str, Any]]:
     """Load job postings from the SQLite corpus using the same schema as generate_interview_pack.py."""
@@ -89,6 +94,7 @@ def render_interviews_html(
         "unique_companies": unique_companies,
         "seniority": seniority_label,
         "tracks": packs,
+        "pdf_links": PDF_TRACK_LINKS,
     }
     embedded_json = _safe_json_for_html(payload)
 
@@ -536,6 +542,39 @@ h1 {{
 .btn-subtle:hover {{
   border-color: var(--rust);
   color: var(--rust);
+}}
+
+.dossier-actions {{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}}
+
+.btn-pdf-download {{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--rust);
+  background: var(--rust);
+  color: var(--card);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}}
+
+.btn-pdf-download:hover {{
+  background: var(--rust-dark);
+  border-color: var(--rust-dark);
+  color: var(--card);
+  text-decoration: none;
 }}
 
 .dossier-grid {{
@@ -1030,7 +1069,7 @@ h1 {{
 }}
 
 @media print {{
-  .topbar, .track-grid, .timer-btn, .btn-subtle {{ display: none !important; }}
+  .topbar, .track-grid, .timer-btn, .btn-subtle, .dossier-actions {{ display: none !important; }}
   body {{ background: #ffffff; color: #1f1b18; }}
   .round-card, .dossier, .boundary-panel {{ box-shadow: none; break-inside: avoid; }}
 }}
@@ -1123,6 +1162,7 @@ h1 {{
   if (!dataEl) return;
   const payload = JSON.parse(dataEl.textContent || "{{}}");
   const tracks = Array.isArray(payload.tracks) ? payload.tracks : [];
+  const pdfLinks = payload.pdf_links && typeof payload.pdf_links === "object" ? payload.pdf_links : {{}};
   if (!tracks.length) return;
 
   const trackById = Object.create(null);
@@ -1360,6 +1400,14 @@ h1 {{
       companiesHtml = '<div class="ctx-note">No live postings observed in current snapshot; using canonical track rubric.</div>';
     }}
 
+    const pdfHref = pdfLinks[track.job_family_id];
+    const pdfBtnHtml = pdfHref
+      ? '<div class="dossier-actions">' +
+          '<a class="btn-pdf-download" id="downloadPrepPdfBtn" href="' + escapeHtml(pdfHref) + '" ' +
+          'download="' + escapeHtml(track.job_family_id) + '_interview_pack_2027.pdf">Download Prep PDF</a>' +
+        '</div>'
+      : "";
+
     trackDossier.innerHTML =
       '<div class="dossier-head">' +
         '<div>' +
@@ -1372,6 +1420,7 @@ h1 {{
             escapeHtml(track.seniority_calibration.scope) + '. ' +
             escapeHtml(track.seniority_calibration.focus_note) +
           '</p>' +
+          pdfBtnHtml +
         '</div>' +
         '<div class="rubric-summary-box">' +
           '<div class="rubric-summary-row">' +
