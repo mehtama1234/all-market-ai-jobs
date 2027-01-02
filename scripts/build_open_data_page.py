@@ -53,6 +53,23 @@ RECEIPT_SCHEMA_DOCS: tuple[tuple[str, str, str], ...] = (
     ("elapsed_ms / checked_at_utc", "number / ISO-8601", "Wall-clock fetch latency in milliseconds and exact UTC audit timestamp."),
 )
 
+DEFAULT_DOCS_DIR = REPO_ROOT / "docs"
+
+PDF_REPORT_SPECS: tuple[dict[str, str], ...] = (
+    {
+        "name": "ALL_MARKET_PULSE_DIGEST_2027.pdf",
+        "title": "All-Market AI Jobs Pulse Digest (2027)",
+        "source_html": "digest.html",
+        "description": "Letter-format executive summary of the company-agnostic all-market AI hiring census, top tracks, compensation bands, and source audit coverage.",
+    },
+    {
+        "name": "CROSS_CENSUS_REPORT_2027.pdf",
+        "title": "Cross-Census Comparison Report (2027)",
+        "source_html": "cross-census.html",
+        "description": "Letter-format side-by-side analysis comparing the open all-market AI hiring census against the Fortune 1000 AI hiring benchmark.",
+    },
+)
+
 
 def _sha256_file(path: Path) -> str:
     h = hashlib.sha256()
@@ -94,8 +111,9 @@ def load_open_data_payload(
     manifest_path: Path = DEFAULT_MANIFEST,
     state_path: Path = DEFAULT_STATE,
     summary_path: Path = DEFAULT_SUMMARY,
+    docs_dir: Path = DEFAULT_DOCS_DIR,
 ) -> dict[str, Any]:
-    """Load feed_manifest.json, STATE.json, and optional all_market_summary.json."""
+    """Load feed_manifest.json, STATE.json, optional all_market_summary.json, and PDF report metadata."""
     if not manifest_path.is_file():
         raise FileNotFoundError(f"Missing feed manifest: {manifest_path}")
     if not state_path.is_file():
@@ -150,6 +168,26 @@ def load_open_data_payload(
         }
     )
 
+    pdf_reports: list[dict[str, Any]] = []
+    for spec in PDF_REPORT_SPECS:
+        pdf_path = docs_dir / spec["name"]
+        byte_size = pdf_path.stat().st_size if pdf_path.is_file() else 0
+        sha256 = _sha256_file(pdf_path) if pdf_path.is_file() else ""
+        pdf_reports.append(
+            {
+                "name": spec["name"],
+                "title": spec["title"],
+                "path": spec["name"],
+                "source_html": spec["source_html"],
+                "badge": "PDF",
+                "media_type": "application/pdf",
+                "description": spec["description"],
+                "byte_size": byte_size,
+                "byte_human": _format_bytes(byte_size) if byte_size else "Pending export",
+                "sha256": sha256,
+            }
+        )
+
     counts = manifest.get("counts", {})
     by_source = {str(k): int(v) for k, v in state.get("by_source", {}).items()}
     receipts = summary.get("source_receipts", [])
@@ -170,6 +208,7 @@ def load_open_data_payload(
         "total_bytes": total_bytes,
         "total_bytes_human": _format_bytes(total_bytes),
         "feeds": feeds,
+        "pdf_reports": pdf_reports,
         "by_source": by_source,
         "source_receipts": receipts,
     }
@@ -355,9 +394,59 @@ def render_open_data_html(payload: dict[str, Any]) -> str:
 </tr>"""
             )
 
+    pdf_reports = payload.get("pdf_reports", [])
+    pdf_cards_html: list[str] = []
+    for p in pdf_reports:
+        size_chip = (
+            f'{p["byte_size"]:,} bytes ({html.escape(p["byte_human"])})'
+            if p["byte_size"]
+            else html.escape(p["byte_human"])
+        )
+        hash_row = (
+            f"""  <div class="hash-box">
+    <span class="hash-label">SHA-256</span>
+    <code class="hash-value">{html.escape(p["sha256"])}</code>
+  </div>"""
+            if p["sha256"]
+            else ""
+        )
+        copy_btn = (
+            f'<button type="button" class="btn-secondary copy-btn" data-copy-text="{html.escape(p["sha256"])}" data-copy-label="Copy SHA-256">Copy SHA-256</button>'
+            if p["sha256"]
+            else ""
+        )
+        pdf_cards_html.append(
+            f"""<article class="feed-card">
+  <div class="feed-head">
+    <div class="feed-title-wrap">
+      <span class="feed-badge">{html.escape(p["badge"])}</span>
+      <div>
+        <h3 class="feed-name">{html.escape(p["name"])}</h3>
+        <div class="feed-mime">{html.escape(p["media_type"])} &middot; Letter PDF</div>
+      </div>
+    </div>
+    <div class="feed-actions">
+      <a class="btn-primary" href="{html.escape(p["path"])}" download="{html.escape(p["name"])}">Download PDF</a>
+      <a class="btn-secondary" href="{html.escape(p["source_html"])}">Web View</a>
+      {copy_btn}
+    </div>
+  </div>
+  <p class="feed-desc">{html.escape(p["description"])}</p>
+  <div class="feed-metrics">
+    <span class="meta-chip"><strong>{html.escape(p["title"])}</strong></span>
+    <span class="meta-chip">{size_chip}</span>
+    <span class="meta-chip">Source: {html.escape(p["source_html"])}</span>
+  </div>
+{hash_row}
+</article>"""
+        )
+
     manifest_lookup = {
         f["name"]: {"sha256": f["sha256"], "byte_size": f["byte_size"]} for f in feeds
     }
+    for p in pdf_reports:
+        if p["sha256"]:
+            manifest_lookup[p["name"]] = {"sha256": p["sha256"], "byte_size": p["byte_size"]}
     embedded_json = _safe_json_for_html(manifest_lookup)
     gen_ts = payload["generated_at_utc"][:19].replace("T", " ") + " UTC" if payload["generated_at_utc"] else "N/A"
     full_jd_pct = (
@@ -704,6 +793,7 @@ code {{
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
 }}
 
 .feed-head {{
@@ -718,6 +808,12 @@ code {{
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}}
+
+.feed-title-wrap > div {{
+  min-width: 0;
 }}
 
 .feed-badge {{
@@ -732,6 +828,7 @@ code {{
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.06em;
+  flex-shrink: 0;
 }}
 
 .feed-name {{
@@ -740,6 +837,8 @@ code {{
   font-size: 14px;
   font-weight: 700;
   color: var(--ink);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }}
 
 .feed-mime {{
@@ -1194,10 +1293,24 @@ table.data-table tbody tr:hover {{
       <div class="verifier-controls">
         <label class="file-input-label">
           Verify Local File
-          <input type="file" id="localFileVerifyInput" accept=".csv,.json,.xml">
+          <input type="file" id="localFileVerifyInput" accept=".csv,.json,.xml,.pdf">
         </label>
         <span class="verifier-result" id="localVerifyOutput">No file checked yet.</span>
       </div>
+    </div>
+  </section>
+
+  <!-- Section 1B: Print-Ready PDF Reports -->
+  <section class="panel" id="pdf-reports">
+    <div class="panel-header">
+      <div>
+        <h2>Print-Ready PDF Reports</h2>
+        <p class="panel-sub">Deterministic US Letter PDF exports rendered directly from local HTML via headless Chromium with zero external CDNs.</p>
+      </div>
+    </div>
+
+    <div class="feed-grid">
+      {"".join(pdf_cards_html)}
     </div>
   </section>
 
@@ -1360,6 +1473,8 @@ table.data-table tbody tr:hover {{
       <a class="footer-pill" href="exports/all_market_summary.json" download>Summary JSON</a>
       <a class="footer-pill" href="exports/ai_jobs_feed.xml" download>Atom XML</a>
       <a class="footer-pill" href="exports/feed_manifest.json" download>Manifest JSON</a>
+      <a class="footer-pill" href="ALL_MARKET_PULSE_DIGEST_2027.pdf" download>Pulse Digest PDF</a>
+      <a class="footer-pill" href="CROSS_CENSUS_REPORT_2027.pdf" download>Cross-Census PDF</a>
       <a class="footer-pill" href="index.html">Web Atlas</a>
     </div>
   </footer>
@@ -1490,6 +1605,7 @@ def build_open_data_page(
         manifest_path=manifest_path,
         state_path=state_path,
         summary_path=summary_path,
+        docs_dir=out_path.parent,
     )
     html_text = render_open_data_html(payload)
     out_path.parent.mkdir(parents=True, exist_ok=True)
