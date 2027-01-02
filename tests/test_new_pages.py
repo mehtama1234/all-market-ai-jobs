@@ -18,6 +18,7 @@ NEW_PAGES = (
     "matcher.html",
     "trends.html",
     "open-data.html",
+    "cross-census.html",
 )
 
 BANNED_CLICHES = (
@@ -119,3 +120,35 @@ def test_docs_exports_have_lf_only_endings() -> None:
     for export_path in export_files:
         raw = export_path.read_bytes()
         assert b"\r" not in raw, f"Export file must use LF-only line endings: {export_path.name}"
+
+
+def test_cross_census_report_and_fallback_snapshot(tmp_path: Path) -> None:
+    report_path = REPO_ROOT / "reports" / "CROSS_CENSUS_REPORT.md"
+    snapshot_path = REPO_ROOT / "data" / "f1000_reference_snapshot.json"
+    assert report_path.is_file(), f"Missing report: {report_path}"
+    assert snapshot_path.is_file(), f"Missing F1000 fallback snapshot: {snapshot_path}"
+
+    raw_report = report_path.read_bytes()
+    assert b"\r" not in raw_report, "CROSS_CENSUS_REPORT.md must use LF-only line endings"
+    report_text = raw_report.decode("utf-8")
+    assert "what this does not show" in report_text.lower()
+    assert not _find_banned_cliches(report_text)
+
+    # Verify self-contained fallback works when sibling F1000 repo is absent (e.g., GitHub Actions CI)
+    import sys
+
+    sys.path.insert(0, str(REPO_ROOT / "scripts"))
+    import build_cross_census as bcc
+
+    out_md = tmp_path / "CROSS_CENSUS_REPORT.md"
+    out_html = tmp_path / "cross-census.html"
+    data = bcc.build_cross_census(
+        f1000_live_path=tmp_path / "nonexistent_f1000.json",
+        f1000_snapshot_path=snapshot_path,
+        report_out=out_md,
+        html_out=out_html,
+    )
+    assert data["f1000_source_mode"] == "embedded_snapshot_fallback"
+    assert data["headline"]["median_gap_usd"] == 26800
+    assert out_md.is_file() and out_html.is_file()
+

@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Desk &middot; Fortune 1000 vs. Open-Market Cross-Census Comparison</title>
+<meta name="description" content="Empirical side-by-side comparison of Fortune 1000 (1,203 postings, median $173,200) vs. Open-Market (1,362 postings, median $200,000) AI jobs across JF01-JF12, work modes, cloud/AI stacks, ERP, and compliance mandates.">
+<style>
+:root {
+  --paper: #f3ede2;
+  --card: #faf6ee;
+  --card-alt: #ede4d5;
+  --ink: #1f1b18;
+  --ink-muted: #574e46;
+  --ink-faint: #786d63;
+  --rule: #d8cebe;
+  --rule-strong: #b9ab96;
+  --rust: #9a4a22;
+  --rust-dark: #783717;
+  --rust-soft: #f2e1d5;
+  --rust-border: #d4a48a;
+  --shadow: 0 1px 2px rgba(31, 27, 24, 0.06), 0 8px 22px rgba(31, 27, 24, 0.05);
+  --radius: 8px;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--rust); text-decoration: none; }
+a:hover { color: var(--rust-dark); text-decoration: underline; }
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--card-alt);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(243, 237, 226, 0.96);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 0;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--card);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--rust);
+  font-weight: 700;
+}
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+}
+
+.nav-link:hover {
+  border-color: var(--rust);
+  color: var(--rust);
+  text-decoration: none;
+}
+
+.nav-link.active {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: var(--card);
+}
+
+/* Masthead */
+.masthead {
+  padding: 28px 0 18px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--rust);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.masthead h1 {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 3.4vw, 38px);
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.lede {
+  margin: 0;
+  max-width: 860px;
+  color: var(--ink-muted);
+  font-size: 15px;
+}
+
+.legend-strip {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+}
+
+.swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.swatch-om { background: var(--rust); }
+.swatch-f1 { background: var(--ink); }
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 12px;
+  margin: 20px 0 18px;
+}
+
+.kpi-card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+}
+
+.kpi-card.accent {
+  border-color: var(--rust-border);
+  background: linear-gradient(180deg, var(--rust-soft) 0%, var(--card) 58%);
+}
+
+.kpi-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-faint);
+  font-weight: 700;
+}
+
+.kpi-val {
+  font-family: var(--font-serif);
+  font-size: 27px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+  margin: 5px 0 4px;
+}
+
+.kpi-card.accent .kpi-val {
+  color: var(--rust-dark);
+}
+
+.kpi-sub {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* Section Navigation Tabs */
+.section-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+  padding: 10px 12px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.pill-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pill-btn:hover {
+  border-color: var(--rust);
+  color: var(--rust);
+}
+
+.pill-btn.active {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: var(--card);
+}
+
+/* Panels */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+
+.panel.hidden { display: none; }
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.panel-head h2 {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  color: var(--ink);
+}
+
+.panel-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+  max-width: 760px;
+}
+
+.controls-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.ctrl-input, .ctrl-select {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.ctrl-input:focus, .ctrl-select:focus {
+  outline: 2px solid var(--rust);
+  outline-offset: 1px;
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  background: var(--card);
+}
+
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+table.data-table thead th {
+  background: var(--card-alt);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: left;
+  padding: 10px 11px;
+  border-bottom: 1px solid var(--rule-strong);
+  white-space: nowrap;
+}
+
+table.data-table thead th.num,
+table.data-table tbody td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+table.data-table tbody td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+}
+
+table.data-table tbody tr:last-child td { border-bottom: none; }
+table.data-table tbody tr:hover { background: var(--paper); }
+
+/* Dual Comparison Bars */
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.sub-card {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  padding: 14px 16px;
+}
+
+.sub-card h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 16.5px;
+  color: var(--ink);
+}
+
+.dual-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dual-row {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+}
+
+.dual-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.dual-label {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.dual-note {
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  margin-top: 4px;
+}
+
+.dual-meta {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.tag-om {
+  color: var(--rust-dark);
+  font-weight: 700;
+}
+
+.tag-f1 {
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.delta-chip {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.delta-om {
+  background: var(--rust-soft);
+  color: var(--rust-dark);
+  border: 1px solid var(--rust-border);
+}
+
+.delta-f1 {
+  background: var(--card-alt);
+  color: var(--ink);
+  border: 1px solid var(--rule-strong);
+}
+
+.delta-flat {
+  background: var(--paper);
+  color: var(--ink-faint);
+  border: 1px solid var(--rule);
+}
+
+.dual-tracks {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.track-line {
+  width: 100%;
+  height: 7px;
+  background: var(--card-alt);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.bar-om {
+  height: 100%;
+  background: var(--rust);
+  border-radius: 3px;
+}
+
+.bar-f1 {
+  height: 100%;
+  background: var(--ink);
+  border-radius: 3px;
+}
+
+.inline-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 110px;
+}
+
+.svg-wrap {
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  background: var(--card);
+  padding: 10px;
+  margin-bottom: 14px;
+  overflow-x: auto;
+}
+
+/* Boundary Box */
+.boundary-panel {
+  background: var(--card);
+  border: 1px solid var(--rule-strong);
+  border-left: 4px solid var(--rust);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin: 22px 0;
+}
+
+.boundary-panel h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  color: var(--ink);
+}
+
+.boundary-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.boundary-list strong { color: var(--ink); }
+
+/* Footer */
+.page-footer {
+  margin: 24px 0 36px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-faint);
+}
+
+.footer-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.footer-pill {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.footer-pill:hover {
+  border-color: var(--rust);
+  color: var(--rust);
+  text-decoration: none;
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">SD</span>
+      <span class="brand-name">Signal Desk</span>
+      <span class="brand-sub">F1000 vs. Open-Market</span>
+    </div>
+    <nav class="top-nav" aria-label="Primary Navigation">
+      <a class="nav-link" href="index.html">3-Way Web Atlas</a>
+      <a class="nav-link" href="digest.html">Market Pulse Digest</a>
+      <a class="nav-link" href="interviews.html">12-Track Interviews</a>
+      <a class="nav-link" href="comp-benchmark.html">Comp Benchmark</a>
+      <a class="nav-link" href="skills.html">Skills Matrix</a>
+      <a class="nav-link" href="matcher.html">Profile Matcher</a>
+      <a class="nav-link" href="trends.html">Market Trends</a>
+      <a class="nav-link" href="open-data.html">Open Data</a>
+      <a class="nav-link active" href="cross-census.html" aria-current="page">Cross-Census</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="masthead">
+    <div class="eyebrow">Cross-Census Empirical Comparison &middot; Open-Market 2027-01-02 02:41:02 UTC vs. F1000 2027-01-02 02:48:31 UTC &middot; Zero External CDNs</div>
+    <h1>Fortune 1000 vs. Open-Market AI Jobs Census</h1>
+    <p class="lede">
+      Deterministic side-by-side comparison of <strong>1,203 Fortune 1000 AI postings</strong>
+      (1,043 full JDs, 307 disclosed salaries, median $173,200)
+      against <strong>1,362 Open-Market AI postings</strong>
+      (1,355 full JDs, 364 USD salaries, median $200,000)
+      across compensation, JF01&ndash;JF12 career tracks, work modes, cloud/AI stacks, enterprise ERP, and regulatory mandates.
+    </p>
+    <div class="legend-strip">
+      <span class="legend-item"><span class="swatch swatch-om"></span> Open-Market Census (n=1,362, 873 employers)</span>
+      <span class="legend-item"><span class="swatch swatch-f1"></span> Fortune 1000 Census (n=1,203, 236/1,000 hiring)</span>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Headline Cross-Census KPIs">
+    <article class="kpi-card accent">
+      <div class="kpi-label">Open-Market Median Pay Premium</div>
+      <div class="kpi-val">+$26,800</div>
+      <div class="kpi-sub">+15.5% over F1000 ($200,000 vs. $173,200)</div>
+    </article>
+    <article class="kpi-card">
+      <div class="kpi-label">Disclosed Salary Quartiles (P25&ndash;P75)</div>
+      <div class="kpi-val">$170,000&ndash;$231,150</div>
+      <div class="kpi-sub">F1000: $140,000&ndash;$209,167 (n=364 vs. 307)</div>
+    </article>
+    <article class="kpi-card">
+      <div class="kpi-label">Deduplicated AI Postings</div>
+      <div class="kpi-val">1,362 vs. 1,203</div>
+      <div class="kpi-sub">Full JD text: 1,355 (99.5%) vs. 1,043 (86.7%)</div>
+    </article>
+    <article class="kpi-card">
+      <div class="kpi-label">Employer Concentration (Top 10)</div>
+      <div class="kpi-val">8.3% vs. 20.4%</div>
+      <div class="kpi-sub">Open-Market long tail: 75.8% single-role firms; F1000: 764 at zero roles</div>
+    </article>
+  </section>
+
+  <nav class="section-tabs" aria-label="Comparison Sections">
+    <button type="button" class="pill-btn active" data-section="all">All Sections</button>
+    <button type="button" class="pill-btn" data-section="families">Pay &amp; Job Families (JF01&ndash;JF12)</button>
+    <button type="button" class="pill-btn" data-section="workmode">Work Mode &amp; Seniority</button>
+    <button type="button" class="pill-btn" data-section="stacks">Stack, ERP &amp; Compliance</button>
+  </nav>
+
+  <section class="panel" id="sec-families" data-sec="families">
+    <div class="panel-head">
+      <div>
+        <h2>Job Family Share &amp; Median Base Salary (JF01&ndash;JF12)</h2>
+        <p class="panel-desc">
+          Rust bars denote Open-Market; ink bars denote Fortune 1000. Applied AI (JF03) absorbs 60.8% of F1000 AI demand versus 39.1% in Open-Market, while Frontier Agents (JF04) and Applied AI (JF03) carry wide Open-Market base-salary premiums.
+        </p>
+      </div>
+      <div class="controls-row">
+        <input id="familySearch" class="ctrl-input" type="search" placeholder="Filter JF01-JF12..." aria-label="Filter job families">
+        <select id="familySort" class="ctrl-select" aria-label="Sort job families">
+          <option value="code">Sort: JF01&ndash;JF12 Order</option>
+          <option value="pay_gap">Sort: Largest Pay Gap</option>
+          <option value="om_share">Sort: Open-Market Share</option>
+          <option value="f1_share">Sort: F1000 Share</option>
+          <option value="share_delta">Sort: Share Divergence</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 760 428" width="100%" role="img" aria-label="Median USD base salary comparison across AI job families: Open-Market vs Fortune 1000">
+<rect x="0" y="0" width="760" height="428" fill="#faf6ee" rx="6"/>
+<line x1="72.0" y1="22" x2="72.0" y2="408" stroke="#d8cebe" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="72.0" y="16" text-anchor="middle" fill="#574e46" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5">$0k</text>
+<line x1="192.4" y1="22" x2="192.4" y2="408" stroke="#d8cebe" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="192.4" y="16" text-anchor="middle" fill="#574e46" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5">$50k</text>
+<line x1="312.8" y1="22" x2="312.8" y2="408" stroke="#d8cebe" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="312.8" y="16" text-anchor="middle" fill="#574e46" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5">$100k</text>
+<line x1="433.2" y1="22" x2="433.2" y2="408" stroke="#d8cebe" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="433.2" y="16" text-anchor="middle" fill="#574e46" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5">$150k</text>
+<line x1="553.6" y1="22" x2="553.6" y2="408" stroke="#d8cebe" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="553.6" y="16" text-anchor="middle" fill="#574e46" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5">$200k</text>
+<line x1="674.0" y1="22" x2="674.0" y2="408" stroke="#d8cebe" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="674.0" y="16" text-anchor="middle" fill="#574e46" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5">$250k</text>
+<text x="62" y="45" text-anchor="end" fill="#1f1b18" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="700">JF01</text>
+<rect x="72" y="30" width="477.4" height="10" rx="2" fill="#9a4a22"/>
+<text x="555.4" y="39" fill="#9a4a22" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700">$198k</text>
+<rect x="72" y="42" width="441.4" height="10" rx="2" fill="#1f1b18"/>
+<text x="519.4" y="51" fill="#574e46" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10">$183k</text>
+<text x="62" y="79" text-anchor="end" fill="#1f1b18" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="700">JF02</text>
+<line x1="72" y1="59" x2="674" y2="59" stroke="#ede4d5" stroke-width="1"/>
+<rect x="72" y="64" width="492.4" height="10" rx="2" fill="#9a4a22"/>
+<text x="570.4" y="73" fill="#9a4a22" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700">$204k</text>
+<rect x="72" y="76" width="374.0" height="10" rx="2" fill="#1f1b18"/>
+<text x="452.0" y="85" fill="#574e46" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10">$155k</text>
+<text x="62" y="113" text-anchor="end" fill="#1f1b18" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="700">JF03</text>
+<line x1="72" y1="93" x2="674" y2="93" stroke="#ede4d5" stroke-width="1"/>
+<rect x="72" y="98" width="487.6" height="10" rx="2" fill="#9a4a22"/>
+<text x="565.6" y="107" fill="#9a4a22" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700">$202k</text>
+<rect x="72" y="110" width="419.7" height="10" rx="2" fill="#1f1b18"/>
+<text x="497.7" y="119" fill="#574e46" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10">$174k</text>
+<text x="62" y="147" text-anchor="end" fill="#1f1b18" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="700">JF04</text>
+<line x1="72" y1="127" x2="674" y2="127" stroke="#ede4d5" stroke-width="1"/>
+<rect x="72" y="132" width="460.5" height="10" rx="2" fill="#9a4a22"/>
+<text x="538.5" y="141" fill="#9a4a22" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700">$191k</text>
+<rect x="72" y="144" width="357.6" height="10" rx="2" fill="#1f1b18"/>
+<text x="435.6" y="153" fill="#574e46" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10">$148k</text>
+<text x="62" y="181" text-anchor="end" fill="#1f1b18" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="700">JF05</text>
+<line x1="72" y1="161" x2="674" y2="161" stroke="#ede4d5" stroke-width="1"/>
+<rect x="72" y="166" width="505.7" height="10" rx="2" fill="#9a4a22"/>
+<text x="583.7" y="175" fill="#9a4a22" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700">$210k</text>
+<rect x="72" y="178" width="457.5" height="10" rx="2" fill="#1f1b18"/>
+<text x="535.5" y="187" fill="#574e46" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10">$190k</text>
+<text x="62" y="215" text-anchor="end" fill="#1f1b18" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="700">JF06</text>
+<line x1="72" y1="195" x2="674" y2="195" stroke="#ede4d5" stroke-width="1"/>
+<rect x="72" y="200" width="553.8" height="10" rx="2" fill="#9a4a22"/>
+<text x="631.8" y="209" fill="#9a4a22" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700">$230k</text>
+<text x="76" y="221" fill="#786d63" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5">F1000 n/a</text>
+<text x="62" y="249" text-anchor="end" fill="#1f1b18" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="700">JF08</text>
+<line x1="72" y1="229" x2="674" y2="229" stroke="#ede4d5" stroke-width="1"/>
+<rect x="72" y="234" width="484.0" height="10" rx="2" fill="#9a4a22"/>
+<text x="562.0" y="243" fill="#9a4a22" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700">$201k</text>
+<rect x="72" y="246" width="497.8" height="10" rx="2" fill="#1f1b18"/>
+<text x="575.8" y="255" fill="#574e46" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10">$206k</text>
+<text x="62" y="283" text-anchor="end" fill="#1f1b18" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="700">JF09</text>
+<line x1="72" y1="263" x2="674" y2="263" stroke="#ede4d5" stroke-width="1"/>
+<rect x="72" y="268" width="445.5" height="10" rx="2" fill="#9a4a22"/>
+<text x="523.5" y="277" fill="#9a4a22" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700">$185k</text>
+<rect x="72" y="280" width="372.3" height="10" rx="2" fill="#1f1b18"/>
+<text x="450.3" y="289" fill="#574e46" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10">$154k</text>
+<text x="62" y="317" text-anchor="end" fill="#1f1b18" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="700">JF10</text>
+<line x1="72" y1="297" x2="674" y2="297" stroke="#ede4d5" stroke-width="1"/>
+<rect x="72" y="302" width="493.0" height="10" rx="2" fill="#9a4a22"/>
+<text x="571.0" y="311" fill="#9a4a22" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700">$204k</text>
+<text x="76" y="323" fill="#786d63" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5">F1000 n/a</text>
+<text x="62" y="351" text-anchor="end" fill="#1f1b18" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="700">JF11</text>
+<line x1="72" y1="331" x2="674" y2="331" stroke="#ede4d5" stroke-width="1"/>
+<rect x="72" y="336" width="481.1" height="10" rx="2" fill="#9a4a22"/>
+<text x="559.1" y="345" fill="#9a4a22" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700">$199k</text>
+<rect x="72" y="348" width="416.2" height="10" rx="2" fill="#1f1b18"/>
+<text x="494.2" y="357" fill="#574e46" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10">$172k</text>
+<text x="62" y="385" text-anchor="end" fill="#1f1b18" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="700">JF12</text>
+<line x1="72" y1="365" x2="674" y2="365" stroke="#ede4d5" stroke-width="1"/>
+<rect x="72" y="370" width="481.1" height="10" rx="2" fill="#9a4a22"/>
+<text x="559.1" y="379" fill="#9a4a22" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700">$199k</text>
+<rect x="72" y="382" width="410.9" height="10" rx="2" fill="#1f1b18"/>
+<text x="488.9" y="391" fill="#574e46" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10">$170k</text>
+</svg>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Job Family</th>
+            <th>Share Comparison (OM vs. F1000)</th>
+            <th class="num">Open-Market</th>
+            <th class="num">F1000</th>
+            <th class="num">Share Delta</th>
+            <th class="num">OM Median (n)</th>
+            <th class="num">F1000 Median (n)</th>
+            <th class="num">Pay Gap</th>
+          </tr>
+        </thead>
+        <tbody id="familyTbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" id="sec-workmode" data-sec="workmode">
+    <div class="panel-head">
+      <div>
+        <h2>Work Mode Split &amp; Seniority Structure</h2>
+        <p class="panel-desc">
+          Toggle work-mode denominators between explicitly specified postings (759 Open-Market vs. 91 F1000) and all postings. Notice the seniority paradox: F1000 skews more heavily toward Staff/Principal and Exec titles yet pays $26,800 less at the median.
+        </p>
+      </div>
+      <div class="controls-row">
+        <button type="button" class="pill-btn active" data-wm-mode="specified">Specified Only (759 vs. 91)</button>
+        <button type="button" class="pill-btn" data-wm-mode="all">All Postings (1,362 vs. 1,203)</button>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="sub-card">
+        <h3>Work Mode Split (Remote / Hybrid / Onsite)</h3>
+        <div id="workModeList" class="dual-list"></div>
+      </div>
+      <div class="sub-card">
+        <h3>Seniority Mix (% of All Postings)</h3>
+        <div class="dual-list">
+          <div class="dual-row">
+  <div class="dual-head">
+    <span class="dual-label">Intern / Entry</span>
+    <span class="dual-meta">
+      <span class="tag-om">OM 1.8% (24)</span>
+      <span class="tag-f1">F1000 3.9% (47)</span>
+      <span class="delta-chip delta-f1">-2.1 pp</span>
+    </span>
+  </div>
+  <div class="dual-tracks">
+    <div class="track-line"><div class="bar-om" style="width:3.8%"></div></div>
+    <div class="track-line"><div class="bar-f1" style="width:8.2%"></div></div>
+  </div>
+</div><div class="dual-row">
+  <div class="dual-head">
+    <span class="dual-label">Mid / IC</span>
+    <span class="dual-meta">
+      <span class="tag-om">OM 43.0% (585)</span>
+      <span class="tag-f1">F1000 31.1% (374)</span>
+      <span class="delta-chip delta-om">+11.9 pp</span>
+    </span>
+  </div>
+  <div class="dual-tracks">
+    <div class="track-line"><div class="bar-om" style="width:90.3%"></div></div>
+    <div class="track-line"><div class="bar-f1" style="width:65.3%"></div></div>
+  </div>
+</div><div class="dual-row">
+  <div class="dual-head">
+    <span class="dual-label">Senior</span>
+    <span class="dual-meta">
+      <span class="tag-om">OM 26.4% (360)</span>
+      <span class="tag-f1">F1000 23.4% (282)</span>
+      <span class="delta-chip delta-om">+3.0 pp</span>
+    </span>
+  </div>
+  <div class="dual-tracks">
+    <div class="track-line"><div class="bar-om" style="width:55.4%"></div></div>
+    <div class="track-line"><div class="bar-f1" style="width:49.1%"></div></div>
+  </div>
+</div><div class="dual-row">
+  <div class="dual-head">
+    <span class="dual-label">Staff / Principal / Lead</span>
+    <span class="dual-meta">
+      <span class="tag-om">OM 24.1% (328)</span>
+      <span class="tag-f1">F1000 33.2% (399)</span>
+      <span class="delta-chip delta-f1">-9.1 pp</span>
+    </span>
+  </div>
+  <div class="dual-tracks">
+    <div class="track-line"><div class="bar-om" style="width:50.6%"></div></div>
+    <div class="track-line"><div class="bar-f1" style="width:69.7%"></div></div>
+  </div>
+</div><div class="dual-row">
+  <div class="dual-head">
+    <span class="dual-label">Exec / VP / Director</span>
+    <span class="dual-meta">
+      <span class="tag-om">OM 4.8% (65)</span>
+      <span class="tag-f1">F1000 8.4% (101)</span>
+      <span class="delta-chip delta-f1">-3.6 pp</span>
+    </span>
+  </div>
+  <div class="dual-tracks">
+    <div class="track-line"><div class="bar-om" style="width:10.1%"></div></div>
+    <div class="track-line"><div class="bar-f1" style="width:17.6%"></div></div>
+  </div>
+</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="sec-stacks" data-sec="stacks">
+    <div class="panel-head">
+      <div>
+        <h2>Cloud / AI Stack, Legacy ERP &amp; Compliance Mandate Divergence</h2>
+        <p class="panel-desc">
+          Mention intensity normalized per full-JD posting (1,355 Open-Market vs. 1,043 F1000). Compare enterprise cloud/ERP/governance mandates (Azure, RAG, SharePoint, SAP, FedRAMP, SR 11-7) against open-market model and systems stacks (Anthropic, CUDA, Fine-Tuning/LoRA, HIPAA biotech).
+        </p>
+      </div>
+      <div class="controls-row">
+        <button type="button" class="pill-btn active" data-stack-tab="cloud_stack">Cloud &amp; AI Stack</button>
+        <button type="button" class="pill-btn" data-stack-tab="legacy_erp">Legacy Enterprise ERP</button>
+        <button type="button" class="pill-btn" data-stack-tab="compliance">Compliance Mandates</button>
+        <select id="stackSort" class="ctrl-select" aria-label="Sort stack rows">
+          <option value="delta_desc">Sort: Open-Market Lead</option>
+          <option value="delta_asc">Sort: F1000 Lead</option>
+          <option value="combined">Sort: Combined Mentions</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="stackList" class="dual-list"></div>
+  </section>
+
+  <section class="boundary-panel" aria-label="What This Does Not Show">
+    <h2>What This Does Not Show</h2>
+    <ul class="boundary-list">
+      <li><strong>Base Salary Only (No Equity, RSUs, or Cash Bonus):</strong> Reported figures are annual USD base-salary midpoints. Total compensation at frontier AI labs and public Fortune 1000 firms can diverge substantially once equity and annual bonuses are included.</li>
+      <li><strong>Partial &amp; Geographically Skewed Salary Disclosure:</strong> Disclosed USD bands cover 364 Open-Market postings (26.7%) and 307 Fortune 1000 postings (25.5%), over-representing US pay-transparency jurisdictions.</li>
+      <li><strong>Small-Sample Job Family Medians:</strong> Cells with fewer than 10 salary observations (such as F1000 JF02 n=4, JF08 n=4, JF09 n=6, and Open-Market JF06 n=9) carry wide confidence intervals.</li>
+      <li><strong>Work-Mode Disclosure Asymmetry:</strong> 92.4% of Fortune 1000 postings omit a structured work-mode tag compared to 44.3% in Open-Market; specified-only percentages reflect disclosed subsets rather than the full corpus.</li>
+      <li><strong>Overlapping Employer Frames:</strong> Some Fortune 1000 enterprises also post on public boards indexed by the Open-Market census; the two datasets are distinct sampling frames rather than strictly disjoint employer lists.</li>
+      <li><strong>Lexical Mentions vs. Core Ownership:</strong> Stack, ERP, and compliance shares measure keyword occurrence in full job descriptions, not whether a skill is a primary daily requirement or a secondary preference.</li>
+    </ul>
+  </section>
+
+  <footer class="page-footer">
+    <span>Signal Desk &middot; Cross-Census Empirical Comparison &middot; F1000 mode: live_sibling_synced</span>
+    <div class="footer-links">
+      <a class="footer-pill" href="index.html">3-Way Web Atlas</a>
+      <a class="footer-pill" href="comp-benchmark.html">Comp Benchmark</a>
+      <a class="footer-pill" href="skills.html">Skills Matrix</a>
+      <a class="footer-pill" href="open-data.html">Open Data</a>
+    </div>
+  </footer>
+</main>
+
+<script id="crossCensusData" type="application/json">{"schema":"all_market_ai_jobs.cross_census.v1","open_market_generated_at_utc":"2027-01-02T02:41:02.712956+00:00","f1000_generated_at_utc":"2027-01-02T02:48:31.024198+00:00","f1000_source_mode":"live_sibling_synced","headline":{"om_postings":1362,"om_full_jd":1355,"om_full_jd_pct":99.5,"om_companies":873,"om_long_tail_pct":75.8,"om_top10_pct":8.3,"om_sal_n":364,"om_sal_disclosure_pct":26.7,"om_median_usd":200000,"om_p25_usd":170000,"om_p75_usd":231150,"f1_postings":1203,"f1_full_jd":1043,"f1_full_jd_pct":86.7,"f1_companies_hiring":236,"f1_companies_audited":1000,"f1_companies_zero":764,"f1_hiring_rate_pct":23.6,"f1_top10_pct":20.4,"f1_sal_n":307,"f1_sal_disclosure_pct":25.5,"f1_median_usd":173200,"f1_p25_usd":140000,"f1_p75_usd":209167,"median_gap_usd":26800,"median_gap_pct":15.5,"p25_gap_usd":30000,"p75_gap_usd":21983,"om_wm_specified":759,"f1_wm_specified":91},"families":[{"code":"JF01","name":"Frontier Research & Pre-Training","full_name":"JF01 · Frontier Research & Pre-Training","om_count":64,"om_share":4.7,"f1_count":72,"f1_share":6.0,"share_delta_pp":-1.3,"om_sal_n":20,"om_median_usd":198250,"f1_sal_n":21,"f1_median_usd":183300,"pay_gap_usd":14950,"pay_gap_pct":8.2},{"code":"JF02","name":"Post-Training, RL & Alignment","full_name":"JF02 · Post-Training, RL & Alignment","om_count":41,"om_share":3.0,"f1_count":12,"f1_share":1.0,"share_delta_pp":2.0,"om_sal_n":12,"om_median_usd":204500,"f1_sal_n":4,"f1_median_usd":155329,"pay_gap_usd":49171,"pay_gap_pct":31.7},{"code":"JF03","name":"Applied AI, RAG & Data Science","full_name":"JF03 · Applied AI, RAG & Data Science","om_count":532,"om_share":39.1,"f1_count":732,"f1_share":60.8,"share_delta_pp":-21.7,"om_sal_n":141,"om_median_usd":202500,"f1_sal_n":182,"f1_median_usd":174300,"pay_gap_usd":28200,"pay_gap_pct":16.2},{"code":"JF04","name":"Agents & Autonomous Coding","full_name":"JF04 · Agents & Autonomous Coding","om_count":159,"om_share":11.7,"f1_count":163,"f1_share":13.5,"share_delta_pp":-1.8,"om_sal_n":30,"om_median_usd":191250,"f1_sal_n":41,"f1_median_usd":148500,"pay_gap_usd":42750,"pay_gap_pct":28.8},{"code":"JF05","name":"Inference, Serving & AI Platform","full_name":"JF05 · Inference, Serving & AI Platform","om_count":70,"om_share":5.1,"f1_count":77,"f1_share":6.4,"share_delta_pp":-1.3,"om_sal_n":13,"om_median_usd":210000,"f1_sal_n":23,"f1_median_usd":190000,"pay_gap_usd":20000,"pay_gap_pct":10.5},{"code":"JF06","name":"GPU Kernels, Compilers & Training Infra","full_name":"JF06 · GPU Kernels, Compilers & Training Infra","om_count":36,"om_share":2.6,"f1_count":6,"f1_share":0.5,"share_delta_pp":2.1,"om_sal_n":9,"om_median_usd":230000,"f1_sal_n":0,"f1_median_usd":null,"pay_gap_usd":null,"pay_gap_pct":null},{"code":"JF07","name":"AI Hardware & Custom Silicon","full_name":"JF07 · AI Hardware & Custom Silicon","om_count":7,"om_share":0.5,"f1_count":4,"f1_share":0.3,"share_delta_pp":0.2,"om_sal_n":0,"om_median_usd":null,"f1_sal_n":0,"f1_median_usd":null,"pay_gap_usd":null,"pay_gap_pct":null},{"code":"JF08","name":"Robotics & Physical AI","full_name":"JF08 · Robotics & Physical AI","om_count":132,"om_share":9.7,"f1_count":24,"f1_share":2.0,"share_delta_pp":7.7,"om_sal_n":36,"om_median_usd":201000,"f1_sal_n":4,"f1_median_usd":206719,"pay_gap_usd":-5719,"pay_gap_pct":-2.8},{"code":"JF09","name":"Security, Safety & Model Risk","full_name":"JF09 · Security, Safety & Model Risk","om_count":100,"om_share":7.3,"f1_count":30,"f1_share":2.5,"share_delta_pp":4.8,"om_sal_n":27,"om_median_usd":185000,"f1_sal_n":6,"f1_median_usd":154600,"pay_gap_usd":30400,"pay_gap_pct":19.7},{"code":"JF10","name":"Clinical, Bio & Regulated AI","full_name":"JF10 · Clinical, Bio & Regulated AI","om_count":19,"om_share":1.4,"f1_count":4,"f1_share":0.3,"share_delta_pp":1.1,"om_sal_n":11,"om_median_usd":204750,"f1_sal_n":0,"f1_median_usd":null,"pay_gap_usd":null,"pay_gap_pct":null},{"code":"JF11","name":"Forward-Deployed & AI Solutions/GTM","full_name":"JF11 · Forward-Deployed & AI Solutions/GTM","om_count":150,"om_share":11.0,"f1_count":49,"f1_share":4.1,"share_delta_pp":6.9,"om_sal_n":50,"om_median_usd":199800,"f1_sal_n":13,"f1_median_usd":172825,"pay_gap_usd":26975,"pay_gap_pct":15.6},{"code":"JF12","name":"AI Product, Design & Governance Ops","full_name":"JF12 · AI Product, Design & Governance Ops","om_count":52,"om_share":3.8,"f1_count":30,"f1_share":2.5,"share_delta_pp":1.3,"om_sal_n":15,"om_median_usd":199800,"f1_sal_n":12,"f1_median_usd":170625,"pay_gap_usd":29175,"pay_gap_pct":17.1}],"work_modes":[{"mode":"Remote","om_count":261,"f1_count":28,"om_all_pct":19.2,"f1_all_pct":2.3,"all_delta_pp":16.9,"om_spec_pct":34.4,"f1_spec_pct":30.8,"spec_delta_pp":3.6},{"mode":"Hybrid","om_count":62,"f1_count":55,"om_all_pct":4.6,"f1_all_pct":4.6,"all_delta_pp":0.0,"om_spec_pct":8.2,"f1_spec_pct":60.4,"spec_delta_pp":-52.2},{"mode":"Onsite","om_count":436,"f1_count":8,"om_all_pct":32.0,"f1_all_pct":0.7,"all_delta_pp":31.3,"om_spec_pct":57.4,"f1_spec_pct":8.8,"spec_delta_pp":48.6},{"mode":"Unspecified","om_count":603,"f1_count":1112,"om_all_pct":44.3,"f1_all_pct":92.4,"all_delta_pp":-48.1,"om_spec_pct":null,"f1_spec_pct":null,"spec_delta_pp":null}],"seniority":[{"tier":"Intern / Entry","om_count":24,"om_pct":1.8,"f1_count":47,"f1_pct":3.9,"delta_pp":-2.1},{"tier":"Mid / IC","om_count":585,"om_pct":43.0,"f1_count":374,"f1_pct":31.1,"delta_pp":11.9},{"tier":"Senior","om_count":360,"om_pct":26.4,"f1_count":282,"f1_pct":23.4,"delta_pp":3.0},{"tier":"Staff / Principal / Lead","om_count":328,"om_pct":24.1,"f1_count":399,"f1_pct":33.2,"delta_pp":-9.1},{"tier":"Exec / VP / Director","om_count":65,"om_pct":4.8,"f1_count":101,"f1_pct":8.4,"delta_pp":-3.6}],"cloud_stack":[{"label":"AWS / Bedrock","om_count":372,"om_pct":27.5,"f1_count":390,"f1_pct":37.4,"delta_pp":-9.9,"combined_count":762,"om_tracked":true,"f1_tracked":true,"note":""},{"label":"RAG / Vector Search","om_count":310,"om_pct":22.9,"f1_count":387,"f1_pct":37.1,"delta_pp":-14.2,"combined_count":697,"om_tracked":true,"f1_tracked":true,"note":""},{"label":"Azure / Azure OpenAI","om_count":242,"om_pct":17.9,"f1_count":341,"f1_pct":32.7,"delta_pp":-14.8,"combined_count":583,"om_tracked":true,"f1_tracked":true,"note":""},{"label":"PyTorch","om_count":343,"om_pct":25.3,"f1_count":259,"f1_pct":24.8,"delta_pp":0.5,"combined_count":602,"om_tracked":true,"f1_tracked":true,"note":""},{"label":"GCP / Vertex AI","om_count":265,"om_pct":19.6,"f1_count":293,"f1_pct":28.1,"delta_pp":-8.5,"combined_count":558,"om_tracked":true,"f1_tracked":true,"note":""},{"label":"LangChain / LangGraph / MCP","om_count":232,"om_pct":17.1,"f1_count":292,"f1_pct":28.0,"delta_pp":-10.9,"combined_count":524,"om_tracked":true,"f1_tracked":true,"note":""},{"label":"Kubernetes / Docker","om_count":267,"om_pct":19.7,"f1_count":216,"f1_pct":20.7,"delta_pp":-1.0,"combined_count":483,"om_tracked":true,"f1_tracked":true,"note":""},{"label":"TensorFlow / JAX","om_count":218,"om_pct":16.1,"f1_count":196,"f1_pct":18.8,"delta_pp":-2.7,"combined_count":414,"om_tracked":true,"f1_tracked":true,"note":""},{"label":"Databricks","om_count":141,"om_pct":10.4,"f1_count":188,"f1_pct":18.0,"delta_pp":-7.6,"combined_count":329,"om_tracked":true,"f1_tracked":true,"note":""},{"label":"Anthropic / Claude","om_count":206,"om_pct":15.2,"f1_count":109,"f1_pct":10.5,"delta_pp":4.7,"combined_count":315,"om_tracked":true,"f1_tracked":true,"note":""},{"label":"OpenAI / GPT","om_count":147,"om_pct":10.8,"f1_count":110,"f1_pct":10.5,"delta_pp":0.3,"combined_count":257,"om_tracked":true,"f1_tracked":true,"note":""},{"label":"Hugging Face","om_count":123,"om_pct":9.1,"f1_count":108,"f1_pct":10.4,"delta_pp":-1.3,"combined_count":231,"om_tracked":true,"f1_tracked":true,"note":""},{"label":"Fine-Tuning / LoRA / RLHF","om_count":116,"om_pct":8.6,"f1_count":50,"f1_pct":4.8,"delta_pp":3.8,"combined_count":166,"om_tracked":true,"f1_tracked":true,"note":""},{"label":"CUDA / Triton Kernels","om_count":96,"om_pct":7.1,"f1_count":42,"f1_pct":4.0,"delta_pp":3.1,"combined_count":138,"om_tracked":true,"f1_tracked":true,"note":""},{"label":"vLLM / SGLang / TensorRT","om_count":81,"om_pct":6.0,"f1_count":51,"f1_pct":4.9,"delta_pp":1.1,"combined_count":132,"om_tracked":true,"f1_tracked":true,"note":""},{"label":"Snowflake","om_count":70,"om_pct":5.2,"f1_count":60,"f1_pct":5.8,"delta_pp":-0.6,"combined_count":130,"om_tracked":true,"f1_tracked":true,"note":""}],"legacy_erp":[{"label":"Kafka / Spark / Airflow (+ dbt)","om_count":123,"om_pct":9.1,"f1_count":105,"f1_pct":10.1,"delta_pp":-1.0,"combined_count":228,"om_tracked":true,"f1_tracked":true,"note":"Open-Market dictionary also includes dbt."},{"label":"SharePoint / M365","om_count":33,"om_pct":2.4,"f1_count":61,"f1_pct":5.8,"delta_pp":-3.4,"combined_count":94,"om_tracked":true,"f1_tracked":true,"note":""},{"label":"Epic / HL7 / FHIR","om_count":41,"om_pct":3.0,"f1_count":29,"f1_pct":2.8,"delta_pp":0.2,"combined_count":70,"om_tracked":true,"f1_tracked":true,"note":""},{"label":"Salesforce CRM","om_count":27,"om_pct":2.0,"f1_count":28,"f1_pct":2.7,"delta_pp":-0.7,"combined_count":55,"om_tracked":true,"f1_tracked":true,"note":"Open-Market dictionary also includes HubSpot CRM."},{"label":"SAP / S4HANA","om_count":25,"om_pct":1.8,"f1_count":27,"f1_pct":2.6,"delta_pp":-0.8,"combined_count":52,"om_tracked":true,"f1_tracked":true,"note":""},{"label":"ServiceNow","om_count":18,"om_pct":1.3,"f1_count":16,"f1_pct":1.5,"delta_pp":-0.2,"combined_count":34,"om_tracked":true,"f1_tracked":true,"note":""},{"label":"Oracle ERP / DB","om_count":5,"om_pct":0.4,"f1_count":6,"f1_pct":0.6,"delta_pp":-0.2,"combined_count":11,"om_tracked":true,"f1_tracked":true,"note":""},{"label":"SCADA / PLC / OT","om_count":0,"om_pct":0.0,"f1_count":11,"f1_pct":1.1,"delta_pp":-1.1,"combined_count":11,"om_tracked":false,"f1_tracked":true,"note":"Tracked in F1000 industrial/energy taxonomy only."},{"label":"Mainframe / COBOL","om_count":0,"om_pct":0.0,"f1_count":2,"f1_pct":0.2,"delta_pp":-0.2,"combined_count":2,"om_tracked":false,"f1_tracked":true,"note":"Tracked in F1000 legacy banking taxonomy only."}],"compliance":[{"label":"GDPR / CCPA / Privacy","om_count":92,"om_pct":6.8,"f1_count":106,"f1_pct":10.2,"delta_pp":-3.4,"combined_count":198,"om_tracked":true,"f1_tracked":true,"note":""},{"label":"EU AI Act / NIST AI RMF","om_count":54,"om_pct":4.0,"f1_count":32,"f1_pct":3.1,"delta_pp":0.9,"combined_count":86,"om_tracked":true,"f1_tracked":true,"note":"F1000 tracks NIST AI RMF and EU AI Act separately; summed count is upper bound."},{"label":"FedRAMP / Clearance / CMMC","om_count":27,"om_pct":2.0,"f1_count":44,"f1_pct":4.2,"delta_pp":-2.2,"combined_count":71,"om_tracked":true,"f1_tracked":true,"note":""},{"label":"SR 11-7 / Model Risk / PCI-DSS / SOX","om_count":29,"om_pct":2.1,"f1_count":37,"f1_pct":3.5,"delta_pp":-1.4,"combined_count":66,"om_tracked":true,"f1_tracked":true,"note":"F1000 tracks SR 11-7 and PCI-DSS/SOX separately; summed count is upper bound."},{"label":"HIPAA / PHI","om_count":40,"om_pct":3.0,"f1_count":15,"f1_pct":1.4,"delta_pp":1.6,"combined_count":55,"om_tracked":true,"f1_tracked":true,"note":""},{"label":"SOC 2 / ISO 27001 / ISO 42001","om_count":27,"om_pct":2.0,"f1_count":15,"f1_pct":1.4,"delta_pp":0.6,"combined_count":42,"om_tracked":true,"f1_tracked":true,"note":"Open-Market dictionary also includes ISO 42001."},{"label":"FDA / 21 CFR / GxP","om_count":16,"om_pct":1.2,"f1_count":20,"f1_pct":1.9,"delta_pp":-0.7,"combined_count":36,"om_tracked":true,"f1_tracked":true,"note":""}],"f1_ats_providers":{"linkedin_scrapecreators":913,"oracle_orc":32,"smartrecruiters":26,"workday":21,"greenhouse":8}}</script>
+<script>
+(function () {
+  "use strict";
+  const rawEl = document.getElementById("crossCensusData");
+  if (!rawEl) return;
+  const DATA = JSON.parse(rawEl.textContent || "{}");
+
+  function esc(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function fmtUsd(val) {
+    if (val === null || val === undefined) return "—";
+    return "$" + Math.round(val).toLocaleString("en-US");
+  }
+
+  function fmtSignedUsd(val) {
+    if (val === null || val === undefined) return "—";
+    const n = Math.round(val);
+    const sign = n > 0 ? "+" : n < 0 ? "-" : "";
+    return sign + "$" + Math.abs(n).toLocaleString("en-US");
+  }
+
+  function fmtSignedPp(val) {
+    if (val === null || val === undefined) return "—";
+    const sign = val > 0 ? "+" : "";
+    return sign + Number(val).toFixed(1) + " pp";
+  }
+
+  function deltaClass(val) {
+    if (val === null || val === undefined || val === 0) return "delta-flat";
+    return val > 0 ? "delta-om" : "delta-f1";
+  }
+
+  // 1. Section tabs
+  const secBtns = Array.from(document.querySelectorAll("[data-section]"));
+  const secPanels = Array.from(document.querySelectorAll("[data-sec]"));
+  secBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const target = btn.getAttribute("data-section");
+      secBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+      secPanels.forEach(function (p) {
+        const show = target === "all" || p.getAttribute("data-sec") === target;
+        p.classList.toggle("hidden", !show);
+      });
+    });
+  });
+
+  // 2. Job Family Table
+  const familyTbody = document.getElementById("familyTbody");
+  const familySearch = document.getElementById("familySearch");
+  const familySort = document.getElementById("familySort");
+
+  function renderFamilies() {
+    const q = (familySearch.value || "").trim().toLowerCase();
+    const mode = familySort.value;
+    let rows = (DATA.families || []).slice();
+    if (q) {
+      rows = rows.filter(function (r) {
+        return (r.full_name || "").toLowerCase().indexOf(q) !== -1;
+      });
+    }
+    rows.sort(function (a, b) {
+      if (mode === "pay_gap") {
+        return (b.pay_gap_usd === null ? -999999 : b.pay_gap_usd) - (a.pay_gap_usd === null ? -999999 : a.pay_gap_usd);
+      }
+      if (mode === "om_share") return b.om_share - a.om_share;
+      if (mode === "f1_share") return b.f1_share - a.f1_share;
+      if (mode === "share_delta") return Math.abs(b.share_delta_pp) - Math.abs(a.share_delta_pp);
+      return a.code.localeCompare(b.code);
+    });
+
+    const maxShare = Math.max(
+      1,
+      ...rows.map(function (r) { return Math.max(r.om_share, r.f1_share); })
+    );
+
+    familyTbody.innerHTML = rows.map(function (r) {
+      const omW = (r.om_share / maxShare) * 100;
+      const f1W = (r.f1_share / maxShare) * 100;
+      const omMed = r.om_median_usd !== null ? fmtUsd(r.om_median_usd) + " (n=" + r.om_sal_n + ")" : "—";
+      const f1Med = r.f1_median_usd !== null ? fmtUsd(r.f1_median_usd) + " (n=" + r.f1_sal_n + ")" : "—";
+      const payGap = r.pay_gap_usd !== null
+        ? '<span class="delta-chip ' + deltaClass(r.pay_gap_usd) + '">' + esc(fmtSignedUsd(r.pay_gap_usd)) + "</span>"
+        : '<span class="delta-chip delta-flat">—</span>';
+      return (
+        "<tr>" +
+        '<td><code>' + esc(r.code) + "</code></td>" +
+        "<td><strong>" + esc(r.name) + "</strong></td>" +
+        '<td><div class="inline-bars">' +
+          '<div class="track-line" title="Open-Market ' + r.om_share + '%"><div class="bar-om" style="width:' + omW.toFixed(1) + '%"></div></div>' +
+          '<div class="track-line" title="F1000 ' + r.f1_share + '%"><div class="bar-f1" style="width:' + f1W.toFixed(1) + '%"></div></div>' +
+        "</div></td>" +
+        '<td class="num">' + r.om_count.toLocaleString("en-US") + " (" + r.om_share.toFixed(1) + "%)</td>" +
+        '<td class="num">' + r.f1_count.toLocaleString("en-US") + " (" + r.f1_share.toFixed(1) + "%)</td>" +
+        '<td class="num"><span class="delta-chip ' + deltaClass(r.share_delta_pp) + '">' + esc(fmtSignedPp(r.share_delta_pp)) + "</span></td>" +
+        '<td class="num">' + esc(omMed) + "</td>" +
+        '<td class="num">' + esc(f1Med) + "</td>" +
+        '<td class="num">' + payGap + "</td>" +
+        "</tr>"
+      );
+    }).join("");
+  }
+
+  familySearch.addEventListener("input", renderFamilies);
+  familySort.addEventListener("change", renderFamilies);
+  renderFamilies();
+
+  // 3. Work Mode Split
+  const wmList = document.getElementById("workModeList");
+  const wmBtns = Array.from(document.querySelectorAll("[data-wm-mode]"));
+  let wmMode = "specified";
+
+  function renderWorkModes() {
+    const rows = (DATA.work_modes || []).filter(function (r) {
+      return wmMode === "all" || r.mode !== "Unspecified";
+    });
+    wmList.innerHTML = rows.map(function (r) {
+      const omPct = wmMode === "all" ? r.om_all_pct : r.om_spec_pct;
+      const f1Pct = wmMode === "all" ? r.f1_all_pct : r.f1_spec_pct;
+      const delta = wmMode === "all" ? r.all_delta_pp : r.spec_delta_pp;
+      return (
+        '<div class="dual-row">' +
+          '<div class="dual-head">' +
+            '<span class="dual-label">' + esc(r.mode) + "</span>" +
+            '<span class="dual-meta">' +
+              '<span class="tag-om">OM ' + omPct.toFixed(1) + "% (" + r.om_count.toLocaleString("en-US") + ")</span>" +
+              '<span class="tag-f1">F1000 ' + f1Pct.toFixed(1) + "% (" + r.f1_count.toLocaleString("en-US") + ")</span>" +
+              '<span class="delta-chip ' + deltaClass(delta) + '">' + esc(fmtSignedPp(delta)) + "</span>" +
+            "</span>" +
+          "</div>" +
+          '<div class="dual-tracks">' +
+            '<div class="track-line"><div class="bar-om" style="width:' + Math.min(100, omPct).toFixed(1) + '%"></div></div>' +
+            '<div class="track-line"><div class="bar-f1" style="width:' + Math.min(100, f1Pct).toFixed(1) + '%"></div></div>' +
+          "</div>" +
+        "</div>"
+      );
+    }).join("");
+  }
+
+  wmBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      wmMode = btn.getAttribute("data-wm-mode") || "specified";
+      wmBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+      renderWorkModes();
+    });
+  });
+  renderWorkModes();
+
+  // 4. Stack / Legacy ERP / Compliance Divergence
+  const stackList = document.getElementById("stackList");
+  const stackBtns = Array.from(document.querySelectorAll("[data-stack-tab]"));
+  const stackSort = document.getElementById("stackSort");
+  let activeStackTab = "cloud_stack";
+
+  function renderStacks() {
+    const rows = (DATA[activeStackTab] || []).slice();
+    const sortKey = stackSort.value;
+    rows.sort(function (a, b) {
+      if (sortKey === "delta_asc") return a.delta_pp - b.delta_pp;
+      if (sortKey === "combined") return b.combined_count - a.combined_count;
+      return b.delta_pp - a.delta_pp;
+    });
+    const maxPct = Math.max(
+      1,
+      ...rows.map(function (r) { return Math.max(r.om_pct, r.f1_pct); })
+    );
+    stackList.innerHTML = rows.map(function (r) {
+      const omW = (r.om_pct / maxPct) * 100;
+      const f1W = (r.f1_pct / maxPct) * 100;
+      const omText = r.om_tracked ? ("OM " + r.om_pct.toFixed(1) + "% (" + r.om_count.toLocaleString("en-US") + ")") : "OM not tracked";
+      const f1Text = r.f1_tracked ? ("F1000 " + r.f1_pct.toFixed(1) + "% (" + r.f1_count.toLocaleString("en-US") + ")") : "F1000 not tracked";
+      const deltaBadge = (r.om_tracked && r.f1_tracked)
+        ? '<span class="delta-chip ' + deltaClass(r.delta_pp) + '">' + esc(fmtSignedPp(r.delta_pp)) + "</span>"
+        : '<span class="delta-chip delta-flat">1-sided</span>';
+      const noteHtml = r.note ? '<div class="dual-note">' + esc(r.note) + "</div>" : "";
+      return (
+        '<div class="dual-row">' +
+          '<div class="dual-head">' +
+            '<span class="dual-label">' + esc(r.label) + "</span>" +
+            '<span class="dual-meta">' +
+              '<span class="tag-om">' + esc(omText) + "</span>" +
+              '<span class="tag-f1">' + esc(f1Text) + "</span>" +
+              deltaBadge +
+            "</span>" +
+          "</div>" +
+          '<div class="dual-tracks">' +
+            '<div class="track-line"><div class="bar-om" style="width:' + omW.toFixed(1) + '%"></div></div>' +
+            '<div class="track-line"><div class="bar-f1" style="width:' + f1W.toFixed(1) + '%"></div></div>' +
+          "</div>" +
+          noteHtml +
+        "</div>"
+      );
+    }).join("");
+  }
+
+  stackBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      activeStackTab = btn.getAttribute("data-stack-tab") || "cloud_stack";
+      stackBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+      renderStacks();
+    });
+  });
+  stackSort.addEventListener("change", renderStacks);
+  renderStacks();
+})();
+</script>
+</body>
+</html>

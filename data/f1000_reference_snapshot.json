@@ -1,0 +1,243 @@
+{
+  "schema": "fortune1000.analytics.v1",
+  "generated_at_utc": "2027-01-02T02:48:31.024198+00:00",
+  "source_note": "Snapshot of fortune-1000-ai-jobs/data/fortune1000_analytics.json for self-contained CI builds.",
+  "coverage": {
+    "total_companies_audited": 1000,
+    "companies_with_verified_public_ats": 1000,
+    "companies_with_ai_postings": 236,
+    "companies_zero_ai_roles": 764,
+    "companies_workday_maintenance": 0,
+    "companies_blocked_antibot": 0,
+    "companies_unsupported_ats": 0,
+    "companies_no_public_ats_found": 0,
+    "companies_http_error": 0,
+    "total_ai_postings": 1203,
+    "postings_with_full_jd": 1043
+  },
+  "by_ats_provider": {
+    "linkedin_scrapecreators": 913,
+    "oracle_orc": 32,
+    "smartrecruiters": 26,
+    "workday": 21,
+    "greenhouse": 8
+  },
+  "by_job_family": {
+    "JF03 · Applied AI, RAG & Data Science": 732,
+    "JF04 · Agents & Autonomous Coding": 163,
+    "JF05 · Inference, Serving & AI Platform": 77,
+    "JF01 · Frontier Research & Pre-Training": 72,
+    "JF11 · Forward-Deployed & AI Solutions/GTM": 49,
+    "JF12 · AI Product, Design & Governance Ops": 30,
+    "JF09 · Security, Safety & Model Risk": 30,
+    "JF08 · Robotics & Physical AI": 24,
+    "JF02 · Post-Training, RL & Alignment": 12,
+    "JF06 · GPU Kernels, Compilers & Training Infra": 6,
+    "JF10 · Clinical, Bio & Regulated AI": 4,
+    "JF07 · AI Hardware & Custom Silicon": 4
+  },
+  "by_seniority": {
+    "Staff / Principal / Lead": 399,
+    "Mid / IC": 374,
+    "Senior": 282,
+    "Exec / VP / Director": 101,
+    "Intern / Entry": 47
+  },
+  "by_work_mode": {
+    "Unspecified": 1112,
+    "Hybrid": 55,
+    "Remote": 28,
+    "Onsite": 8
+  },
+  "cloud_ai_stack_mentions": {
+    "AWS / Bedrock": 390,
+    "RAG / Vector Search": 387,
+    "Azure / Azure OpenAI": 341,
+    "GCP / Vertex AI": 293,
+    "LangChain / LangGraph / MCP": 292,
+    "PyTorch": 259,
+    "Kubernetes / Docker": 216,
+    "TensorFlow / JAX": 196,
+    "Databricks": 188,
+    "OpenAI / GPT": 110,
+    "Anthropic / Claude": 109,
+    "Hugging Face": 108,
+    "Snowflake": 60,
+    "vLLM / SGLang / TensorRT": 51,
+    "Fine-Tuning / LoRA / RLHF": 50,
+    "CUDA / Triton Kernels": 42
+  },
+  "legacy_enterprise_mentions": {
+    "Kafka / Spark / Airflow": 105,
+    "SharePoint / M365": 61,
+    "Epic / HL7 / FHIR": 29,
+    "Salesforce": 28,
+    "SAP / S4HANA": 27,
+    "ServiceNow": 16,
+    "SCADA / PLC / OT": 11,
+    "Oracle ERP / DB": 6,
+    "Mainframe / COBOL": 2
+  },
+  "compliance_mandate_mentions": {
+    "GDPR / CCPA / Privacy": 106,
+    "FedRAMP / Clearance / CMMC": 44,
+    "SR 11-7 / Model Risk": 34,
+    "NIST AI RMF": 22,
+    "FDA / 21 CFR Part 11 / GxP": 20,
+    "HIPAA / PHI": 15,
+    "SOC 2 / ISO 27001": 15,
+    "EU AI Act": 10,
+    "PCI-DSS / SOX": 3
+  },
+  "salary_summary": {
+    "postings_with_salary": 307,
+    "median_midpoint_usd": 173200,
+    "p25_midpoint_usd": 140000,
+    "p75_midpoint_usd": 209167,
+    "by_job_family_median_usd": {
+      "JF03 · Applied AI, RAG & Data Science": {
+        "count": 182,
+        "median_usd": 174300
+      },
+      "JF04 · Agents & Autonomous Coding": {
+        "count": 41,
+        "median_usd": 148500
+      },
+      "JF05 · Inference, Serving & AI Platform": {
+        "count": 23,
+        "median_usd": 190000
+      },
+      "JF01 · Frontier Research & Pre-Training": {
+        "count": 21,
+        "median_usd": 183300
+      },
+      "JF11 · Forward-Deployed & AI Solutions/GTM": {
+        "count": 13,
+        "median_usd": 172825
+      },
+      "JF12 · AI Product, Design & Governance Ops": {
+        "count": 12,
+        "median_usd": 170625
+      },
+      "JF09 · Security, Safety & Model Risk": {
+        "count": 6,
+        "median_usd": 154600
+      },
+      "JF08 · Robotics & Physical AI": {
+        "count": 4,
+        "median_usd": 206719
+      },
+      "JF02 · Post-Training, RL & Alignment": {
+        "count": 4,
+        "median_usd": 155329
+      }
+    }
+  },
+  "top_hiring_companies": [
+    {
+      "rank": 475,
+      "company": "Booz Allen Hamilton Holding",
+      "sector": "Technology",
+      "ats_provider": "workday",
+      "ai_postings": 57
+    },
+    {
+      "rank": 553,
+      "company": "Nvidia",
+      "sector": "Technology",
+      "ats_provider": "workday",
+      "ai_postings": 55
+    },
+    {
+      "rank": 19,
+      "company": "HP",
+      "sector": "Technology",
+      "ats_provider": "workday",
+      "ai_postings": 20
+    },
+    {
+      "rank": 605,
+      "company": "Adobe Systems",
+      "sector": "Technology",
+      "ats_provider": "workday",
+      "ai_postings": 20
+    },
+    {
+      "rank": 11,
+      "company": "McKesson",
+      "sector": "Wholesalers",
+      "ats_provider": "workday",
+      "ai_postings": 17
+    },
+    {
+      "rank": 126,
+      "company": "Capital One Financial",
+      "sector": "Financials",
+      "ats_provider": "workday",
+      "ai_postings": 17
+    },
+    {
+      "rank": 278,
+      "company": "State Street Corp.",
+      "sector": "Financials",
+      "ats_provider": "workday",
+      "ai_postings": 17
+    },
+    {
+      "rank": 308,
+      "company": "MasterCard",
+      "sector": "Business Services",
+      "ats_provider": "workday",
+      "ai_postings": 16
+    },
+    {
+      "rank": 745,
+      "company": "Varian Medical Systems",
+      "sector": "Health Care",
+      "ats_provider": "workday",
+      "ai_postings": 14
+    },
+    {
+      "rank": 215,
+      "company": "Chubb",
+      "sector": "Financials",
+      "ats_provider": "oracle_orc",
+      "ai_postings": 13
+    },
+    {
+      "rank": 190,
+      "company": "Micron Technology",
+      "sector": "Technology",
+      "ats_provider": "workday",
+      "ai_postings": 12
+    },
+    {
+      "rank": 796,
+      "company": "Pall",
+      "sector": "Industrials",
+      "ats_provider": "workday",
+      "ai_postings": 12
+    },
+    {
+      "rank": 52,
+      "company": "Intel",
+      "sector": "Technology",
+      "ats_provider": "workday",
+      "ai_postings": 11
+    },
+    {
+      "rank": 74,
+      "company": "Honeywell International",
+      "sector": "Industrials",
+      "ats_provider": "oracle_orc",
+      "ai_postings": 11
+    },
+    {
+      "rank": 89,
+      "company": "Allstate",
+      "sector": "Financials",
+      "ats_provider": "workday",
+      "ai_postings": 11
+    }
+  ]
+}

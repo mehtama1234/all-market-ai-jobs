@@ -2150,6 +2150,7 @@ footer.site-foot {
       <a href="interviews.html">12-Track Interview Simulator</a>
       <a href="trends.html">Market Trends</a>
       <a href="open-data.html">Open Data</a>
+      <a href="cross-census.html">Cross-Census</a>
       <a href="digest.html">Market Pulse Digest</a>
       <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle color theme">Theme: Light</button>
     </nav>
@@ -4597,6 +4598,12 @@ def render_open_data_bar(manifest_path: Path = MANIFEST_PATH) -> str:
         '<span class="dl-info">'
         '<span class="dl-name">Open-Data &amp; Reproducibility Hub</span>'
         '<span class="dl-meta">Checksums, schema reference &amp; verification snippets</span>'
+        "</span></a>"
+        '<a class="dl-card" href="cross-census.html">'
+        '<span class="dl-badge">COMPARE</span>'
+        '<span class="dl-info">'
+        '<span class="dl-name">F1000 vs. Open-Market Cross-Census</span>'
+        '<span class="dl-meta">Side-by-side pay gap, JF01-JF12, stack &amp; compliance</span>'
         "</span></a>"
         "</div>"
         "</aside>"
