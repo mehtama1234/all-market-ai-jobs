@@ -2148,6 +2148,7 @@ footer.site-foot {
       <a href="skills.html">Skills Matrix</a>
       <a href="comp-benchmark.html">Comp Benchmark</a>
       <a href="interviews.html">12-Track Interview Simulator</a>
+      <a href="trends.html">Market Trends</a>
       <a href="digest.html">Market Pulse Digest</a>
       <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle color theme">Theme: Light</button>
     </nav>
@@ -4583,6 +4584,12 @@ def render_open_data_bar(manifest_path: Path = MANIFEST_PATH) -> str:
         '<span class="dl-info">'
         '<span class="dl-name">Profile-to-Live-Job Matcher</span>'
         '<span class="dl-meta">Top-30 live role ranking &amp; outreach pitch</span>'
+        "</span></a>"
+        '<a class="dl-card" href="trends.html">'
+        '<span class="dl-badge">TRENDS</span>'
+        '<span class="dl-info">'
+        '<span class="dl-name">Longitudinal Market Trends</span>'
+        '<span class="dl-meta">5-snapshot velocity &amp; niche-track expansion</span>'
         "</span></a>"
         "</div>"
         "</aside>"

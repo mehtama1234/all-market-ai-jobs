@@ -16,6 +16,7 @@ NEW_PAGES = (
     "comp-benchmark.html",
     "skills.html",
     "matcher.html",
+    "trends.html",
 )
 
 BANNED_CLICHES = (

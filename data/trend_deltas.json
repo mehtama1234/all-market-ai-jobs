@@ -122,27 +122,27 @@
       "date": "2027-01-02",
       "postings": 1362,
       "unique_companies": 873,
-      "median_usd": 201943,
+      "median_usd": 200000,
       "top_stacks": [
         {
           "stack": "Python",
-          "count": 611
+          "count": 862
         },
         {
           "stack": "AWS / Bedrock",
-          "count": 245
+          "count": 372
         },
         {
           "stack": "PyTorch",
-          "count": 197
-        },
-        {
-          "stack": "Kubernetes / Docker",
-          "count": 193
+          "count": 343
         },
         {
           "stack": "RAG / Vector Search",
-          "count": 175
+          "count": 310
+        },
+        {
+          "stack": "Kubernetes / Docker",
+          "count": 267
         }
       ]
     }
@@ -152,93 +152,100 @@
     "postings_delta_pct": 45.2,
     "companies_delta": 213,
     "companies_delta_pct": 32.27,
-    "median_usd_delta": 11943,
+    "median_usd_delta": 10000,
     "fastest_rising_stacks": [
       {
         "name": "Python",
         "previous": 288,
-        "current": 611,
-        "delta": 323,
-        "delta_pct": 112.15
+        "current": 862,
+        "delta": 574,
+        "delta_pct": 199.31
       },
       {
         "name": "PyTorch",
         "previous": 65,
-        "current": 197,
-        "delta": 132,
-        "delta_pct": 203.08
+        "current": 343,
+        "delta": 278,
+        "delta_pct": 427.69
       },
       {
         "name": "AWS / Bedrock",
         "previous": 141,
-        "current": 245,
-        "delta": 104,
-        "delta_pct": 73.76
-      },
-      {
-        "name": "Kubernetes / Docker",
-        "previous": 108,
-        "current": 193,
-        "delta": 85,
-        "delta_pct": 78.7
+        "current": 372,
+        "delta": 231,
+        "delta_pct": 163.83
       },
       {
         "name": "RAG / Vector Search",
         "previous": 95,
-        "current": 175,
-        "delta": 80,
-        "delta_pct": 84.21
+        "current": 310,
+        "delta": 215,
+        "delta_pct": 226.32
       },
       {
         "name": "TensorFlow / JAX",
         "previous": 43,
-        "current": 121,
-        "delta": 78,
-        "delta_pct": 181.4
+        "current": 218,
+        "delta": 175,
+        "delta_pct": 406.98
+      },
+      {
+        "name": "Azure / Azure OpenAI",
+        "previous": 77,
+        "current": 242,
+        "delta": 165,
+        "delta_pct": 214.29
+      },
+      {
+        "name": "Kubernetes / Docker",
+        "previous": 108,
+        "current": 267,
+        "delta": 159,
+        "delta_pct": 147.22
       },
       {
         "name": "GCP / Vertex AI",
         "previous": 106,
-        "current": 172,
-        "delta": 66,
-        "delta_pct": 62.26
-      },
-      {
-        "name": "LangChain / LangGraph / MCP",
-        "previous": 85,
-        "current": 148,
-        "delta": 63,
-        "delta_pct": 74.12
+        "current": 265,
+        "delta": 159,
+        "delta_pct": 150.0
       }
     ],
     "fastest_rising_families": [
       {
         "name": "JF03 · Applied AI, RAG & Data Science",
         "previous": 427,
-        "current": 576,
-        "delta": 149,
-        "delta_pct": 34.89
+        "current": 532,
+        "delta": 105,
+        "delta_pct": 24.59
       },
       {
         "name": "JF08 · Robotics & Physical AI",
         "previous": 70,
-        "current": 129,
-        "delta": 59,
-        "delta_pct": 84.29
+        "current": 132,
+        "delta": 62,
+        "delta_pct": 88.57
       },
       {
         "name": "JF04 · Agents & Autonomous Coding",
         "previous": 104,
-        "current": 153,
-        "delta": 49,
-        "delta_pct": 47.12
+        "current": 159,
+        "delta": 55,
+        "delta_pct": 52.88
+      },
+      {
+        "name": "JF05 · Inference, Serving & AI Platform",
+        "previous": 35,
+        "current": 70,
+        "delta": 35,
+        "delta_pct": 100.0
       },
       {
         "name": "JF11 · Forward-Deployed & AI Solutions/GTM",
         "previous": 118,
-        "current": 149,
-        "delta": 31,
-        "delta_pct": 26.27
+        "current": 150,
+        "delta": 32,
+        "delta_pct": 27.12
       },
       {
         "name": "JF01 · Frontier Research & Pre-Training",
@@ -248,25 +255,18 @@
         "delta_pct": 93.94
       },
       {
-        "name": "JF05 · Inference, Serving & AI Platform",
-        "previous": 35,
-        "current": 60,
-        "delta": 25,
-        "delta_pct": 71.43
+        "name": "JF09 · Security, Safety & Model Risk",
+        "previous": 70,
+        "current": 100,
+        "delta": 30,
+        "delta_pct": 42.86
       },
       {
         "name": "JF06 · GPU Kernels, Compilers & Training Infra",
         "previous": 10,
-        "current": 35,
-        "delta": 25,
-        "delta_pct": 250.0
-      },
-      {
-        "name": "JF09 · Security, Safety & Model Risk",
-        "previous": 70,
-        "current": 89,
-        "delta": 19,
-        "delta_pct": 27.14
+        "current": 36,
+        "delta": 26,
+        "delta_pct": 260.0
       }
     ],
     "new_top_companies": [
