@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Desk &middot; 12-Track 5-Round AI Interview Simulator</title>
+<meta name="description" content="Zero-CDN Signal Desk interactive 12-Track 5-Round AI Interview Simulator calibrated against 1,362 live AI job postings (JF01-JF12).">
+<style>
+:root {
+  --paper: #f3ede2;
+  --card: #faf6ee;
+  --card-alt: #ede4d5;
+  --ink: #1f1b18;
+  --ink-muted: #574e46;
+  --ink-faint: #786d63;
+  --rule: #d8cebe;
+  --rule-strong: #b9ab96;
+  --rust: #9a4a22;
+  --rust-dark: #783717;
+  --rust-soft: #f2e1d5;
+  --rust-border: #d4a48a;
+  --shadow: 0 1px 2px rgba(31, 27, 24, 0.06), 0 8px 22px rgba(31, 27, 24, 0.05);
+  --radius: 8px;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--rust);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  color: var(--rust-dark);
+}
+
+.wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Sticky Navigation Bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(243, 237, 226, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 58px;
+  padding: 8px 0;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  background: var(--ink);
+  color: var(--card);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  border-left: 1px solid var(--rule-strong);
+  padding-left: 10px;
+}
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+
+.nav-link:hover {
+  border-color: var(--rust);
+  color: var(--rust);
+  text-decoration: none;
+}
+
+.nav-link.primary {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: var(--card);
+}
+
+.nav-link.primary:hover {
+  background: var(--rust-dark);
+  border-color: var(--rust-dark);
+  color: var(--card);
+}
+
+/* Editorial Masthead */
+.masthead {
+  padding: 28px 0 20px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--rust);
+  margin-bottom: 6px;
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(25px, 3.6vw, 38px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.deck {
+  margin: 0 0 14px;
+  max-width: 78ch;
+  color: var(--ink-muted);
+  font-size: 15px;
+}
+
+.meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.meta-pill {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 4px 11px;
+}
+
+.meta-pill strong {
+  color: var(--ink);
+}
+
+/* Section Headings */
+.section-block {
+  margin-top: 22px;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.section-sub {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+/* 12-Track Selector Grid */
+.track-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 980px) {
+  .track-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .track-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 460px) {
+  .track-grid { grid-template-columns: 1fr; }
+}
+
+.track-btn {
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--rule-strong);
+  border-radius: var(--radius);
+  padding: 11px 12px;
+  cursor: pointer;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  transition: border-color 0.12s ease, background-color 0.12s ease, transform 0.1s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.track-btn:hover {
+  border-color: var(--rust);
+  border-left-color: var(--rust);
+  background: #fdfaf4;
+}
+
+.track-btn.active {
+  background: var(--card);
+  border-color: var(--ink);
+  border-left: 4px solid var(--rust);
+  box-shadow: var(--shadow);
+}
+
+.track-btn-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.track-id {
+  font-weight: 700;
+  color: var(--rust);
+  letter-spacing: 0.04em;
+}
+
+.track-btn.active .track-id {
+  background: var(--rust);
+  color: var(--card);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.track-count {
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.track-name {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.track-progress-mini {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-faint);
+  margin-top: auto;
+}
+
+.track-progress-mini.has-checks {
+  color: var(--rust);
+  font-weight: 700;
+}
+
+/* Active Track Dossier */
+.dossier {
+  margin-top: 20px;
+  background: var(--card);
+  border: 1px solid var(--rule-strong);
+  border-top: 3px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+}
+
+.dossier-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.dossier-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--rust);
+  font-weight: 700;
+}
+
+.dossier-title {
+  margin: 4px 0 6px;
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 2.5vw, 26px);
+  line-height: 1.18;
+  color: var(--ink);
+}
+
+.dossier-scope {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  max-width: 72ch;
+}
+
+.rubric-summary-box {
+  background: var(--card-alt);
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  padding: 10px 14px;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rubric-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+.rubric-score {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--rule);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--rust);
+  border-radius: 999px;
+  transition: width 0.18s ease;
+}
+
+.btn-subtle {
+  align-self: flex-start;
+  background: var(--card);
+  border: 1px solid var(--rule-strong);
+  border-radius: 5px;
+  padding: 4px 9px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.btn-subtle:hover {
+  border-color: var(--rust);
+  color: var(--rust);
+}
+
+.dossier-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.15fr 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+@media (max-width: 820px) {
+  .dossier-grid { grid-template-columns: 1fr; }
+}
+
+.ctx-card {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  padding: 12px 14px;
+}
+
+.ctx-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.ctx-big {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.ctx-note {
+  font-size: 12px;
+  color: var(--ink-faint);
+  margin-top: 3px;
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.stack-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--card);
+  border: 1px solid var(--rule-strong);
+  border-radius: 5px;
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.stack-chip .chip-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--rust);
+}
+
+.company-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.company-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  border-bottom: 1px dashed var(--rule);
+  padding-bottom: 4px;
+}
+
+.company-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.company-name {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.company-roles {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--rust);
+  white-space: nowrap;
+}
+
+/* 5-Round Simulator Cards */
+.rounds-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.round-card {
+  background: var(--card);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.round-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 18px 12px;
+  background: var(--card-alt);
+  border-bottom: 1px solid var(--rule);
+}
+
+.round-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.round-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.round-num-badge {
+  background: var(--ink);
+  color: var(--card);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.round-type-label {
+  color: var(--rust);
+}
+
+.round-title {
+  margin: 2px 0 0;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+/* Per-Round Countdown Timer */
+.timer-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: var(--card);
+  border: 1px solid var(--rule-strong);
+  border-radius: 7px;
+  padding: 7px 10px;
+}
+
+.timer-readout {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  min-width: 60px;
+  text-align: center;
+}
+
+.timer-readout.running {
+  color: var(--rust);
+}
+
+.timer-readout.done {
+  color: var(--rust-dark);
+}
+
+.timer-state {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--card-alt);
+  color: var(--ink-muted);
+}
+
+.timer-state.running {
+  background: var(--rust-soft);
+  color: var(--rust);
+}
+
+.timer-state.done {
+  background: var(--ink);
+  color: var(--card);
+}
+
+.timer-btn {
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.timer-btn:hover {
+  border-color: var(--rust);
+  color: var(--rust);
+}
+
+.timer-btn.start {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: var(--card);
+}
+
+.timer-btn.start:hover {
+  background: var(--rust-dark);
+  border-color: var(--rust-dark);
+  color: var(--card);
+}
+
+.timer-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.timer-bar {
+  height: 3px;
+  background: var(--rule);
+  width: 100%;
+}
+
+.timer-bar-fill {
+  height: 100%;
+  background: var(--rust);
+  width: 0%;
+  transition: width 0.25s linear;
+}
+
+.round-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.prompt-box {
+  background: var(--paper);
+  border-left: 3px solid var(--rust);
+  border-radius: 0 6px 6px 0;
+  padding: 12px 15px;
+}
+
+.prompt-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--rust);
+  margin-bottom: 5px;
+}
+
+.prompt-text {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink);
+  line-height: 1.58;
+}
+
+/* Strong-Hire Signal Rubric Checkboxes */
+.rubric-block {
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  padding: 12px 14px;
+  background: var(--card);
+}
+
+.rubric-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 9px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.rubric-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink);
+}
+
+.rubric-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--rust);
+  font-weight: 700;
+}
+
+.signal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.signal-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.signal-item:hover {
+  background: var(--paper);
+}
+
+.signal-item.checked {
+  background: var(--rust-soft);
+  border-color: var(--rust-border);
+}
+
+.signal-item input[type="checkbox"] {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--rust);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.signal-text {
+  font-size: 13.5px;
+  color: var(--ink);
+  line-height: 1.48;
+}
+
+/* Expandable Common Red Flag Callout */
+.red-flag-box {
+  border: 1px solid var(--rust-border);
+  border-radius: 7px;
+  background: var(--rust-soft);
+  overflow: hidden;
+}
+
+.red-flag-box summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 14px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--rust-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  user-select: none;
+}
+
+.red-flag-box summary::-webkit-details-marker {
+  display: none;
+}
+
+.red-flag-box summary::after {
+  content: "+ Expand";
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--rust);
+}
+
+.red-flag-box[open] summary::after {
+  content: "- Hide";
+}
+
+.red-flag-body {
+  padding: 0 14px 12px;
+  font-size: 13.5px;
+  color: var(--ink);
+  border-top: 1px dashed var(--rust-border);
+  padding-top: 10px;
+}
+
+/* Explicit "What This Does Not Show" Boundary Footer */
+.boundary-panel {
+  margin-top: 28px;
+  background: var(--card);
+  border: 1px solid var(--rule-strong);
+  border-left: 4px solid var(--rust);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+
+.boundary-title {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.boundary-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--ink-muted);
+  font-size: 13.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.boundary-list strong {
+  color: var(--ink);
+}
+
+.page-footer {
+  margin: 22px 0 36px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule-strong);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+.footer-pill {
+  padding: 4px 10px;
+  border-radius: 5px;
+  border: 1px solid var(--rule-strong);
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.footer-pill:hover {
+  border-color: var(--rust);
+  color: var(--rust);
+  text-decoration: none;
+}
+
+@media print {
+  .topbar, .track-grid, .timer-btn, .btn-subtle { display: none !important; }
+  body { background: #ffffff; color: #1f1b18; }
+  .round-card, .dossier, .boundary-panel { box-shadow: none; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">SD</span>
+      <span class="brand-name">Signal Desk</span>
+      <span class="brand-sub">12-Track Interview Simulator</span>
+    </div>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a class="nav-link" href="index.html">&larr; 3-Way Web Atlas</a>
+      <a class="nav-link" href="digest.html">Market Pulse Digest</a>
+      <button type="button" class="nav-link primary" id="printBtn">Print / PDF</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="masthead">
+    <div class="eyebrow">Signal Desk &middot; Live JD-Backed Practice Loop</div>
+    <h1>12-Track 5-Round AI Interview Simulator</h1>
+    <p class="deck">
+      Structured Senior-level interview loops across all 12 technical AI job families
+      (<code>JF01</code>&ndash;<code>JF12</code>), anchored to live stack frequencies and hiring employers observed
+      in the 1,362-posting All-Market SQLite corpus.
+    </p>
+    <div class="meta-strip">
+      <span class="meta-pill">Corpus: <strong>1,362 live postings</strong></span>
+      <span class="meta-pill">Employers: <strong>873</strong></span>
+      <span class="meta-pill">Tracks: <strong>12 families &middot; 60 rounds</strong></span>
+      <span class="meta-pill">Calibration: <strong>Senior</strong></span>
+      <span class="meta-pill">Snapshot: <strong>2027-01-02</strong></span>
+    </div>
+  </section>
+
+  <section class="section-block" aria-label="Technical Track Selector">
+    <div class="section-head">
+      <h2 class="section-title">Select Technical Track (JF01&ndash;JF12)</h2>
+      <span class="section-sub">Rubric progress saves automatically in localStorage</span>
+    </div>
+    <div class="track-grid" id="trackGrid" role="tablist" aria-label="AI Job Family Tracks"></div>
+    <noscript>
+      <div class="dossier">
+        <p>JavaScript is required for interactive timers and rubric tracking. Available tracks:</p>
+        <ul><li><strong>JF01 · Frontier Research &amp; Pre-Training</strong> &mdash; 64 live postings &middot; 225 min (5 rounds)</li>
+<li><strong>JF02 · Post-Training, RL &amp; Alignment</strong> &mdash; 37 live postings &middot; 225 min (5 rounds)</li>
+<li><strong>JF03 · Applied AI, RAG &amp; Data Science</strong> &mdash; 576 live postings &middot; 225 min (5 rounds)</li>
+<li><strong>JF04 · Agents &amp; Autonomous Coding</strong> &mdash; 153 live postings &middot; 225 min (5 rounds)</li>
+<li><strong>JF05 · Inference, Serving &amp; AI Platform</strong> &mdash; 60 live postings &middot; 225 min (5 rounds)</li>
+<li><strong>JF06 · GPU Kernels, Compilers &amp; Training Infra</strong> &mdash; 35 live postings &middot; 225 min (5 rounds)</li>
+<li><strong>JF07 · AI Hardware &amp; Custom Silicon</strong> &mdash; 7 live postings &middot; 225 min (5 rounds)</li>
+<li><strong>JF08 · Robotics &amp; Physical AI</strong> &mdash; 129 live postings &middot; 225 min (5 rounds)</li>
+<li><strong>JF09 · Security, Safety &amp; Model Risk</strong> &mdash; 89 live postings &middot; 225 min (5 rounds)</li>
+<li><strong>JF10 · Clinical, Bio &amp; Regulated AI</strong> &mdash; 12 live postings &middot; 225 min (5 rounds)</li>
+<li><strong>JF11 · Forward-Deployed &amp; AI Solutions/GTM</strong> &mdash; 149 live postings &middot; 225 min (5 rounds)</li>
+<li><strong>JF12 · AI Product, Design &amp; Governance Ops</strong> &mdash; 51 live postings &middot; 225 min (5 rounds)</li></ul>
+      </div>
+    </noscript>
+  </section>
+
+  <section class="dossier" id="trackDossier" aria-live="polite"></section>
+
+  <section class="rounds-stack" id="roundsStack" aria-label="5-Round Interview Loop"></section>
+
+  <section class="boundary-panel" aria-label="What This Does Not Show">
+    <h2 class="boundary-title">What This Does Not Show</h2>
+    <ul class="boundary-list">
+      <li><strong>No leaked proprietary question banks:</strong> Prompts and Strong-Hire rubrics are deterministic engineering drills parameterized by observed public JD stacks and frequencies&mdash;not confidential interview scripts from any specific employer.</li>
+      <li><strong>No automated grading or live code execution:</strong> Checkboxes and timers support structured self-assessment or peer mock interviews; they do not evaluate spoken clarity, whiteboard diagrams, or runtime code correctness.</li>
+      <li><strong>Open-market posting visibility only:</strong> Posting counts, top stacks, and top hiring employers reflect deduplicated public postings captured in the current SQLite snapshot and exclude unlisted, referral-only, or internal requisitions.</li>
+      <li><strong>No hiring or compensation guarantee:</strong> Checking all 15 signals on a track prepares a candidate for common evaluation axes, but real hiring committees weigh team-specific domain depth, level calibration, and headcount constraints.</li>
+    </ul>
+  </section>
+
+  <footer class="page-footer">
+    <div>Signal Desk &middot; All-Market AI Jobs Census &middot; Zero-CDN Static Artifact</div>
+    <div class="footer-links">
+      <a class="footer-pill" href="index.html">3-Way Web Atlas</a>
+      <a class="footer-pill" href="digest.html">Market Pulse Digest</a>
+      <a class="footer-pill" href="exports/all_market_summary.json">JSON Summary</a>
+    </div>
+  </footer>
+</main>
+
+<script type="application/json" id="interview-packs-data">{"schema":"all_market_ai_jobs.interview_simulator.v1","snapshot_date":"2027-01-02","total_postings":1362,"unique_companies":873,"seniority":"Senior","tracks":[{"schema":"all_market_ai_jobs.interview_pack.v1","job_family_id":"JF01","job_family":"JF01 · Frontier Research & Pre-Training","seniority":"Senior","seniority_calibration":{"scope":"a multi-service production system with strict latency, accuracy, and cost SLAs","focus_note":"Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs."},"total_duration_minutes":225,"corpus_context":{"observed_postings_count":64,"top_stacks":[{"stack":"Python","mentions":17,"source":"observed_family_postings"},{"stack":"PyTorch","mentions":12,"source":"observed_family_postings"},{"stack":"Fine-Tuning / LoRA / RLHF","mentions":11,"source":"observed_family_postings"},{"stack":"TensorFlow / JAX","mentions":10,"source":"observed_family_postings"}],"top_companies":[{"company":"Mistral.ai","open_roles":7},{"company":"Amazon Science","open_roles":5},{"company":"Amazon","open_roles":4}]},"rounds":[{"round_number":1,"round_type":"System Design","title":"Multi-Node Pre-Training Cluster & Data-Mixing Pipeline","time_minutes":50,"question":"Design a 256-GPU pre-training pipeline for a 14B-parameter dense or MoE model using Python, PyTorch, Fine-Tuning / LoRA / RLHF. Specify your parallelism strategy (DP/FSDP/TP/PP), checkpointing cadence, deterministic data shuffling, and how you keep Model FLOPs Utilization (MFU) above 45% across long runs. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Computes activation, parameter, and optimizer-state memory per GPU before selecting FSDP/TP/PP topology.","Designs asynchronous, non-blocking checkpointing with deterministic dataloader state resumption after node preemption.","Separates data-curation quality gates (deduplication, domain weights, contamination checks) from the training loop."],"common_red_flag":"Throws hardware at the problem without calculating memory footprint, communication overlap, or checkpoint recovery overhead."},{"round_number":2,"round_type":"Production Debugging / Incident War-Room","title":"Mid-Run Loss Spike & Silent NaN Gradient Cascade","time_minutes":45,"question":"At step 42,000 of a 100k-step run, training loss spikes 3x, gradient norms explode on two ranks, and NCCL collective latency doubles. Walk through your live triage protocol to isolate data corruption, numerical instability, or hardware stragglers without wasting 48 hours of cluster compute. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Inspects per-rank grad norms, activation maxima, and the exact microbatch token IDs before changing hyperparameters.","Distinguishes hardware silent data corruption (SDC) and InfiniBand/NCCL stragglers from learning-rate or BF16/FP8 underflow.","Uses deterministic checkpoint rewind plus bad-batch skipping or z-loss/QK-norm stabilization with controlled ablations."],"common_red_flag":"Blindly restarts from scratch or halves the learning rate without isolating whether a bad batch or failing GPU caused the divergence."},{"round_number":3,"round_type":"Coding / Architecture Implementation","title":"Grouped-Query Attention & Load-Balanced MoE Router in PyTorch","time_minutes":45,"question":"Implement a numerically stable Grouped-Query Attention (GQA) block with Rotary Positional Embeddings (RoPE) and an auxiliary load-balancing loss for a top-2 MoE router in PyTorch. Include shape assertions, causal masking, and a unit test verifying gradient flow and KV-head broadcasting. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Writes clean tensor broadcasting for KV heads without unnecessary memory copies and applies RoPE in FP32 before casting back.","Computes router probabilities, token-capacity handling, and load-balance loss cleanly without in-place autograd errors.","Verifies equivalence against a reference attention implementation and checks finite gradients on edge sequence lengths."],"common_red_flag":"Gets tensor dimensions or causal mask signs wrong and skips numerical equivalence or gradient checks."},{"round_number":4,"round_type":"Evaluation, Safety & Governance","title":"Pre-Training Benchmark Integrity & Contamination Controls","time_minutes":45,"question":"Your latest 7B checkpoint jumps +9 points on coding and math benchmarks, but downstream internal evals stay flat. Design a pre-training evaluation and governance gate that detects n-gram/semantic benchmark contamination, tracks capability scaling laws, and enforces pre-release safety checks. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Implements both exact/near-duplicate n-gram overlap and held-out private evaluation suites with rolling refresh.","Tracks negative controls and loss-to-downstream predictability rather than cherry-picking public leaderboard gains.","Documents dataset lineage, licensing provenance, and capability/misuse thresholds required before checkpoint promotion."],"common_red_flag":"Treats public benchmark jumps as proof of progress without auditing training-set overlap or private holdouts."},{"round_number":5,"round_type":"Tradeoffs & Business Impact","title":"Compute-Optimal Pre-Training vs. Inference-Optimal Over-Training","time_minutes":40,"question":"Leadership has a fixed $4M compute budget and must choose between training a Chinchilla-optimal 30B model or heavily over-training a smaller 8B model on 5x more tokens. Frame the technical and unit-economics decision given expected production serving volume. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Models total lifecycle cost (one-time training FLOPs + 18-month inference serving cost per million tokens).","Quantifies latency, GPU footprint, and quantization resilience of the smaller over-trained model versus the 30B model.","Proposes small-scale scaling-law proxy runs (e.g., 500M–1.5B) to de-risk the token-to-parameter ratio before committing full spend."],"common_red_flag":"Optimizes strictly for training-loss elegance while ignoring downstream serving latency and multi-quarter inference P&L."}]},{"schema":"all_market_ai_jobs.interview_pack.v1","job_family_id":"JF02","job_family":"JF02 · Post-Training, RL & Alignment","seniority":"Senior","seniority_calibration":{"scope":"a multi-service production system with strict latency, accuracy, and cost SLAs","focus_note":"Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs."},"total_duration_minutes":225,"corpus_context":{"observed_postings_count":37,"top_stacks":[{"stack":"Python","mentions":24,"source":"observed_family_postings"},{"stack":"Fine-Tuning / LoRA / RLHF","mentions":18,"source":"observed_family_postings"},{"stack":"PyTorch","mentions":15,"source":"observed_family_postings"},{"stack":"TensorFlow / JAX","mentions":8,"source":"observed_family_postings"}],"top_companies":[{"company":"ByteDance","open_roles":2},{"company":"Glean","open_roles":2},{"company":"UT Southwestern Medical Center","open_roles":2}]},"rounds":[{"round_number":1,"round_type":"System Design","title":"End-to-End Post-Training Pipeline (SFT, DPO/GRPO & Verifier Loop)","time_minutes":50,"question":"Design a repeatable post-training system using Python, Fine-Tuning / LoRA / RLHF, PyTorch that upgrades a base model for enterprise SQL, code, and policy-following tasks. Cover SFT curation, preference/RL optimization (DPO vs. GRPO), verifier sandboxes, and automated promotion gates. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Separates verifiable tasks (unit-test/SQL execution rewards) from subjective style tasks (preference models).","Designs asynchronous rollout generation and reward scoring so GPU trainers do not stall on sandbox execution.","Includes versioned datasets, KL-divergence budgets, and rollbackable adapter/checkpoint registries."],"common_red_flag":"Applies RLHF indiscriminately to tasks where deterministic verifiers or cleaner SFT data would be faster and more reliable."},{"round_number":2,"round_type":"Production Debugging / Incident War-Room","title":"Reward Hacking & Verbosity/Refusal Collapse During RL","time_minutes":45,"question":"Halfway through a GRPO/PPO post-training run, reward-model scores climb steadily, but human reviewers report excessive verbosity, sycophancy, and false refusals on benign enterprise prompts. Diagnose the failure and outline your concrete remediation plan. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Audits length correlation, KL drift from the reference policy, and reward-model calibration on out-of-distribution rollouts.","Introduces length-normalized advantages, adversarial negative examples, and multi-objective constraints (helpfulness vs. refusal).","Establishes canary prompts and gold-labeled human audit slices that halt runs automatically on style collapse."],"common_red_flag":"Continues tuning learning rate while trusting a miscalibrated reward curve that contradicts real user outputs."},{"round_number":3,"round_type":"Coding / Architecture Implementation","title":"Deterministic DPO Loss & Preference-Pair Quality Filter","time_minutes":45,"question":"Write a clean PyTorch function implementing the DPO objective with reference-model log-probs, label smoothing, and token-level masking for prompt tokens. Add a Python data-hygiene filter that rejects degenerate preference pairs (identical chosen/rejected, extreme length skew, or formatting artifacts). [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Properly masks prompt tokens so log-probabilities sum only over completion tokens and computes log-sigmoid stably.","Avoids unnecessary full-sequence redundant passes and asserts matching tokenizers/padding alignment between policy and reference.","Implements measurable data-hygiene checks (edit distance, length ratio bounds, schema validity) with deterministic stats output."],"common_red_flag":"Includes prompt tokens in the sequence log-prob sum or ignores numerical stability and padding masks."},{"round_number":4,"round_type":"Evaluation, Safety & Governance","title":"LLM-as-a-Judge Calibration & Regression-Blocking CI Harness","time_minutes":45,"question":"Your team relies on an LLM-as-a-Judge rubric to gate weekly model checkpoints. Stakeholders notice position bias and self-preference inflation. Design a rigorous evaluation harness with human-agreement calibration, statistical significance checks, and safety regression gates. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Mitigates judge biases via randomized A/B position swapping, rubric decomposition, and family-diverse judge ensembles.","Calibrates judge agreement (Cohen's kappa / Spearman rank) against a blinded human gold set every release cycle.","Enforces hard non-regression floors on safety, hallucination, and false-refusal slices using paired bootstrap confidence intervals."],"common_red_flag":"Uses the same model family as both generator and uncalibrated judge without blinded human spot-checks."},{"round_number":5,"round_type":"Tradeoffs & Business Impact","title":"Synthetic Preference Generation vs. Human Annotation Budget","time_minutes":40,"question":"You have $300k/quarter to improve domain accuracy on complex legal and financial reasoning by 15%. Compare investing in frontier-model synthetic data pipelines, domain-expert human annotation, or targeted LoRA adapters versus prompt/RAG engineering. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Starts with error analysis to separate knowledge gaps (better solved by RAG) from reasoning/format gaps (post-training).","Allocates human expert budget to high-leverage gold eval sets and edge-case rubrics while scaling volume via verified synthetic data.","Tracks marginal accuracy gain per dollar and licensing/data-usage compliance for synthetic teacher outputs."],"common_red_flag":"Defaults to expensive full fine-tuning before proving that retrieval or prompt/eval iteration has plateaued."}]},{"schema":"all_market_ai_jobs.interview_pack.v1","job_family_id":"JF03","job_family":"JF03 · Applied AI, RAG & Data Science","seniority":"Senior","seniority_calibration":{"scope":"a multi-service production system with strict latency, accuracy, and cost SLAs","focus_note":"Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs."},"total_duration_minutes":225,"corpus_context":{"observed_postings_count":576,"top_stacks":[{"stack":"Python","mentions":232,"source":"observed_family_postings"},{"stack":"AWS / Bedrock","mentions":102,"source":"observed_family_postings"},{"stack":"RAG / Vector Search","mentions":76,"source":"observed_family_postings"},{"stack":"PyTorch","mentions":71,"source":"observed_family_postings"}],"top_companies":[{"company":"Theodo","open_roles":7},{"company":"Bjak","open_roles":6},{"company":"Prima","open_roles":6}]},"rounds":[{"round_number":1,"round_type":"System Design","title":"Multi-Tenant Hybrid RAG & Citation-Verified Knowledge Engine","time_minutes":50,"question":"Design a production RAG system for 500 enterprise tenants (50M documents, PDFs/tables/wikis) built with Python, AWS / Bedrock, RAG / Vector Search. Cover document ingestion, chunking, hybrid BM25 + dense vector retrieval, reranking, tenant ACL enforcement, and sentence-level citation verification under a 2.5s P95 latency budget. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Enforces document-level RBAC/ACL filtering at retrieval time (pre-filter) rather than post-filtering LLM outputs.","Combines lexical BM25 and dense embeddings with reciprocal rank fusion plus a fast cross-encoder reranker.","Handles incremental document updates, tombstones, and explicit abstention when retrieved context lacks support."],"common_red_flag":"Relies on naive fixed-size chunking and vector-only search while omitting ACL enforcement and staleness handling."},{"round_number":2,"round_type":"Production Debugging / Incident War-Room","title":"Silent Retrieval Regression & Citation Hallucination Spike","time_minutes":45,"question":"After an embedding model upgrade and parser release, customer support reports a 4x jump in fabricated citations and wrong financial figures, even though API 200 latency looks normal. Walk through how you isolate whether ingestion, chunking, retrieval recall, or generation caused the regression. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Decomposes the pipeline into measurable stages: parser fidelity (tables/numbers), Recall@K, MRR after reranking, and faithfulness.","Checks index-vs-query embedding version mismatch and inspects broken table/header chunking on failing queries.","Rolls back via versioned index aliases and adds the failing customer queries to the permanent regression suite."],"common_red_flag":"Blames the LLM prompt immediately and tweaks system instructions without inspecting retrieved chunks or index parity."},{"round_number":3,"round_type":"Coding / Architecture Implementation","title":"Reciprocal Rank Fusion & Grounded Claim Verifier","time_minutes":45,"question":"Implement a Python module that fuses ranked BM25 and vector-search results using Reciprocal Rank Fusion (RRF), deduplicates overlapping chunks by document span, and validates that every inline `[doc_id]` citation in a generated answer maps to an actually retrieved chunk (returning an abstention payload if grounding fails). [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Implements deterministic RRF tie-breaking, clean score normalization, and span-aware deduplication.","Parses citations strictly, rejects phantom or out-of-scope chunk IDs, and returns structured verification metadata.","Includes concise unit tests covering empty retrieval, duplicate chunks, and invalid citation IDs."],"common_red_flag":"Returns unverified regex matches or silently drops missing citations instead of surfacing a grounded abstention state."},{"round_number":4,"round_type":"Evaluation, Safety & Governance","title":"Golden-Set RAG Evaluation & PII/Compliance Guardrails","time_minutes":45,"question":"Design a CI/CD evaluation and governance framework for an enterprise RAG product operating under SOC 2 and GDPR. Specify offline metrics (retrieval vs. generation), online user-feedback loops, PII redaction, and right-to-be-forgotten deletion guarantees across vector indexes. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Measures retrieval (Recall@K, NDCG) independently from generation (faithfulness, citation precision, abstention rate).","Designs deterministic tombstoning and index-compaction workflows so GDPR deletions propagate across caches and vector stores.","Logs structured provenance traces with PII scrubbed before telemetry hits analytics or eval datasets."],"common_red_flag":"Relies solely on manual vibe checks and forgets that deleted user data can persist in vector indexes and semantic caches."},{"round_number":5,"round_type":"Tradeoffs & Business Impact","title":"Retrieval Quality vs. Latency & Per-Query Unit Economics","time_minutes":40,"question":"Adding a multi-query rewriter, cross-encoder reranker, and frontier reasoning model improves answer accuracy from 82% to 91%, but triples per-query cost and pushes P95 latency from 1.8s to 5.4s. How do you structure the product architecture and pricing/routing tiers to protect both conversion and gross margin? [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Proposes confidence-based cascading (fast hybrid search + compact model for high-confidence queries, deep path for hard ones).","Quantifies unit cost per resolved ticket/query against customer value and leverages semantic/prefix caching.","Uses streaming partial UX and citation previews to improve perceived latency while keeping accuracy SLAs transparent."],"common_red_flag":"Treats accuracy as a single global knob without segmenting query complexity or modeling gross-margin impact."}]},{"schema":"all_market_ai_jobs.interview_pack.v1","job_family_id":"JF04","job_family":"JF04 · Agents & Autonomous Coding","seniority":"Senior","seniority_calibration":{"scope":"a multi-service production system with strict latency, accuracy, and cost SLAs","focus_note":"Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs."},"total_duration_minutes":225,"corpus_context":{"observed_postings_count":153,"top_stacks":[{"stack":"Python","mentions":64,"source":"observed_family_postings"},{"stack":"Anthropic / Claude","mentions":47,"source":"observed_family_postings"},{"stack":"AWS / Bedrock","mentions":44,"source":"observed_family_postings"},{"stack":"LangChain / LangGraph / MCP","mentions":39,"source":"observed_family_postings"}],"top_companies":[{"company":"Clipbook","open_roles":4},{"company":"mirakllabs","open_roles":4},{"company":"Nebius","open_roles":4}]},"rounds":[{"round_number":1,"round_type":"System Design","title":"Bounded Multi-Step Tool-Using Agent Control Plane","time_minutes":50,"question":"Design a production agent harness using Python, Anthropic / Claude, AWS / Bedrock that autonomously triages GitHub issues, edits code in an isolated sandbox, runs tests, and opens pull requests. Define state persistence, tool-permission boundaries, step/token budgets, human-approval checkpoints, and deterministic trajectory replay. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Isolates code execution inside ephemeral, network-restricted sandboxes with explicit filesystem and credential scoping.","Models the agent as a resumable state machine with hard caps on steps, wall-clock time, and token spend.","Requires idempotency keys and human-in-the-loop approval before irreversible side effects (merges, deploys, external writes)."],"common_red_flag":"Builds an unbounded `while True` LLM loop with broad shell/API credentials and no state persistence or cost ceilings."},{"round_number":2,"round_type":"Production Debugging / Incident War-Room","title":"Infinite Tool-Retry Loop & Runaway Token Burn Incident","time_minutes":45,"question":"Over a weekend, an autonomous workflow agent hits a transient 429/500 from a downstream CRM API, enters a self-reinforcing retry loop, burns $18,000 in LLM tokens, and creates 1,400 duplicate tickets. Walk through immediate containment, root-cause analysis, and permanent architectural fixes. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Immediately triggers kill-switches/per-tenant budget circuit breakers and reconciles duplicate writes using audit logs.","Identifies missing idempotency keys, lack of exponential backoff/error classification, and context-window bloat from raw error traces.","Adds deterministic loop detection (repeated tool+args hash), hard per-run dollar caps, and dead-letter queues."],"common_red_flag":"Only adds a prompt sentence saying 'do not retry too many times' instead of enforcing deterministic harness-level circuit breakers."},{"round_number":3,"round_type":"Coding / Architecture Implementation","title":"Idempotent Tool Dispatcher with Budget Caps & Policy Replay","time_minutes":45,"question":"Implement a Python `ToolDispatcher` class that validates tool arguments against a schema, enforces a per-run token and tool-call budget, deduplicates repeated identical calls via idempotency keys, records a deterministic execution log, and supports offline replay mode without hitting live external APIs. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Separates policy checks (allowlist, read-only vs. write approval, budget guard) cleanly from tool execution.","Caches/returns prior results for duplicate idempotency keys and surfaces structured, model-readable error envelopes.","Demonstrates deterministic replay from recorded JSON traces for CI debugging."],"common_red_flag":"Executes raw model-supplied arguments directly without schema validation, budget enforcement, or side-effect isolation."},{"round_number":4,"round_type":"Evaluation, Safety & Governance","title":"Agent Trajectory Evaluation & Least-Privilege Governance","time_minutes":45,"question":"Unlike single-turn QA, an agent can reach the right final answer through dangerous or wasteful intermediate tool calls. Design a CI evaluation suite and safety governance policy covering trajectory grading, prompt-injection via tool outputs, and least-privilege MCP/API scoping. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Grades both final outcome (state-diff/test-pass) and trajectory efficiency (steps, tool errors, unauthorized attempts).","Treats all external tool outputs (web pages, tickets, PR comments) as untrusted data subject to injection filtering.","Enforces scoped short-lived credentials per tool call and maintains tamper-evident audit trails of every action."],"common_red_flag":"Evaluates only final text responses while ignoring intermediate tool side effects and indirect prompt injection."},{"round_number":5,"round_type":"Tradeoffs & Business Impact","title":"Deterministic Workflows vs. Open-Ended Agents in Enterprise Ops","time_minutes":40,"question":"A VP wants to replace a brittle 12-step enterprise onboarding workflow with a fully autonomous multi-agent swarm. When do you recommend a deterministic DAG with targeted LLM steps versus an open-ended agent loop, and how do you measure true ROI? [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Matches autonomy level to task ambiguity and blast radius: deterministic state machines for fixed SOPs, bounded agents for unstructured triage.","Measures end-to-end resolution rate, human-escalation cost, error-remediation cost, and maintenance burden.","Ships an observable shadow/co-pilot phase first to collect failure modes before enabling autonomous execution."],"common_red_flag":"Over-engineers a multi-agent swarm for a linear workflow that a deterministic DAG + single structured LLM call solves reliably."}]},{"schema":"all_market_ai_jobs.interview_pack.v1","job_family_id":"JF05","job_family":"JF05 · Inference, Serving & AI Platform","seniority":"Senior","seniority_calibration":{"scope":"a multi-service production system with strict latency, accuracy, and cost SLAs","focus_note":"Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs."},"total_duration_minutes":225,"corpus_context":{"observed_postings_count":60,"top_stacks":[{"stack":"Python","mentions":40,"source":"observed_family_postings"},{"stack":"Kubernetes / Docker","mentions":24,"source":"observed_family_postings"},{"stack":"CUDA / Triton Kernels","mentions":18,"source":"observed_family_postings"},{"stack":"AWS / Bedrock","mentions":17,"source":"observed_family_postings"}],"top_companies":[{"company":"NVIDIA","open_roles":5},{"company":"Nebius","open_roles":4},{"company":"Firmus","open_roles":3}]},"rounds":[{"round_number":1,"round_type":"System Design","title":"Multi-Region Low-Latency LLM Serving & GPU FinOps Platform","time_minutes":50,"question":"Design a multi-tenant inference platform serving 8B and 70B open-weight models using Python, Kubernetes / Docker, CUDA / Triton Kernels at 15,000 requests/minute with P95 TTFT < 350ms and TPOT < 35ms. Cover continuous batching, prefix/KV-cache-aware routing, Kubernetes GPU autoscaling, cold-start mitigation, and multi-region failover. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Calculates KV-cache memory per concurrent sequence and sizes GPU replicas and tensor parallelism from real memory-bandwidth math.","Uses prefix-cache-aware load balancing (session/system-prompt affinity) and disaggregated or priority-queued prefill/decode.","Addresses container image/weight streaming (lazy/NVMe cache) so GPU scale-up completes in tens of seconds rather than 10 minutes."],"common_red_flag":"Uses naive round-robin load balancing and CPU-utilization HPA metrics for GPU inference workloads."},{"round_number":2,"round_type":"Production Debugging / Incident War-Room","title":"TTFT Spike, KV-Cache Preemption & GPU OOM Cascade","time_minutes":45,"question":"During peak traffic, P95 TTFT jumps from 280ms to 6.5s, vLLM logs frequent KV-cache preemptions, and two pods enter CrashLoopBackOff with CUDA OOM. Walk through your incident response, telemetry inspection, and immediate vs. long-term fixes. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Checks prompt-length distribution shifts (long-context bursts), KV-cache utilization %, queue depth, and batch token limits first.","Mitigates immediately via admission control, max-model-len/token-budget caps, chunked prefill, and traffic shedding/fallback routing.","Fixes root causes by tuning `gpu_memory_utilization`, separating long-context pools from interactive pools, and adding OpenTelemetry alerts."],"common_red_flag":"Simply doubles GPU replicas without diagnosing long-context KV-cache exhaustion or missing admission control."},{"round_number":3,"round_type":"Coding / Architecture Implementation","title":"Token-Aware Rate Limiter & Tiered Fallback Model Router","time_minutes":45,"question":"Implement a Python/async `InferenceRouter` that enforces per-tenant token-per-minute (TPM) and concurrency quotas, routes requests to prefix-matched healthy backends with lowest queue depth, trips a circuit breaker on elevated 5xx/latency, and falls back cleanly to a secondary region or hosted API. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Tracks both estimated prompt tokens and actual completion token reconciliation to prevent quota drift.","Implements sliding-window or token-bucket rate limiting with atomic updates and bounded retry/jitter.","Handles streaming cancellation cleanly so aborted clients release concurrency slots and GPU work promptly."],"common_red_flag":"Rate-limits only by request count (ignoring 100-token vs. 64k-token prompts) or leaks concurrency permits on client disconnects."},{"round_number":4,"round_type":"Evaluation, Safety & Governance","title":"Quantization Canary Gates & Multi-Tenant Isolation Governance","time_minutes":45,"question":"Your platform team wants to migrate from BF16 to FP8/AWQ quantized weights to cut GPU spend by 40%. Design the shadow-traffic validation, accuracy regression gates, pinned model-version auditability, and cross-tenant KV-cache isolation controls. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Runs shadow traffic comparing BF16 vs. FP8 outputs on task-specific eval suites (especially structured JSON, code, and long context).","Prevents cross-tenant data leakage by scoping prefix caches strictly per tenant/ACL boundary.","Pins immutable weight digests (SHA-256) and serving engine versions so enterprise audits can reproduce past behavior."],"common_red_flag":"Shares global prefix caches across tenants without isolation or ships quantized weights based only on perplexity scores."},{"round_number":5,"round_type":"Tradeoffs & Business Impact","title":"Self-Hosted GPU Clusters vs. Managed APIs & Token FinOps","time_minutes":40,"question":"Your company spends $180k/month on commercial LLM APIs with bursty diurnal traffic (4:1 peak-to-trough). Present a quantitative build-vs-buy and FinOps plan deciding what stays on managed APIs, what moves to reserved GPUs, and how you report unit cost per feature to Finance. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Calculates break-even GPU utilization accounting for idle trough hours, engineering headcount, and failover headroom.","Proposes a hybrid architecture: reserved GPUs for steady baseline traffic + managed API overflow for diurnal peaks and frontier reasoning.","Instruments per-tenant/per-feature token attribution and tiered model routing to drive measurable gross-margin expansion."],"common_red_flag":"Compares raw GPU hourly rental against API token prices while ignoring 24/7 utilization valleys and platform ops headcount."}]},{"schema":"all_market_ai_jobs.interview_pack.v1","job_family_id":"JF06","job_family":"JF06 · GPU Kernels, Compilers & Training Infra","seniority":"Senior","seniority_calibration":{"scope":"a multi-service production system with strict latency, accuracy, and cost SLAs","focus_note":"Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs."},"total_duration_minutes":225,"corpus_context":{"observed_postings_count":35,"top_stacks":[{"stack":"CUDA / Triton Kernels","mentions":19,"source":"observed_family_postings"},{"stack":"PyTorch","mentions":18,"source":"observed_family_postings"},{"stack":"Python","mentions":17,"source":"observed_family_postings"},{"stack":"TensorFlow / JAX","mentions":9,"source":"observed_family_postings"}],"top_companies":[{"company":"NVIDIA","open_roles":4},{"company":"Qualcomm","open_roles":3},{"company":"Luminal","open_roles":2}]},"rounds":[{"round_number":1,"round_type":"System Design","title":"Fused Attention / Quantized GEMM Kernel & Cluster Comm Architecture","time_minutes":50,"question":"Design a high-throughput kernel and runtime optimization plan for a transformer inference/training workload using CUDA / Triton Kernels, PyTorch, Python. Walk through roofline analysis (compute-bound prefill vs. memory-bandwidth-bound decode), SRAM tiling, and overlapping NCCL all-reduce collectives with GEMM execution. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Computes arithmetic intensity (FLOPs/byte) to classify prefill vs. decode kernels against H100/B200 HBM bandwidth and Tensor Core peaks.","Designs tiled shared-memory/register layouts that minimize HBM round-trips via operator fusion (e.g., RMSNorm + Quant + GEMM).","Overlaps communication and computation using double-buffered streams or async TMA/warp-specialized pipelines."],"common_red_flag":"Optimizes FLOP count on a memory-bandwidth-bound decode kernel without analyzing HBM traffic or occupancy."},{"round_number":2,"round_type":"Production Debugging / Incident War-Room","title":"Nsight Compute Occupancy Drop & Multi-Node NCCL Straggler","time_minutes":45,"question":"A newly merged Triton/CUDA kernel is 2.2x slower than theoretical roofline on H100, and multi-node step time regressed 35% at 64 GPUs. Walk through your Nsight Compute / Nsight Systems profiling workflow to pinpoint register spills, shared-memory bank conflicts, warp stalls, or network stragglers. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Inspects Nsight Compute Speed-of-Light, warp stall reasons (long scoreboard, barrier), register pressure, and L2/HBM hit rates.","Uses Nsight Systems timelines to expose host-side Python launch overhead, unintended CUDA stream syncs, or single-node network stalls.","Isolates collective bottlenecks with standalone `nccl-tests` and checks NVLink/InfiniBand topology and PCIe fallback."],"common_red_flag":"Guesses block sizes blindly without reading hardware counters or separating kernel latency from host-launch/sync overhead."},{"round_number":3,"round_type":"Coding / Architecture Implementation","title":"Tiled Fused Softmax or RMSNorm+Residual Kernel in Triton/CUDA","time_minutes":45,"question":"Write a fused online-softmax or RMSNorm + residual-add kernel in Triton (or CUDA C++), minimizing HBM reads/writes to a single pass where possible. Include vectorized/coalesced memory access, FP32 accumulation for numerical stability, and a PyTorch benchmark + correctness harness. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Ensures coalesced global memory loads/stores, boundary masking for non-power-of-two hidden sizes, and FP32 variance/max accumulation.","Avoids writing intermediate residual tensors back to HBM before normalization.","Benchmarks achieved GB/s against theoretical HBM bandwidth using CUDA events and verifies `allclose` across shapes and dtypes."],"common_red_flag":"Accumulates sums in FP16 (causing overflow/precision loss) or times kernels with CPU wall-clock without `torch.cuda.synchronize()`."},{"round_number":4,"round_type":"Evaluation, Safety & Governance","title":"Numerical Precision Validation & Deterministic Kernel CI","time_minutes":45,"question":"Low-precision kernels (FP8/BF16) and atomic reductions can introduce subtle accuracy drift or non-determinism across GPU architectures. Design a kernel verification and governance suite covering ULP/error tolerances, edge-shape fuzzing, and regression-blocking performance CI. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Tests adversarial shapes (odd sequence lengths, unaligned strides, extreme dynamic ranges, NaN/Inf inputs) against FP64/FP32 references.","Separates unit-level numerical error bounds from end-to-end model perplexity/task-eval acceptance gates.","Pins driver/CUDA/compiler versions in CI and tracks roofline efficiency regressions per commit."],"common_red_flag":"Tests only one neat power-of-two shape on random normal tensors and skips edge-case masking or precision drift checks."},{"round_number":5,"round_type":"Tradeoffs & Business Impact","title":"Custom Hand-Tuned Kernels vs. Compiler Portability (`torch.compile`/MLIR)","time_minutes":40,"question":"Maintaining hand-written CUDA/PTX kernels for every new model architecture and GPU generation is slowing feature velocity. How do you decide which 5% of operators deserve custom CUDA/CUTLASS kernels versus Triton or compiler lowering, and how do you quantify the engineering ROI? [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Profiles end-to-end step/request time first (Amdahl's Law) so custom engineering targets only dominant hotspots (>10% runtime).","Uses Triton or `torch.compile` as the default fast-iteration tier and reserves CUDA/CUTLASS for peak Tensor Core/TMA bottlenecks.","Weighs engineering maintenance cost and hardware-generation portability against annualized cluster dollar savings."],"common_red_flag":"Rewrites minor elementwise ops in raw PTX for a 1% end-to-end gain while creating a high maintenance burden."}]},{"schema":"all_market_ai_jobs.interview_pack.v1","job_family_id":"JF07","job_family":"JF07 · AI Hardware & Custom Silicon","seniority":"Senior","seniority_calibration":{"scope":"a multi-service production system with strict latency, accuracy, and cost SLAs","focus_note":"Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs."},"total_duration_minutes":225,"corpus_context":{"observed_postings_count":7,"top_stacks":[{"stack":"Python","mentions":5,"source":"observed_family_postings"},{"stack":"AWS / Bedrock","mentions":2,"source":"observed_family_postings"},{"stack":"PyTorch","mentions":2,"source":"observed_family_postings"},{"stack":"ServiceNow","mentions":2,"source":"observed_family_postings"}],"top_companies":[{"company":"Sonarsource","open_roles":2},{"company":"Arago","open_roles":1},{"company":"Fieldguide","open_roles":1}]},"rounds":[{"round_number":1,"round_type":"System Design","title":"AI Accelerator Microarchitecture: Systolic Array, SRAM & HBM3e Balance","time_minutes":50,"question":"Architect an inference-focused AI accelerator tile targeting LLM decode and prefill workloads informed by Python, AWS / Bedrock, PyTorch. Specify the systolic/vector datapath, on-chip SRAM sizing, HBM3e memory controller bandwidth, and chiplet interconnect (UCIe/PCIe Gen6) under a 400W TDP envelope. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Balances TOPS against HBM bandwidth (bytes/FLOP) explicitly so LLM decode is not severely starved by memory bottlenecks.","Explains dataflow (weight-stationary vs. output-stationary), double-buffered DMA transfers, and on-chip SRAM reuse for KV caches.","Accounts for power delivery, thermal density, reticle-limit yield, and chiplet packaging tradeoffs."],"common_red_flag":"Maximizes peak advertised TOPS on paper while starving the array with insufficient SRAM/HBM bandwidth or ignoring TDP."},{"round_number":2,"round_type":"Production Debugging / Incident War-Room","title":"Post-Silicon Bring-Up Thermal Throttling & Timing Failure","time_minutes":45,"question":"First-silicon bring-up passes idle boot and small GEMMs, but sustained FP8 transformer workloads trigger thermal throttling within 12 seconds and intermittent memory-controller ECC errors under full HBM load. Walk through your root-cause triage across firmware, voltage/frequency curves, and RTL/PHY diagnostics. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Isolates power-virus hotspots, di/dt voltage droop, and clock-gating behavior using on-die telemetry and shmoo plots.","Separates signal-integrity/PHY calibration issues on HBM channels from RTL coherence or ECC scrubbing bugs.","Defines safe firmware workarounds (DVFS tables, power-capping, channel training) alongside A1/B0 metal-layer fix priorities."],"common_red_flag":"Treats bring-up failures as purely software bugs without running voltage-frequency shmoos or isolating PHY vs. logic faults."},{"round_number":3,"round_type":"Coding / Architecture Implementation","title":"Quantized MAC Datapath & Cycle-Accurate Throughput Estimator","time_minutes":45,"question":"Write a clean RTL/SystemVerilog (or Python cycle-accurate simulator) module for a pipelined FP8/INT8 multiply-accumulate (MAC) unit with FP32 accumulation, backpressure (`valid`/`ready`), and saturation/overflow handling, plus a directed testbench or verification scoreboard. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Implements clean handshake timing (`valid`/`ready`) with zero combinational loops and deterministic pipeline flush/reset.","Handles exponent scaling, rounding modes, and NaN/Inf/saturation edge cases explicitly.","Builds a golden reference scoreboard that checks cycle-level output ordering under randomized backpressure stalls."],"common_red_flag":"Drops valid/ready stall handling or ignores accumulator bit-width and rounding edge cases."},{"round_number":4,"round_type":"Evaluation, Safety & Governance","title":"Pre-Tapeout Verification Signoff, RAS & Silent Data Corruption","time_minutes":45,"question":"A single undetected bug in a custom accelerator tapeout costs $15M+ and 6 months of schedule slip. Design the verification and reliability governance gate covering UVM/formal coverage, emulation on real LLM graphs, ECC/RAS protection against silent data corruption, and supply-chain/export-control compliance. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Combines formal verification for control/arbiter deadlocks with hardware emulation running real compiler-lowered LLM workloads.","Implements end-to-end parity/ECC on SRAM/HBM/interconnects plus telemetry for uncorrectable errors and silent data corruption.","Enforces strict signoff checklists (functional coverage, CDC/RDC, timing closure, power integrity) before tapeout freeze."],"common_red_flag":"Relies only on synthetic unit-level RTL tests without end-to-end compiler-to-emulation workload validation."},{"round_number":5,"round_type":"Tradeoffs & Business Impact","title":"Custom Silicon Tapeout Economics vs. Merchant GPU Fleet","time_minutes":40,"question":"Executive leadership is debating whether to fund a next-gen custom inference ASIC ($120M NRE + 24-month timeline) versus negotiating multi-year merchant GPU capacity. Frame the TCO, software-ecosystem risk, and workload-volatility analysis. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Models NRE amortization, wafer/packaging COGS, rack power density, and 3-year fleet utilization against merchant GPU pricing.","Highlights software-compiler maturity (PyTorch/vLLM support) and model-architecture churn risk (e.g., MoE/SSM shifts) as primary failure modes.","Defines clear architectural flexibility boundaries (programmable vector units alongside matrix engines) to survive 24-month model evolution."],"common_red_flag":"Evaluates silicon purely on peak datasheet TOPS/Watt while ignoring compiler engineering cost and 2-year model-shift risk."}]},{"schema":"all_market_ai_jobs.interview_pack.v1","job_family_id":"JF08","job_family":"JF08 · Robotics & Physical AI","seniority":"Senior","seniority_calibration":{"scope":"a multi-service production system with strict latency, accuracy, and cost SLAs","focus_note":"Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs."},"total_duration_minutes":225,"corpus_context":{"observed_postings_count":129,"top_stacks":[{"stack":"Python","mentions":90,"source":"observed_family_postings"},{"stack":"PyTorch","mentions":33,"source":"observed_family_postings"},{"stack":"TensorFlow / JAX","mentions":25,"source":"observed_family_postings"},{"stack":"Kubernetes / Docker","mentions":17,"source":"observed_family_postings"}],"top_companies":[{"company":"FieldAI","open_roles":6},{"company":"NVIDIA","open_roles":5},{"company":"Agilerobotsse","open_roles":4}]},"rounds":[{"round_number":1,"round_type":"System Design","title":"Closed-Loop VLA Perception & Real-Time Robot Control Stack","time_minutes":50,"question":"Design a tabletop manipulation stack combining a Vision-Language-Action (VLA) or diffusion policy with a real-time ROS 2 / C++ arm controller using Python, PyTorch, TensorFlow / JAX. Address frequency separation (10–20 Hz policy vs. 500–1000 Hz servo loop), camera-to-base calibration, action chunking, and deterministic hardware e-stop safety. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Decouples high-level policy inference from the deterministic low-level impedance/PD control loop via smoothed action chunking.","Handles timestamp synchronization across cameras, joint encoders, and gripper state to eliminate phase lag.","Enforces hard kinematic, torque, velocity, and workspace-boundary clamps inside the real-time controller regardless of policy output."],"common_red_flag":"Feeds raw neural-network joint commands directly to motors without rate limiting, collision bounds, or a watchdog heartbeat."},{"round_number":2,"round_type":"Production Debugging / Incident War-Room","title":"Sim-to-Real Grasp Failure & Sensor-Latency Jitter","time_minutes":45,"question":"A manipulation policy achieves 94% success in MuJoCo/Isaac Sim, but drops to 38% on the physical robot arm with frequent gripper misses and oscillating wrist motion. Walk through your systematic debugging plan across calibration, contact dynamics, latency, and domain randomization. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Checks hand-eye extrinsics, camera latency/frame drops, and joint-offset/gripper-width calibration before retraining.","Replays synchronized telemetry (`.mcap` / rosbag) comparing commanded vs. actual joint trajectories and contact forces.","Identifies unmodeled friction, compliance, actuator lag, or lighting/texture shift and validates targeted domain randomization."],"common_red_flag":"Immediately collects 10x more random demos without verifying calibration, control-loop latency, or actuator tracking error."},{"round_number":3,"round_type":"Coding / Architecture Implementation","title":"Real-Time Safety Watchdog & Smooth Trajectory Interpolator","time_minutes":45,"question":"Implement a deterministic Python/C++ trajectory safety filter that accepts incoming 20 Hz target joint waypoints, clamps joint position/velocity/acceleration limits, smoothly interpolates to 200 Hz control ticks, and triggers a safe damped hold if the upstream policy heartbeat stalls for >150ms. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Enforces per-joint position, velocity, and acceleration bounds deterministically on every control tick.","Avoids heap allocations or blocking I/O in the control step and transitions smoothly on watchdog timeout without sudden jerks.","Includes unit tests verifying step-response clamping, stale-heartbeat fallback, and NaN/Inf command rejection."],"common_red_flag":"Allows NaN targets or sudden discontinuous jumps when a new waypoint arrives or when the policy process stalls."},{"round_number":4,"round_type":"Evaluation, Safety & Governance","title":"Perturbation-Tier Simulation Gauntlet & Physical Safety Signoff","time_minutes":45,"question":"Before deploying a new robot policy to a factory or hospital floor, design an automated verification gauntlet and physical safety governance process covering lighting/pose perturbations, collision-force limits, deterministic telemetry recording, and ISO/regulatory signoff. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Evaluates policies across progressive perturbation tiers (nominal, pose/friction shift, lighting/clutter, sensor delay) with paired seeds.","Grades physical safety separately from task completion (peak contact force, self-collision, boundary violations = automatic fail).","Maintains signed telemetry logs, hardware e-stop verification, and staged shadow-to-supervised field rollout gates."],"common_red_flag":"Reports only average success rate on clean nominal scenes while ignoring worst-case collision forces or tail failures."},{"round_number":5,"round_type":"Tradeoffs & Business Impact","title":"Onboard Edge-Compute BOM vs. Cloud Offload & Field Reliability","time_minutes":40,"question":"Your robotics product team must decide between putting a $1,200 edge GPU on every robot unit versus streaming camera frames to an on-prem/cloud server for VLA inference. Analyze the latency, Wi-Fi dropout, unit-BOM margin, and fleet-maintenance tradeoffs. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Splits safety-critical perception/reflexes (must run locally on-robot) from optional high-level planning (can tolerate network jitter).","Models 3-year per-unit hardware BOM + thermal/battery impact against site networking reliability and cloud egress/GPU costs.","Quantifies customer downtime cost if a warehouse Wi-Fi drop halts an entire fleet."],"common_red_flag":"Assumes zero-jitter Wi-Fi for closed-loop manipulation or ignores battery/thermal budgets on mobile edge hardware."}]},{"schema":"all_market_ai_jobs.interview_pack.v1","job_family_id":"JF09","job_family":"JF09 · Security, Safety & Model Risk","seniority":"Senior","seniority_calibration":{"scope":"a multi-service production system with strict latency, accuracy, and cost SLAs","focus_note":"Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs."},"total_duration_minutes":225,"corpus_context":{"observed_postings_count":89,"top_stacks":[{"stack":"Python","mentions":53,"source":"observed_family_postings"},{"stack":"AWS / Bedrock","mentions":35,"source":"observed_family_postings"},{"stack":"LangChain / LangGraph / MCP","mentions":28,"source":"observed_family_postings"},{"stack":"Kubernetes / Docker","mentions":27,"source":"observed_family_postings"}],"top_companies":[{"company":"Nebius","open_roles":4},{"company":"NVIDIA","open_roles":3},{"company":"Artefactlinkedin","open_roles":2}]},"rounds":[{"round_number":1,"round_type":"System Design","title":"Zero-Trust AI Gateway & Defense-in-Depth Agent Firewall","time_minutes":50,"question":"Design an enterprise AI security gateway for internal and customer-facing LLM/agent apps using Python, AWS / Bedrock, LangChain / LangGraph / MCP. Cover BYOK/secret isolation, inline PII/credentials redaction, indirect prompt-injection defense, tool-call policy-as-code enforcement, and cryptographic audit logging under a <80ms added P95 latency budget. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Enforces defense-in-depth: input/output classifiers, deterministic policy-as-code tool gates, and egress/credential isolation.","Never relies solely on prompt-based guardrails to protect sensitive tools; binds permissions to authenticated user identity (RBAC).","Produces tamper-evident, hash-chained audit receipts for every blocked and allowed action without storing raw secrets."],"common_red_flag":"Treats a single regex or LLM-classifier prompt filter as complete security while allowing agents to execute unverified writes."},{"round_number":2,"round_type":"Production Debugging / Incident War-Room","title":"Live Indirect Prompt-Injection & PII Exfiltration Incident","time_minutes":45,"question":"Your SOC alerts that an external support ticket containing hidden markdown instructions tricked your RAG/agent assistant into encoding internal customer emails into a markdown image URL rendered by an agent's browser. Run the incident war-room: containment, blast-radius scoping, and structural elimination of the exfiltration channel. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Immediately disables external image/link rendering (CSP) and revokes affected session tokens while preserving forensic traces.","Audits gateway logs to enumerate every affected tenant/record for breach-notification timelines (GDPR/SOC 2).","Eliminates the class of vulnerability structurally: strict Content-Security-Policy, URL allowlists, data/instruction separation, and egress proxies."],"common_red_flag":"Tries to blacklist the specific attacker phrase instead of closing the markdown/CSP egress exfiltration channel."},{"round_number":3,"round_type":"Coding / Architecture Implementation","title":"Deterministic Inline Policy-as-Code & Secrets Redaction Proxy","time_minutes":45,"question":"Implement a Python policy middleware that scans outgoing prompts and incoming tool calls for API keys, SSNs, and unauthorized tool scopes, applies deterministic redaction with reversible/non-reversible modes, and emits a SHA-256 signed JSON audit receipt for every decision. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Uses deterministic, fail-closed policy evaluation (deny by default on parser error or unknown tool).","Redacts high-entropy secrets and structured PII cleanly without logging raw sensitive values into the audit receipt.","Computes canonical JSON hashes for reproducible policy-replay diffs in CI."],"common_red_flag":"Fails open on malformed payloads or accidentally writes unredacted secrets into debug logs or audit receipts."},{"round_number":4,"round_type":"Evaluation, Safety & Governance","title":"Automated Red-Teaming & SR 11-7 / NIST AI RMF / ISO 42001 Audit","time_minutes":45,"question":"An enterprise bank requires SR 11-7 model risk signoff and ISO 42001 alignment before approving your AI platform. Design the continuous automated red-teaming pipeline, adversarial benchmark tracking, model inventory/lineage register, and release-blocking security signoff workflow. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Maps concrete technical controls (attack success rate, false-positive rate, drift monitors) directly to NIST AI RMF / SR 11-7 artifacts.","Continuously mutates adversarial attack suites (OWASP LLM Top 10) to avoid overfitting to static jailbreak lists.","Maintains clear separation of duties between model developers and independent validation/security signoff."],"common_red_flag":"Produces static compliance PDFs disconnected from live automated red-teaming and CI release gates."},{"round_number":5,"round_type":"Tradeoffs & Business Impact","title":"Security Friction & Latency vs. Enterprise Deal Velocity","time_minutes":40,"question":"Product teams complain that strict AI gateway guardrails cause a 9% false-positive block rate and 150ms latency, slowing adoption, while the CISO refuses to relax controls. How do you design risk-tiered controls that unblock product velocity while accelerating enterprise security-review approvals? [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Tiers guardrails by data sensitivity and action blast radius (lightweight checks for read-only public data, strict gates for PII/writes).","Measures false-positive rate alongside attack-block rate and uses async shadow logging to tune classifiers before hard blocking.","Turns verified audit receipts and zero-trust posture into a sales accelerator that shortens enterprise procurement cycles."],"common_red_flag":"Applies maximum-friction blocking uniformly to low-risk internal tools or compromises core data-isolation controls for speed."}]},{"schema":"all_market_ai_jobs.interview_pack.v1","job_family_id":"JF10","job_family":"JF10 · Clinical, Bio & Regulated AI","seniority":"Senior","seniority_calibration":{"scope":"a multi-service production system with strict latency, accuracy, and cost SLAs","focus_note":"Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs."},"total_duration_minutes":225,"corpus_context":{"observed_postings_count":12,"top_stacks":[{"stack":"Python","mentions":7,"source":"observed_family_postings"},{"stack":"PyTorch","mentions":5,"source":"observed_family_postings"},{"stack":"Hugging Face","mentions":4,"source":"observed_family_postings"},{"stack":"AWS / Bedrock","mentions":3,"source":"observed_family_postings"}],"top_companies":[{"company":"Samsung Research America (SRA)","open_roles":2},{"company":"Antares Therapeutics","open_roles":1},{"company":"Axle","open_roles":1}]},"rounds":[{"round_number":1,"round_type":"System Design","title":"HIPAA/FHIR-Integrated Clinical Decision Support Architecture","time_minutes":50,"question":"Design a clinical AI summarization and triage service integrated with Epic via HL7/FHIR using Python, PyTorch, Hugging Face. Cover PHI boundary isolation, zero-retention model endpoints, deterministic provenance linking back to chart notes, clinician signoff workflows, and FDA 21 CFR Part 11 auditability. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Enforces strict HIPAA BAA/zero-data-retention inference boundaries and encrypts PHI in transit and at rest with tenant-managed keys.","Links every clinical extraction or summary bullet to exact FHIR resource IDs and chart character offsets for rapid clinician verification.","Designs immutable, timestamped audit trails capturing model version, prompt hash, clinician edits, and final signoff."],"common_red_flag":"Sends raw PHI to non-BAA endpoints or omits source-chart traceability for clinician verification."},{"round_number":2,"round_type":"Production Debugging / Incident War-Room","title":"Subgroup Accuracy Drift & PHI Leakage in Telemetry Logs","time_minutes":45,"question":"A hospital partner flags that your radiology/clinical model's sensitivity dropped 11% on a specific scanner/patient demographic after a hospital EHR upgrade, and an engineer discovers unredacted patient MRNs in application error logs. Walk through your dual clinical-safety and HIPAA-incident response. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Immediately halts/purges PHI-bearing log pipelines, notifies Privacy/Compliance per HIPAA breach protocol, and locks down log scrubbing.","Isolates clinical drift by stratifying performance across scanner/EHR site, code-set changes (ICD-10/LOINC), and demographic subgroups.","Activates clinical fallback/abstention mode for affected cohorts until validated recalibration passes QA signoff."],"common_red_flag":"Treats PHI in logs casually or aggregates overall AUC without slicing performance by site, device, and patient subgroup."},{"round_number":3,"round_type":"Coding / Architecture Implementation","title":"Deterministic PHI De-Identification & Clinical Provenance Verifier","time_minutes":45,"question":"Implement a Python module that scrubs HIPAA Safe Harbor identifiers (MRN, DOB, phone, email, patient name patterns) from clinical notes before non-PHI analytics, and validates that every clinical claim emitted by an LLM includes a verified FHIR observation/note reference and confidence/abstention flag. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Uses deterministic, testable redaction rules with clear false-negative auditing and preserves clinical tokens (dosages, lab units).","Rejects unsupported clinical assertions cleanly with an explicit `ABSTAIN_REQUIRES_CLINICIAN_REVIEW` status.","Emits structured verification receipts with SHA-256 input/output digests and zero raw PHI in metadata."],"common_red_flag":"Accidentally strips critical clinical numbers (e.g., lab values or medication doses) or fails to flag uncited medical claims."},{"round_number":4,"round_type":"Evaluation, Safety & Governance","title":"FDA SaMD Validation, Subgroup Bias & Clinical Abstention Gates","time_minutes":45,"question":"Design the validation and regulatory governance package for a clinical AI model transitioning from research prototype to hospital deployment. Cover locked vs. adaptive model governance (PCCP), subgroup sensitivity/specificity parity, clinician-in-the-loop study design, and post-market surveillance. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Defines clinically meaningful primary endpoints (sensitivity, NPV, time-to-treatment) rather than generic NLP scores.","Requires multi-site external validation across demographic subgroups and documents failure/abstention operating boundaries.","Aligns version locking, change-control documentation, and post-market drift monitoring with FDA SaMD / GxP expectations."],"common_red_flag":"Relies on single-site retrospective accuracy and ignores post-market drift monitoring or clinician workflow validation."},{"round_number":5,"round_type":"Tradeoffs & Business Impact","title":"Sensitivity vs. Specificity, Alert Fatigue & Regulatory Scope","time_minutes":40,"question":"Raising your clinical triage model's sensitivity from 92% to 98% doubles false-positive alerts for busy nurses, causing clinicians to ignore notifications. Meanwhile, narrowing the product claim could shorten FDA clearance by 9 months. How do you navigate the clinical, UX, and go-to-market tradeoffs? [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Quantifies positive predictive value (PPV) under real disease prevalence to model exact clinician alert load per shift.","Designs tiered urgency thresholds and high-signal workflow UX rather than binary noisy popups.","Evaluates non-device clinical workflow assistance vs. regulated SaMD diagnostic claims transparently with Regulatory Affairs."],"common_red_flag":"Optimizes ROC-AUC in isolation while ignoring real-world prevalence, nurse alert fatigue, and regulatory claim boundaries."}]},{"schema":"all_market_ai_jobs.interview_pack.v1","job_family_id":"JF11","job_family":"JF11 · Forward-Deployed & AI Solutions/GTM","seniority":"Senior","seniority_calibration":{"scope":"a multi-service production system with strict latency, accuracy, and cost SLAs","focus_note":"Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs."},"total_duration_minutes":225,"corpus_context":{"observed_postings_count":149,"top_stacks":[{"stack":"Python","mentions":59,"source":"observed_family_postings"},{"stack":"TypeScript / Next.js / React","mentions":29,"source":"observed_family_postings"},{"stack":"AWS / Bedrock","mentions":28,"source":"observed_family_postings"},{"stack":"GCP / Vertex AI","mentions":26,"source":"observed_family_postings"}],"top_companies":[{"company":"Deloitte","open_roles":8},{"company":"databricks","open_roles":6},{"company":"Lyric","open_roles":4}]},"rounds":[{"round_number":1,"round_type":"System Design","title":"60-Day Enterprise VPC Pilot Wired Into CRM/ERP Systems","time_minutes":50,"question":"A Fortune 500 prospect wants a 60-day production pilot wiring AI workflows into their Salesforce/SAP/ServiceNow stack inside their private VPC with SSO/RBAC using Python, TypeScript / Next.js / React, AWS / Bedrock. Architect a deployment that ships value in Week 2 without creating unmaintainable one-off consulting glue. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Scopes a thin, high-ROI vertical slice first with clear baseline KPIs and read-only shadow mode before write-back.","Isolates customer-specific connectors behind a clean adapter interface so core orchestration stays reusable across accounts.","Addresses enterprise SSO (SAML/OIDC), VPC peering/PrivateLink, audit logging, and zero-retention LLM endpoints upfront."],"common_red_flag":"Promises a full multi-system transformation in 60 days or hardcodes customer schemas directly into core product code."},{"round_number":2,"round_type":"Production Debugging / Incident War-Room","title":"Live Executive Demo Breakdown & Security-Review Blocker","time_minutes":45,"question":"Two hours before a C-suite pilot signoff demo, the customer's sandbox OAuth token expires, a messy real PDF breaks your extraction schema, and InfoSec raises a last-minute objection about data residency. Walk through how you recover the demo honestly and unblock the production deal. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Recovers gracefully with deterministic fallback fixtures/cached traces while being 100% transparent about live vs. replayed state.","Fixes the parser schema defensively (graceful partial extraction + confidence flags) rather than hiding errors.","Answers InfoSec concretely with architecture diagrams, regional VPC/Bedrock/Vertex residency facts, and written BAA/DPA commitments."],"common_red_flag":"Fakes live results dishonestly during an executive demo or hand-waves InfoSec data-residency objections."},{"round_number":3,"round_type":"Coding / Architecture Implementation","title":"Schema-Validated Enterprise Connector & Fallback Telemetry Wrapper","time_minutes":45,"question":"Build a Python/TypeScript customer integration adapter that ingests unstructured customer documents, extracts a strict JSON schema via an LLM interface, retries once on schema-validation failure with structured error feedback, and logs per-document latency, token cost, and confidence metrics for the pilot scorecard. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Enforces strict schema validation (types, required fields, enum bounds) with bounded retry and clean fallback to human review queue.","Separates transport/auth retries from LLM schema-repair retries and records full pilot ROI telemetry.","Writes clean, modular code that another engineer can hand off to customer ops without tribal knowledge."],"common_red_flag":"Uses fragile string parsing on raw LLM output without schema validation or observability for pilot acceptance criteria."},{"round_number":4,"round_type":"Evaluation, Safety & Governance","title":"Customer Acceptance Evals & Enterprise Zero-Retention Governance","time_minutes":45,"question":"How do you turn a vague executive goal ('make our analysts 5x faster') into a binding 30-day pilot acceptance rubric with measurable accuracy, latency, and security signoff criteria that converts a PoC into an annual enterprise contract? [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Co-authors a 50–100 example customer gold dataset in Week 1 and baselines current human accuracy/time before deploying AI.","Defines quantitative exit criteria (e.g., >=90% extraction accuracy, <3s latency, 0 PII leaks, InfoSec signoff) agreed upon by sponsor.","Feeds recurring customer gaps back into core product engineering as structured, prioritized RFCs."],"common_red_flag":"Runs an open-ended PoC with no baseline metrics or agreed-upon production conversion criteria."},{"round_number":5,"round_type":"Tradeoffs & Business Impact","title":"Custom Forward-Deployed Services vs. Productized Gross Margin","time_minutes":40,"question":"Your largest prospective account ($1.2M ARR) demands three bespoke ERP integrations and custom fine-tuning that will consume 2 forward-deployed engineers for 4 months. How do you evaluate the deal economics, negotiate scope, and protect SaaS gross margin? [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Separates reusable platform capabilities (worth building into core) from true one-off customer glue (price as NRE or defer).","Quantifies fully loaded FDE cost and opportunity cost against ARR, expansion potential, and strategic lighthouse value.","Proposes a phased SOW: ship core value using standard connectors first, gate bespoke work on Phase 1 expansion milestones."],"common_red_flag":"Says yes to every custom request without pricing services or considering long-term maintenance drag on the product team."}]},{"schema":"all_market_ai_jobs.interview_pack.v1","job_family_id":"JF12","job_family":"JF12 · AI Product, Design & Governance Ops","seniority":"Senior","seniority_calibration":{"scope":"a multi-service production system with strict latency, accuracy, and cost SLAs","focus_note":"Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs."},"total_duration_minutes":225,"corpus_context":{"observed_postings_count":51,"top_stacks":[{"stack":"AI Coding & Workflow Tools (Cursor / n8n / Zapier)","mentions":4,"source":"observed_family_postings"},{"stack":"AWS / Bedrock","mentions":4,"source":"observed_family_postings"},{"stack":"Anthropic / Claude","mentions":3,"source":"observed_family_postings"},{"stack":"GCP / Vertex AI","mentions":3,"source":"observed_family_postings"}],"top_companies":[{"company":"Bjak","open_roles":5},{"company":"capco","open_roles":2},{"company":"Thiga","open_roles":2}]},"rounds":[{"round_number":1,"round_type":"System Design","title":"Eval-Driven Product Spec & Human-in-the-Loop UX Architecture","time_minutes":50,"question":"Write the architecture and product spec for a probabilistic enterprise AI feature (e.g., automated contract redlining or support-ticket resolution) operating on AI Coding & Workflow Tools (Cursor / n8n / Zapier), AWS / Bedrock, Anthropic / Claude. Define explicit precision/recall/latency budgets, confidence-tiered human-override UX, and fallback states when the model abstains. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Replaces vague static PRD prose with concrete eval-driven acceptance thresholds, failure-mode taxonomy, and abstention UX.","Designs progressive-disclosure UX (inline source citations, diff view, 1-click accept/edit/reject) that captures structured user feedback.","Aligns latency budgets with user workflow context (streaming interactive vs. async background batch)."],"common_red_flag":"Writes a traditional deterministic PRD that assumes 100% model accuracy and omits citation, override, and fallback flows."},{"round_number":2,"round_type":"Production Debugging / Incident War-Room","title":"Post-Launch Hallucination Complaint Spike & Trust Erosion","time_minutes":45,"question":"Two weeks after launching an AI drafting feature, enterprise NPS drops 14 points and two design partners threaten churn citing subtle policy hallucinations, even though automated thumbs-up clicks look steady at 78%. Lead the cross-functional triage across product, engineering, and customer success. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Recognizes survivorship/selection bias in voluntary thumbs-up metrics and audits real edit-distance, abandonment, and support escalations.","Categorizes top failure modes by severity (high-trust-damage hallucinations vs. minor style edits) and ships immediate UX guardrails/abstention.","Communicates transparently with design partners using concrete fix timelines and updated eval scorecards."],"common_red_flag":"Cites vanity thumbs-up percentages to dismiss customer complaints instead of auditing high-severity failure slices."},{"round_number":3,"round_type":"Coding / Architecture Implementation","title":"Structured Eval-Scorecard Schema & Release-Gate Specification","time_minutes":45,"question":"Design a machine-readable JSON/YAML eval-scorecard schema and Python validator (or detailed spec) that encodes release gates across quality, safety, latency, and unit cost—automatically blocking launch if any critical slice regresses or if human-override rate exceeds target bounds. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Encodes hard blocking thresholds (safety, citation accuracy, P95 latency, cost/task) separately from advisory metrics.","Requires stratified slice reporting (new users, high-risk domains, edge inputs) so averages cannot hide localized failures.","Integrates cleanly into engineering CI and executive launch-readiness reviews with clear owner signoff fields."],"common_red_flag":"Collapses everything into a single opaque composite score that hides critical safety or unit-cost regressions."},{"round_number":4,"round_type":"Evaluation, Safety & Governance","title":"EU AI Act & NIST AI RMF Risk-Register Launch Governance","time_minutes":45,"question":"Your company is launching an AI workflow product across US and EU enterprise customers. Design a practical AI Governance Ops workflow—covering EU AI Act risk classification, NIST AI RMF risk registers, vendor model-change notifications, and Legal/Security signoff—that protects the company without turning every minor prompt tweak into a 6-week committee. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Implements risk-tiered governance: lightweight self-serve CI gates for low-risk UX/prompt changes vs. full review for new data/autonomy tiers.","Maintains a living model & vendor inventory tracking data retention, sub-processors, eval receipts, and incident playbooks.","Defines clear RACI ownership across Product, Engineering, Legal, and Security with SLA-backed review turnarounds."],"common_red_flag":"Creates heavy bureaucracy that blocks low-risk iteration or skips EU AI Act / data-governance classification altogether."},{"round_number":5,"round_type":"Tradeoffs & Business Impact","title":"Build-vs-Buy Model Strategy, Unit Economics & Pricing Model","time_minutes":40,"question":"Your AI feature drives strong adoption, but power users generate $42/seat/month in token costs on a $29/seat SaaS tier, crushing gross margin. Present a product, technical-routing, and packaging/pricing plan to restore 75%+ gross margin without stalling adoption. [Senior calibration: scope this for a multi-service production system with strict latency, accuracy, and cost SLAs. Emphasize failure-domain isolation, concrete latency/cost budgets, automated release gates, and cross-team tradeoffs.]","strong_hire_signals":["Analyzes token-cost distribution by user decile and workflow type to isolate margin-negative heavy usage.","Combines technical levers (tiered model routing, prompt caching, bounded context) with commercial levers (usage tiers, credit packs, enterprise add-ons).","Models sensitivity of churn and expansion revenue against pricing changes before rolling out to existing accounts."],"common_red_flag":"Suggests throttling all users arbitrarily or hopes token prices drop on their own without restructuring routing or packaging."}]}]}</script>
+<script>
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "signal_desk_interview_rubric_v1";
+  const dataEl = document.getElementById("interview-packs-data");
+  const trackGrid = document.getElementById("trackGrid");
+  const trackDossier = document.getElementById("trackDossier");
+  const roundsStack = document.getElementById("roundsStack");
+  const printBtn = document.getElementById("printBtn");
+
+  if (!dataEl) return;
+  const payload = JSON.parse(dataEl.textContent || "{}");
+  const tracks = Array.isArray(payload.tracks) ? payload.tracks : [];
+  if (!tracks.length) return;
+
+  const trackById = Object.create(null);
+  tracks.forEach(function (t) { trackById[t.job_family_id] = t; });
+
+  let activeTrackId = tracks[0].job_family_id;
+  const hashId = (window.location.hash || "").replace(/^#/, "").toUpperCase();
+  if (hashId && trackById[hashId]) {
+    activeTrackId = hashId;
+  }
+
+  // Timer state keyed by "<familyId>:r<roundNumber>"
+  const timers = Object.create(null);
+  let activeInterval = null;
+
+  function loadRubricState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (_err) {
+      return {};
+    }
+  }
+
+  function saveRubricState(state) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (_err) {}
+  }
+
+  let rubricState = loadRubricState();
+
+  function signalKey(familyId, roundNumber, signalIdx) {
+    return familyId + ":r" + roundNumber + ":s" + signalIdx;
+  }
+
+  function countTrackChecks(track) {
+    let checked = 0;
+    let total = 0;
+    track.rounds.forEach(function (rnd) {
+      rnd.strong_hire_signals.forEach(function (_sig, idx) {
+        total += 1;
+        if (rubricState[signalKey(track.job_family_id, rnd.round_number, idx)]) {
+          checked += 1;
+        }
+      });
+    });
+    return { checked: checked, total: total };
+  }
+
+  function countRoundChecks(familyId, rnd) {
+    let checked = 0;
+    rnd.strong_hire_signals.forEach(function (_sig, idx) {
+      if (rubricState[signalKey(familyId, rnd.round_number, idx)]) {
+        checked += 1;
+      }
+    });
+    return checked;
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function shortFamilyName(fullLabel) {
+    const parts = String(fullLabel || "").split("·");
+    return parts.length > 1 ? parts[1].trim() : fullLabel;
+  }
+
+  function formatMMSS(totalSeconds) {
+    const clamped = Math.max(0, Math.floor(totalSeconds));
+    const mins = Math.floor(clamped / 60);
+    const secs = clamped % 60;
+    return String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+  }
+
+  function timerKey(familyId, roundNumber) {
+    return familyId + ":r" + roundNumber;
+  }
+
+  function getTimer(familyId, rnd) {
+    const key = timerKey(familyId, rnd.round_number);
+    if (!timers[key]) {
+      const totalSec = Number(rnd.time_minutes || 45) * 60;
+      timers[key] = {
+        totalSeconds: totalSec,
+        remainingSeconds: totalSec,
+        running: false,
+      };
+    }
+    return timers[key];
+  }
+
+  function stopAllTimers() {
+    Object.keys(timers).forEach(function (k) {
+      timers[k].running = false;
+    });
+    if (activeInterval !== null) {
+      window.clearInterval(activeInterval);
+      activeInterval = null;
+    }
+  }
+
+  function ensureTicker() {
+    if (activeInterval !== null) return;
+    activeInterval = window.setInterval(function () {
+      let anyRunning = false;
+      Object.keys(timers).forEach(function (k) {
+        const t = timers[k];
+        if (t.running) {
+          anyRunning = true;
+          if (t.remainingSeconds > 0) {
+            t.remainingSeconds -= 1;
+          }
+          if (t.remainingSeconds <= 0) {
+            t.remainingSeconds = 0;
+            t.running = false;
+          }
+          updateTimerDom(k, t);
+        }
+      });
+      if (!anyRunning && activeInterval !== null) {
+        window.clearInterval(activeInterval);
+        activeInterval = null;
+      }
+    }, 1000);
+  }
+
+  function updateTimerDom(key, t) {
+    const card = roundsStack.querySelector('[data-timer-key="' + key + '"]');
+    if (!card) return;
+    const readout = card.querySelector(".timer-readout");
+    const badge = card.querySelector(".timer-state");
+    const fill = card.querySelector(".timer-bar-fill");
+    const startBtn = card.querySelector('[data-timer-action="start"]');
+    const pauseBtn = card.querySelector('[data-timer-action="pause"]');
+
+    const isDone = t.remainingSeconds <= 0;
+    const isFresh = t.remainingSeconds === t.totalSeconds;
+    const pctElapsed = t.totalSeconds > 0
+      ? Math.min(100, Math.max(0, ((t.totalSeconds - t.remainingSeconds) / t.totalSeconds) * 100))
+      : 0;
+
+    if (readout) {
+      readout.textContent = formatMMSS(t.remainingSeconds);
+      readout.classList.toggle("running", t.running);
+      readout.classList.toggle("done", isDone);
+    }
+    if (badge) {
+      badge.classList.remove("running", "done");
+      if (isDone) {
+        badge.textContent = "TIME UP";
+        badge.classList.add("done");
+      } else if (t.running) {
+        badge.textContent = "RUNNING";
+        badge.classList.add("running");
+      } else if (!isFresh) {
+        badge.textContent = "PAUSED";
+      } else {
+        badge.textContent = "READY";
+      }
+    }
+    if (fill) {
+      fill.style.width = pctElapsed.toFixed(1) + "%";
+    }
+    if (startBtn) {
+      startBtn.disabled = t.running || isDone;
+    }
+    if (pauseBtn) {
+      pauseBtn.disabled = !t.running;
+    }
+  }
+
+  function renderTrackSelector() {
+    const htmlParts = tracks.map(function (t) {
+      const isActive = t.job_family_id === activeTrackId;
+      const obs = Number(t.corpus_context.observed_postings_count || 0);
+      const prog = countTrackChecks(t);
+      const progClass = prog.checked > 0 ? "track-progress-mini has-checks" : "track-progress-mini";
+      return (
+        '<button type="button" role="tab" aria-selected="' + (isActive ? "true" : "false") + '" ' +
+        'class="track-btn' + (isActive ? " active" : "") + '" data-track-id="' + escapeHtml(t.job_family_id) + '">' +
+          '<div class="track-btn-top">' +
+            '<span class="track-id">' + escapeHtml(t.job_family_id) + '</span>' +
+            '<span class="track-count">' + obs.toLocaleString() + ' live</span>' +
+          '</div>' +
+          '<div class="track-name">' + escapeHtml(shortFamilyName(t.job_family)) + '</div>' +
+          '<div class="' + progClass + '">Rubric: ' + prog.checked + '/' + prog.total + ' signals</div>' +
+        '</button>'
+      );
+    });
+    trackGrid.innerHTML = htmlParts.join("");
+  }
+
+  function renderDossier(track) {
+    const ctx = track.corpus_context;
+    const obsCount = Number(ctx.observed_postings_count || 0);
+    const sharePct = payload.total_postings > 0
+      ? ((obsCount / payload.total_postings) * 100).toFixed(1)
+      : "0.0";
+    const prog = countTrackChecks(track);
+    const progPct = prog.total > 0 ? ((prog.checked / prog.total) * 100).toFixed(1) : "0.0";
+
+    const stacksHtml = (ctx.top_stacks || []).map(function (s) {
+      const numText = Number(s.mentions || 0) > 0
+        ? String(s.mentions) + " JDs"
+        : "baseline";
+      return (
+        '<span class="stack-chip">' +
+          '<span>' + escapeHtml(s.stack) + '</span>' +
+          '<span class="chip-num">' + escapeHtml(numText) + '</span>' +
+        '</span>'
+      );
+    }).join("");
+
+    let companiesHtml = "";
+    if (ctx.top_companies && ctx.top_companies.length) {
+      companiesHtml = '<ul class="company-list">' + ctx.top_companies.map(function (c) {
+        const roleWord = Number(c.open_roles) === 1 ? "role" : "roles";
+        return (
+          '<li class="company-item">' +
+            '<span class="company-name">' + escapeHtml(c.company) + '</span>' +
+            '<span class="company-roles">' + Number(c.open_roles).toLocaleString() + ' ' + roleWord + '</span>' +
+          '</li>'
+        );
+      }).join("") + '</ul>';
+    } else {
+      companiesHtml = '<div class="ctx-note">No live postings observed in current snapshot; using canonical track rubric.</div>';
+    }
+
+    trackDossier.innerHTML =
+      '<div class="dossier-head">' +
+        '<div>' +
+          '<div class="dossier-eyebrow">' +
+            escapeHtml(track.job_family_id) + ' &middot; ' + escapeHtml(track.seniority) + ' Loop &middot; ' +
+            Number(track.total_duration_minutes) + ' min (5 rounds)' +
+          '</div>' +
+          '<h2 class="dossier-title">' + escapeHtml(track.job_family) + '</h2>' +
+          '<p class="dossier-scope"><strong>Scope:</strong> ' +
+            escapeHtml(track.seniority_calibration.scope) + '. ' +
+            escapeHtml(track.seniority_calibration.focus_note) +
+          '</p>' +
+        '</div>' +
+        '<div class="rubric-summary-box">' +
+          '<div class="rubric-summary-row">' +
+            '<span>TRACK RUBRIC</span>' +
+            '<span class="rubric-score" id="dossierRubricScore">' + prog.checked + ' / ' + prog.total + '</span>' +
+          '</div>' +
+          '<div class="progress-track"><div class="progress-fill" id="dossierRubricFill" style="width:' + progPct + '%"></div></div>' +
+          '<button type="button" class="btn-subtle" id="resetTrackRubricBtn">Reset Track Rubric</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="dossier-grid">' +
+        '<div class="ctx-card">' +
+          '<div class="ctx-label">Observed Live Postings</div>' +
+          '<div class="ctx-big">' + obsCount.toLocaleString() + '</div>' +
+          '<div class="ctx-note">' + sharePct + '% of ' + Number(payload.total_postings || 0).toLocaleString() + '-posting SQLite corpus</div>' +
+        '</div>' +
+        '<div class="ctx-card">' +
+          '<div class="ctx-label">Top 4 Observed Stacks</div>' +
+          '<div class="chip-list">' + stacksHtml + '</div>' +
+        '</div>' +
+        '<div class="ctx-card">' +
+          '<div class="ctx-label">Top Hiring Companies</div>' +
+          companiesHtml +
+        '</div>' +
+      '</div>';
+
+    const resetBtn = document.getElementById("resetTrackRubricBtn");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        track.rounds.forEach(function (rnd) {
+          rnd.strong_hire_signals.forEach(function (_sig, idx) {
+            delete rubricState[signalKey(track.job_family_id, rnd.round_number, idx)];
+          });
+        });
+        saveRubricState(rubricState);
+        renderAll();
+      });
+    }
+  }
+
+  function renderRounds(track) {
+    const cardsHtml = track.rounds.map(function (rnd) {
+      const tKey = timerKey(track.job_family_id, rnd.round_number);
+      const t = getTimer(track.job_family_id, rnd);
+      const roundChecked = countRoundChecks(track.job_family_id, rnd);
+      const roundTotal = rnd.strong_hire_signals.length;
+
+      const signalsHtml = rnd.strong_hire_signals.map(function (sig, idx) {
+        const sKey = signalKey(track.job_family_id, rnd.round_number, idx);
+        const isChecked = Boolean(rubricState[sKey]);
+        return (
+          '<label class="signal-item' + (isChecked ? " checked" : "") + '">' +
+            '<input type="checkbox" data-signal-key="' + escapeHtml(sKey) + '" data-round-num="' + rnd.round_number + '"' +
+              (isChecked ? " checked" : "") + '>' +
+            '<span class="signal-text">' + escapeHtml(sig) + '</span>' +
+          '</label>'
+        );
+      }).join("");
+
+      return (
+        '<article class="round-card" data-timer-key="' + escapeHtml(tKey) + '" data-round-num="' + rnd.round_number + '">' +
+          '<div class="round-head">' +
+            '<div class="round-meta">' +
+              '<div class="round-kicker">' +
+                '<span class="round-num-badge">Round ' + Number(rnd.round_number) + '</span>' +
+                '<span class="round-type-label">' + escapeHtml(rnd.round_type) + '</span>' +
+                '<span>&middot; ' + Number(rnd.time_minutes) + ' min</span>' +
+              '</div>' +
+              '<h3 class="round-title">' + escapeHtml(rnd.title) + '</h3>' +
+            '</div>' +
+            '<div class="timer-box" aria-label="Round ' + Number(rnd.round_number) + ' countdown timer">' +
+              '<span class="timer-readout">' + formatMMSS(t.remainingSeconds) + '</span>' +
+              '<span class="timer-state">READY</span>' +
+              '<button type="button" class="timer-btn start" data-timer-action="start" data-timer-target="' + escapeHtml(tKey) + '">Start</button>' +
+              '<button type="button" class="timer-btn" data-timer-action="pause" data-timer-target="' + escapeHtml(tKey) + '">Pause</button>' +
+              '<button type="button" class="timer-btn" data-timer-action="reset" data-timer-target="' + escapeHtml(tKey) + '">Reset</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="timer-bar"><div class="timer-bar-fill"></div></div>' +
+          '<div class="round-body">' +
+            '<div class="prompt-box">' +
+              '<div class="prompt-label">Interview Prompt</div>' +
+              '<p class="prompt-text">' + escapeHtml(rnd.question) + '</p>' +
+            '</div>' +
+            '<div class="rubric-block">' +
+              '<div class="rubric-head">' +
+                '<span class="rubric-title">Strong-Hire Signal Rubric</span>' +
+                '<span class="rubric-count" data-round-count="' + rnd.round_number + '">' + roundChecked + ' / ' + roundTotal + ' checked</span>' +
+              '</div>' +
+              '<div class="signal-list">' + signalsHtml + '</div>' +
+            '</div>' +
+            '<details class="red-flag-box">' +
+              '<summary>Common Red Flag</summary>' +
+              '<div class="red-flag-body">' + escapeHtml(rnd.common_red_flag) + '</div>' +
+            '</details>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join("");
+
+    roundsStack.innerHTML = cardsHtml;
+
+    track.rounds.forEach(function (rnd) {
+      const tKey = timerKey(track.job_family_id, rnd.round_number);
+      updateTimerDom(tKey, getTimer(track.job_family_id, rnd));
+    });
+  }
+
+  function renderAll() {
+    const track = trackById[activeTrackId] || tracks[0];
+    renderTrackSelector();
+    renderDossier(track);
+    renderRounds(track);
+  }
+
+  // Delegate track selection
+  trackGrid.addEventListener("click", function (ev) {
+    const btn = ev.target.closest("[data-track-id]");
+    if (!btn) return;
+    const nextId = btn.getAttribute("data-track-id");
+    if (!nextId || !trackById[nextId] || nextId === activeTrackId) return;
+    stopAllTimers();
+    activeTrackId = nextId;
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, "", "#" + nextId);
+    }
+    renderAll();
+  });
+
+  // Delegate timer buttons
+  roundsStack.addEventListener("click", function (ev) {
+    const btn = ev.target.closest("[data-timer-action]");
+    if (!btn) return;
+    const action = btn.getAttribute("data-timer-action");
+    const targetKey = btn.getAttribute("data-timer-target");
+    const t = timers[targetKey];
+    if (!t) return;
+
+    if (action === "start") {
+      if (t.remainingSeconds <= 0) {
+        t.remainingSeconds = t.totalSeconds;
+      }
+      t.running = true;
+      updateTimerDom(targetKey, t);
+      ensureTicker();
+    } else if (action === "pause") {
+      t.running = false;
+      updateTimerDom(targetKey, t);
+    } else if (action === "reset") {
+      t.running = false;
+      t.remainingSeconds = t.totalSeconds;
+      updateTimerDom(targetKey, t);
+    }
+  });
+
+  // Delegate rubric checkbox persistence
+  roundsStack.addEventListener("change", function (ev) {
+    const cb = ev.target;
+    if (!cb || cb.type !== "checkbox" || !cb.hasAttribute("data-signal-key")) return;
+    const sKey = cb.getAttribute("data-signal-key");
+    if (cb.checked) {
+      rubricState[sKey] = true;
+    } else {
+      delete rubricState[sKey];
+    }
+    saveRubricState(rubricState);
+
+    const item = cb.closest(".signal-item");
+    if (item) item.classList.toggle("checked", cb.checked);
+
+    const track = trackById[activeTrackId];
+    if (!track) return;
+
+    const roundNum = Number(cb.getAttribute("data-round-num"));
+    const rnd = track.rounds.find(function (r) { return r.round_number === roundNum; });
+    if (rnd) {
+      const rcEl = roundsStack.querySelector('[data-round-count="' + roundNum + '"]');
+      if (rcEl) {
+        rcEl.textContent = countRoundChecks(track.job_family_id, rnd) + " / " + rnd.strong_hire_signals.length + " checked";
+      }
+    }
+
+    const prog = countTrackChecks(track);
+    const scoreEl = document.getElementById("dossierRubricScore");
+    const fillEl = document.getElementById("dossierRubricFill");
+    if (scoreEl) scoreEl.textContent = prog.checked + " / " + prog.total;
+    if (fillEl) {
+      const pct = prog.total > 0 ? ((prog.checked / prog.total) * 100).toFixed(1) : "0.0";
+      fillEl.style.width = pct + "%";
+    }
+    renderTrackSelector();
+  });
+
+  if (printBtn) {
+    printBtn.addEventListener("click", function () {
+      window.print();
+    });
+  }
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
