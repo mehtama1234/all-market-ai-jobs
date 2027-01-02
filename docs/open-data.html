@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Desk &middot; Open-Data &amp; SHA-256 Reproducibility Hub</title>
+<meta name="description" content="Zero-CDN Signal Desk Open-Data and SHA-256 Reproducibility Hub with direct downloads, exact byte sizes, checksums, schema reference, and copyable verification snippets for 1,362 deduplicated AI postings.">
+<style>
+:root {
+  --paper: #f3ede2;
+  --card: #faf6ee;
+  --card-alt: #ede4d5;
+  --ink: #1f1b18;
+  --ink-muted: #574e46;
+  --ink-faint: #786d63;
+  --rule: #d8cebe;
+  --rule-strong: #b9ab96;
+  --rust: #9a4a22;
+  --rust-dark: #783717;
+  --rust-soft: #f2e1d5;
+  --rust-border: #d4a48a;
+  --shadow: 0 1px 2px rgba(31, 27, 24, 0.06), 0 8px 22px rgba(31, 27, 24, 0.05);
+  --radius: 8px;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--rust);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--rust-dark);
+  text-decoration: underline;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--card-alt);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(243, 237, 226, 0.96);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 0;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--card);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--rust);
+  font-weight: 700;
+}
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+}
+
+.nav-link:hover {
+  border-color: var(--rust);
+  color: var(--rust);
+  text-decoration: none;
+}
+
+.nav-link.active {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: var(--card);
+}
+
+/* Masthead */
+.masthead {
+  padding: 28px 0 18px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 8px;
+}
+
+.masthead h1 {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 3.6vw, 36px);
+  line-height: 1.16;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+}
+
+.lede {
+  margin: 0;
+  max-width: 840px;
+  color: var(--ink-muted);
+  font-size: 15px;
+}
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0 22px;
+}
+
+@media (max-width: 900px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 520px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+}
+
+.kpi-card {
+  background: var(--card);
+  border: 1px solid var(--rule-strong);
+  border-top: 3px solid var(--rust);
+  border-radius: var(--radius);
+  padding: 15px 16px;
+  box-shadow: var(--shadow);
+}
+
+.kpi-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.kpi-value {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-sub {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-faint);
+}
+
+/* Panels */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.panel-header h2 {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  color: var(--ink);
+}
+
+.panel-sub {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+/* Buttons */
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--rust);
+  border: 1px solid var(--rust);
+  color: var(--card);
+}
+
+.btn-primary:hover {
+  background: var(--rust-dark);
+  border-color: var(--rust-dark);
+  color: var(--card);
+  text-decoration: none;
+}
+
+.btn-secondary {
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  color: var(--ink);
+}
+
+.btn-secondary:hover {
+  border-color: var(--rust);
+  color: var(--rust);
+}
+
+.btn-secondary.copied {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--card);
+}
+
+/* Feed Cards */
+.feed-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 860px) {
+  .feed-grid { grid-template-columns: 1fr; }
+}
+
+.feed-card {
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  border-left: 3px solid var(--rust);
+  border-radius: 7px;
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.feed-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.feed-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.feed-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: var(--ink);
+  color: var(--card);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.feed-name {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.feed-mime {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+.feed-actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.feed-desc {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.feed-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--rule-strong);
+  background: var(--card);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.meta-chip strong {
+  color: var(--ink);
+}
+
+.hash-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 7px 10px;
+  overflow-x: auto;
+}
+
+.hash-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--rust-dark);
+  background: var(--rust-soft);
+  border: 1px solid var(--rust-border);
+  border-radius: 4px;
+  padding: 2px 6px;
+  flex-shrink: 0;
+}
+
+.hash-value {
+  background: transparent;
+  padding: 0;
+  font-size: 11.5px;
+  color: var(--ink);
+  word-break: break-all;
+}
+
+/* Local File Verifier */
+.verifier-bar {
+  margin-top: 16px;
+  padding: 13px 15px;
+  border-radius: 7px;
+  background: var(--card-alt);
+  border: 1px dashed var(--rule-strong);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.verifier-copy {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.verifier-copy strong {
+  color: var(--ink);
+}
+
+.verifier-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.file-input-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.file-input-label:hover {
+  border-color: var(--rust);
+  color: var(--rust);
+}
+
+.file-input-label input {
+  display: none;
+}
+
+.verifier-result {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink);
+}
+
+/* Snippets */
+.snippet-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.snippet-card {
+  border: 1px solid var(--rule-strong);
+  border-radius: 7px;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.snippet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--card-alt);
+  border-bottom: 1px solid var(--rule);
+  flex-wrap: wrap;
+}
+
+.snippet-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.snippet-sub {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-left: 8px;
+  font-family: var(--font-sans);
+  font-weight: 400;
+}
+
+pre.code-block {
+  margin: 0;
+  padding: 13px 15px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+/* Tabs & Tables */
+.pill-bar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pill-btn {
+  padding: 6px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pill-btn:hover {
+  border-color: var(--rust);
+  color: var(--rust);
+}
+
+.pill-btn.active {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: var(--card);
+}
+
+.tab-pane.hidden {
+  display: none;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  background: var(--card);
+}
+
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+table.data-table thead th {
+  background: var(--card-alt);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--rule-strong);
+  white-space: nowrap;
+}
+
+table.data-table thead th.num,
+table.data-table tbody td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+}
+
+table.data-table tbody td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+table.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+table.data-table tbody tr:hover {
+  background: var(--paper);
+}
+
+.col-name {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.col-mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-pill.ok {
+  background: var(--card-alt);
+  border: 1px solid var(--rule-strong);
+  color: var(--ink);
+}
+
+.status-pill.blocked {
+  background: var(--rust-soft);
+  border: 1px solid var(--rust-border);
+  color: var(--rust-dark);
+}
+
+/* Boundary Box */
+.boundary-box {
+  background: var(--card);
+  border: 1px solid var(--rule-strong);
+  border-left: 4px solid var(--rust);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-top: 22px;
+}
+
+.boundary-box h2 {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.boundary-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.boundary-list strong {
+  color: var(--ink);
+}
+
+/* Footer */
+.page-footer {
+  margin: 24px 0 36px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-faint);
+}
+
+.footer-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.footer-pill {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.footer-pill:hover {
+  border-color: var(--rust);
+  color: var(--rust);
+  text-decoration: none;
+}
+
+.sr-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">SD</span>
+      <span class="brand-name">Signal Desk</span>
+      <span class="brand-sub">Open-Data &amp; SHA-256 Hub</span>
+    </div>
+    <nav class="top-nav" aria-label="Primary Navigation">
+      <a class="nav-link" href="index.html">3-Way Web Atlas</a>
+      <a class="nav-link" href="digest.html">Market Pulse Digest</a>
+      <a class="nav-link" href="interviews.html">12-Track Interviews</a>
+      <a class="nav-link" href="comp-benchmark.html">Comp Benchmark</a>
+      <a class="nav-link" href="skills.html">Skills Matrix</a>
+      <a class="nav-link" href="matcher.html">Profile Matcher</a>
+      <a class="nav-link" href="trends.html">Market Trends</a>
+      <a class="nav-link active" href="open-data.html" aria-current="page">Open Data</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="masthead">
+    <div class="eyebrow">Public Data Exports &middot; Schema all_market_ai_jobs.feeds.v1 &middot; Built 2027-01-02 02:41:03 UTC &middot; Zero External CDNs</div>
+    <h1>Open-Data &amp; SHA-256 Reproducibility Hub</h1>
+    <p class="lede">
+      Cryptographically verifiable exports from <code>docs/exports/feed_manifest.json</code> and <code>STATE.json</code>.
+      Download the full deduplicated CSV (1,362 AI postings), compact JSON summary,
+      Atom 1.0 RSS feed (100 latest entries), and machine-readable SHA-256 manifest,
+      or reproduce the dataset locally with one-click verification commands.
+    </p>
+  </section>
+
+  <!-- 4-Up KPI Strip -->
+  <section class="kpi-grid" aria-label="Dataset Coverage Summary">
+    <div class="kpi-card">
+      <div class="kpi-label">Deduplicated AI Postings</div>
+      <div class="kpi-value">1,362</div>
+      <div class="kpi-sub">1,355 with full JD (99.5%)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Unique Employers</div>
+      <div class="kpi-value">873</div>
+      <div class="kpi-sub">9 audited public sources</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Raw Items Scanned</div>
+      <div class="kpi-value">4,211</div>
+      <div class="kpi-sub">5 archived trend snapshots</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Exported Public Feeds</div>
+      <div class="kpi-value">4 files</div>
+      <div class="kpi-sub">438,199 bytes (427.9 KiB)</div>
+    </div>
+  </section>
+
+  <!-- Section 1: Exported Feeds & SHA-256 Checksums -->
+  <section class="panel" id="feeds">
+    <div class="panel-header">
+      <div>
+        <h2>Exported Public Feeds &amp; SHA-256 Checksums</h2>
+        <p class="panel-sub">Direct static downloads with exact byte lengths, row counts, and 64-character SHA-256 verification digests.</p>
+      </div>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="df430d6b40527d9d5e4d52ab6ee9a69dbdaffdb39dad864d6ba16e11ab0bfece  all_market_ai_jobs.csv
+20f058e1a20abc1fca497bd9a60f7efbc8324b4a91bd0aae7f9ba47ab03870c7  all_market_summary.json
+6173b06f1373669b998eb435248f8343ecb30dd2bb7cfda0c66f4f71d8d2c506  ai_jobs_feed.xml
+199f4a80a0bde63609facebbe3ab89a43fa1e9f9054431a69f036e6bf8a97d25  feed_manifest.json" data-copy-label="Copy All SHA256SUMS">Copy All SHA256SUMS</button>
+    </div>
+
+    <div class="feed-grid">
+      <article class="feed-card">
+  <div class="feed-head">
+    <div class="feed-title-wrap">
+      <span class="feed-badge">CSV</span>
+      <div>
+        <h3 class="feed-name">all_market_ai_jobs.csv</h3>
+        <div class="feed-mime">text/csv</div>
+      </div>
+    </div>
+    <div class="feed-actions">
+      <a class="btn-primary" href="exports/all_market_ai_jobs.csv" download="all_market_ai_jobs.csv">Download</a>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="df430d6b40527d9d5e4d52ab6ee9a69dbdaffdb39dad864d6ba16e11ab0bfece" data-copy-label="Copy SHA-256">Copy SHA-256</button>
+    </div>
+  </div>
+  <p class="feed-desc">All deduplicated live AI job postings across audited open public APIs.</p>
+  <div class="feed-metrics">
+    <span class="meta-chip"><strong>1,362 rows</strong></span>
+    <span class="meta-chip">357,090 bytes (348.7 KiB)</span>
+    
+  </div>
+  <div class="hash-box">
+    <span class="hash-label">SHA-256</span>
+    <code class="hash-value">df430d6b40527d9d5e4d52ab6ee9a69dbdaffdb39dad864d6ba16e11ab0bfece</code>
+  </div>
+</article><article class="feed-card">
+  <div class="feed-head">
+    <div class="feed-title-wrap">
+      <span class="feed-badge">JSON</span>
+      <div>
+        <h3 class="feed-name">all_market_summary.json</h3>
+        <div class="feed-mime">application/json</div>
+      </div>
+    </div>
+    <div class="feed-actions">
+      <a class="btn-primary" href="exports/all_market_summary.json" download="all_market_summary.json">Download</a>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="20f058e1a20abc1fca497bd9a60f7efbc8324b4a91bd0aae7f9ba47ab03870c7" data-copy-label="Copy SHA-256">Copy SHA-256</button>
+    </div>
+  </div>
+  <p class="feed-desc">Compact API summary covering coverage, source receipts, job families, stacks, verticals, salaries, and trend deltas.</p>
+  <div class="feed-metrics">
+    <span class="meta-chip"><strong>1,362 postings</strong></span>
+    <span class="meta-chip">17,158 bytes (16.8 KiB)</span>
+    <span class="meta-chip">Schema: all_market_ai_jobs.summary.v1</span>
+  </div>
+  <div class="hash-box">
+    <span class="hash-label">SHA-256</span>
+    <code class="hash-value">20f058e1a20abc1fca497bd9a60f7efbc8324b4a91bd0aae7f9ba47ab03870c7</code>
+  </div>
+</article><article class="feed-card">
+  <div class="feed-head">
+    <div class="feed-title-wrap">
+      <span class="feed-badge">ATOM</span>
+      <div>
+        <h3 class="feed-name">ai_jobs_feed.xml</h3>
+        <div class="feed-mime">application/atom+xml</div>
+      </div>
+    </div>
+    <div class="feed-actions">
+      <a class="btn-primary" href="exports/ai_jobs_feed.xml" download="ai_jobs_feed.xml">Download</a>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="6173b06f1373669b998eb435248f8343ecb30dd2bb7cfda0c66f4f71d8d2c506" data-copy-label="Copy SHA-256">Copy SHA-256</button>
+    </div>
+  </div>
+  <p class="feed-desc">Atom 1.0 RSS feed of the latest 100 deduplicated live AI job postings.</p>
+  <div class="feed-metrics">
+    <span class="meta-chip"><strong>100 entries</strong></span>
+    <span class="meta-chip">62,094 bytes (60.6 KiB)</span>
+    
+  </div>
+  <div class="hash-box">
+    <span class="hash-label">SHA-256</span>
+    <code class="hash-value">6173b06f1373669b998eb435248f8343ecb30dd2bb7cfda0c66f4f71d8d2c506</code>
+  </div>
+</article><article class="feed-card">
+  <div class="feed-head">
+    <div class="feed-title-wrap">
+      <span class="feed-badge">MANIFEST</span>
+      <div>
+        <h3 class="feed-name">feed_manifest.json</h3>
+        <div class="feed-mime">application/json</div>
+      </div>
+    </div>
+    <div class="feed-actions">
+      <a class="btn-primary" href="exports/feed_manifest.json" download="feed_manifest.json">Download</a>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="199f4a80a0bde63609facebbe3ab89a43fa1e9f9054431a69f036e6bf8a97d25" data-copy-label="Copy SHA-256">Copy SHA-256</button>
+    </div>
+  </div>
+  <p class="feed-desc">Machine-readable SHA-256 verification manifest indexing all exported public feeds, exact byte sizes, counts, and schema identifiers.</p>
+  <div class="feed-metrics">
+    <span class="meta-chip"><strong>3 indexed feeds</strong></span>
+    <span class="meta-chip">1,857 bytes (1.8 KiB)</span>
+    <span class="meta-chip">Schema: all_market_ai_jobs.feeds.v1</span>
+  </div>
+  <div class="hash-box">
+    <span class="hash-label">SHA-256</span>
+    <code class="hash-value">199f4a80a0bde63609facebbe3ab89a43fa1e9f9054431a69f036e6bf8a97d25</code>
+  </div>
+</article>
+    </div>
+
+    <div class="verifier-bar">
+      <div class="verifier-copy">
+        <strong>In-Browser SHA-256 Verifier:</strong> Select any downloaded feed file from disk to compute its SHA-256 locally via Web Crypto and compare against this manifest.
+      </div>
+      <div class="verifier-controls">
+        <label class="file-input-label">
+          Verify Local File
+          <input type="file" id="localFileVerifyInput" accept=".csv,.json,.xml">
+        </label>
+        <span class="verifier-result" id="localVerifyOutput">No file checked yet.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Reproducibility Snippets -->
+  <section class="panel" id="reproducibility">
+    <div class="panel-header">
+      <div>
+        <h2>Copyable Reproducibility Snippets</h2>
+        <p class="panel-sub">Deterministic verification commands for shell (<code>curl</code> + <code>sha256sum</code>), Python (<code>csv</code> + <code>sqlite3</code>), and Atom 1.0 RSS readers.</p>
+      </div>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="https://mehtama1234.github.io/all-market-ai-jobs/exports/ai_jobs_feed.xml" data-copy-label="Copy Atom Feed URL">Copy Atom Feed URL</button>
+    </div>
+
+    <div class="snippet-grid">
+      <div class="snippet-card">
+        <div class="snippet-head">
+          <div>
+            <span class="snippet-title">1. Shell &middot; curl + sha256sum Verification</span>
+            <span class="snippet-sub">Fetch all 4 artifacts and verify every digest</span>
+          </div>
+          <button type="button" class="btn-secondary copy-btn" data-copy-target="snippetCurl" data-copy-label="Copy Shell">Copy Shell</button>
+        </div>
+        <pre class="code-block" id="snippetCurl"># 1. Download all public feeds from GitHub Pages
+BASE=&quot;https://mehtama1234.github.io/all-market-ai-jobs/exports&quot;
+curl -fsSL &quot;$BASE/all_market_ai_jobs.csv&quot; -o all_market_ai_jobs.csv
+curl -fsSL &quot;$BASE/all_market_summary.json&quot; -o all_market_summary.json
+curl -fsSL &quot;$BASE/ai_jobs_feed.xml&quot; -o ai_jobs_feed.xml
+curl -fsSL &quot;$BASE/feed_manifest.json&quot; -o feed_manifest.json
+
+# 2. Verify SHA-256 digests against published manifest
+cat &lt;&lt;&#x27;EOF&#x27; | sha256sum -c -
+df430d6b40527d9d5e4d52ab6ee9a69dbdaffdb39dad864d6ba16e11ab0bfece  all_market_ai_jobs.csv
+20f058e1a20abc1fca497bd9a60f7efbc8324b4a91bd0aae7f9ba47ab03870c7  all_market_summary.json
+6173b06f1373669b998eb435248f8343ecb30dd2bb7cfda0c66f4f71d8d2c506  ai_jobs_feed.xml
+199f4a80a0bde63609facebbe3ab89a43fa1e9f9054431a69f036e6bf8a97d25  feed_manifest.json
+EOF</pre>
+      </div>
+
+      <div class="snippet-card">
+        <div class="snippet-head">
+          <div>
+            <span class="snippet-title">2. Python &middot; Verified CSV to SQLite Loader</span>
+            <span class="snippet-sub">Checks SHA-256 before loading 1,362 rows into sqlite3</span>
+          </div>
+          <button type="button" class="btn-secondary copy-btn" data-copy-target="snippetPython" data-copy-label="Copy Python">Copy Python</button>
+        </div>
+        <pre class="code-block" id="snippetPython">import csv
+import hashlib
+import sqlite3
+from pathlib import Path
+
+EXPECTED_SHA256 = &quot;df430d6b40527d9d5e4d52ab6ee9a69dbdaffdb39dad864d6ba16e11ab0bfece&quot;
+csv_path = Path(&quot;docs/exports/all_market_ai_jobs.csv&quot;)
+
+# Verify file integrity before loading
+actual = hashlib.sha256(csv_path.read_bytes()).hexdigest()
+assert actual == EXPECTED_SHA256, f&quot;Checksum mismatch: {actual}&quot;
+
+# Load CSV into an in-memory SQLite table for deterministic SQL queries
+conn = sqlite3.connect(&quot;:memory:&quot;)
+with csv_path.open(&quot;r&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as fh:
+    reader = csv.DictReader(fh)
+    cols = reader.fieldnames or []
+    col_defs = &quot;, &quot;.join(f&#x27;&quot;{c}&quot; TEXT&#x27; for c in cols)
+    conn.execute(f&quot;CREATE TABLE postings ({col_defs})&quot;)
+    placeholders = &quot;, &quot;.join(&quot;?&quot; for _ in cols)
+    rows = [tuple(row[c] for c in cols) for row in reader]
+    conn.executemany(f&quot;INSERT INTO postings VALUES ({placeholders})&quot;, rows)
+
+top_families = conn.execute(
+    &quot;SELECT job_family, COUNT(*) AS n FROM postings GROUP BY job_family ORDER BY n DESC LIMIT 5&quot;
+).fetchall()
+print(f&quot;Loaded {len(rows):,} verified postings. Top families:&quot;, top_families)
+</pre>
+      </div>
+
+      <div class="snippet-card">
+        <div class="snippet-head">
+          <div>
+            <span class="snippet-title">3. Atom 1.0 Subscription URL &amp; CLI Preview</span>
+            <span class="snippet-sub">Latest 100 deduplicated AI postings in RFC 4287 format</span>
+          </div>
+          <button type="button" class="btn-secondary copy-btn" data-copy-target="snippetAtom" data-copy-label="Copy Atom">Copy Atom</button>
+        </div>
+        <pre class="code-block" id="snippetAtom"># Atom 1.0 subscription URL (latest 100 deduplicated AI postings)
+https://mehtama1234.github.io/all-market-ai-jobs/exports/ai_jobs_feed.xml
+
+# Quick CLI inspection of the latest 5 Atom entries
+curl -fsSL &quot;https://mehtama1234.github.io/all-market-ai-jobs/exports/ai_jobs_feed.xml&quot; | grep -E &#x27;&lt;title&gt;|&lt;updated&gt;&#x27; | head -n 12</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Schema Reference -->
+  <section class="panel" id="schema">
+    <div class="panel-header">
+      <div>
+        <h2>Schema Reference: Postings CSV, Summary JSON &amp; Source Receipts</h2>
+        <p class="panel-sub">Exact field contracts for <code>all_market_ai_jobs.csv</code>, <code>all_market_summary.json</code>, <code>feed_manifest.json</code>, and per-source audit receipts.</p>
+      </div>
+      <div class="pill-bar" role="tablist" aria-label="Schema Views" id="schemaTabs">
+        <button type="button" class="pill-btn active" role="tab" aria-selected="true" data-tab="csv">Postings CSV (13 cols)</button>
+        <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab="json">Summary JSON &amp; Manifest</button>
+        <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab="receipt-schema">Receipt Fields</button>
+      </div>
+    </div>
+
+    <div class="tab-pane" id="tab-csv">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Column</th>
+              <th>Type</th>
+              <th>Nullable</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+  <td class="col-mono"><code>source_name</code></td>
+  <td class="col-mono">string</td>
+  <td class="col-mono">No</td>
+  <td>Normalized public source identifier (e.g., linkedin_scrapecreators, arbeitnow, jobicy, hn_who_is_hiring).</td>
+</tr>
+<tr>
+  <td class="col-mono"><code>company_name</code></td>
+  <td class="col-mono">string</td>
+  <td class="col-mono">No</td>
+  <td>Employer name as parsed from the source feed or job description header.</td>
+</tr>
+<tr>
+  <td class="col-mono"><code>title</code></td>
+  <td class="col-mono">string</td>
+  <td class="col-mono">No</td>
+  <td>Raw job posting title used alongside full description text for track classification.</td>
+</tr>
+<tr>
+  <td class="col-mono"><code>job_family</code></td>
+  <td class="col-mono">string</td>
+  <td class="col-mono">No</td>
+  <td>Deterministic JF01-JF12 technical AI career track assignment.</td>
+</tr>
+<tr>
+  <td class="col-mono"><code>seniority</code></td>
+  <td class="col-mono">string</td>
+  <td class="col-mono">No</td>
+  <td>Parsed seniority tier (Staff/Principal, Senior, Mid, Entry/Junior, or Unspecified).</td>
+</tr>
+<tr>
+  <td class="col-mono"><code>vertical</code></td>
+  <td class="col-mono">string</td>
+  <td class="col-mono">No</td>
+  <td>Industry vertical inferred from employer and description keywords.</td>
+</tr>
+<tr>
+  <td class="col-mono"><code>region</code></td>
+  <td class="col-mono">string</td>
+  <td class="col-mono">No</td>
+  <td>Normalized geographic region (United States, Europe, Global/Remote, etc.).</td>
+</tr>
+<tr>
+  <td class="col-mono"><code>work_mode</code></td>
+  <td class="col-mono">string</td>
+  <td class="col-mono">No</td>
+  <td>Work arrangement (Remote, Hybrid, On-site, or Unspecified).</td>
+</tr>
+<tr>
+  <td class="col-mono"><code>salary_min</code></td>
+  <td class="col-mono">integer</td>
+  <td class="col-mono">Yes</td>
+  <td>Lower bound of disclosed annual base salary in whole currency units; empty when undisclosed.</td>
+</tr>
+<tr>
+  <td class="col-mono"><code>salary_max</code></td>
+  <td class="col-mono">integer</td>
+  <td class="col-mono">Yes</td>
+  <td>Upper bound of disclosed annual base salary in whole currency units; empty when undisclosed.</td>
+</tr>
+<tr>
+  <td class="col-mono"><code>salary_currency</code></td>
+  <td class="col-mono">string</td>
+  <td class="col-mono">Yes</td>
+  <td>ISO-4217 currency code (e.g., USD, EUR, GBP) when a salary band is present.</td>
+</tr>
+<tr>
+  <td class="col-mono"><code>posted_at</code></td>
+  <td class="col-mono">string</td>
+  <td class="col-mono">Yes</td>
+  <td>Source publication timestamp (ISO-8601 or Unix epoch normalized at ingestion).</td>
+</tr>
+<tr>
+  <td class="col-mono"><code>url</code></td>
+  <td class="col-mono">string</td>
+  <td class="col-mono">No</td>
+  <td>Canonical source listing URL for direct verification and application.</td>
+</tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tab-pane hidden" id="tab-json">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Key</th>
+              <th>Type</th>
+              <th>Artifact</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+  <td class="col-mono"><code>schema</code></td>
+  <td class="col-mono">string</td>
+  <td class="col-mono">all_market_summary.json</td>
+  <td>Schema identifier (`all_market_ai_jobs.summary.v1`).</td>
+</tr>
+<tr>
+  <td class="col-mono"><code>generated_at_utc</code></td>
+  <td class="col-mono">string (ISO-8601)</td>
+  <td class="col-mono">summary + manifest</td>
+  <td>UTC timestamp when public feeds and SHA-256 checksums were generated.</td>
+</tr>
+<tr>
+  <td class="col-mono"><code>coverage</code></td>
+  <td class="col-mono">object</td>
+  <td class="col-mono">all_market_summary.json</td>
+  <td>Aggregate counts: sources audited/ok/blocked, raw items scanned, deduplicated AI postings, full JDs, unique companies, and long-tail share.</td>
+</tr>
+<tr>
+  <td class="col-mono"><code>source_receipts</code></td>
+  <td class="col-mono">array[object]</td>
+  <td class="col-mono">all_market_summary.json</td>
+  <td>Per-source audit log containing endpoint URL, HTTP status, status label, raw items scanned, AI matches, full JDs, latency ms, and check timestamp.</td>
+</tr>
+<tr>
+  <td class="col-mono"><code>by_source / by_job_family</code></td>
+  <td class="col-mono">object</td>
+  <td class="col-mono">all_market_summary.json</td>
+  <td>Posting counts broken down by audited source and JF01-JF12 job family.</td>
+</tr>
+<tr>
+  <td class="col-mono"><code>by_seniority / by_work_mode / by_region / by_vertical</code></td>
+  <td class="col-mono">object</td>
+  <td class="col-mono">all_market_summary.json</td>
+  <td>Cross-sectional market breakdowns across seniority, work mode, geography, and vertical.</td>
+</tr>
+<tr>
+  <td class="col-mono"><code>cloud_ai_stack_mentions</code></td>
+  <td class="col-mono">object</td>
+  <td class="col-mono">all_market_summary.json</td>
+  <td>Keyword frequency counts across 20 tracked AI/ML frameworks, cloud platforms, and inference stacks.</td>
+</tr>
+<tr>
+  <td class="col-mono"><code>salary_summary</code></td>
+  <td class="col-mono">object</td>
+  <td class="col-mono">all_market_summary.json</td>
+  <td>Disclosed USD base salary distribution (count, P25, median, P75, min, max midpoints).</td>
+</tr>
+<tr>
+  <td class="col-mono"><code>trend_deltas</code></td>
+  <td class="col-mono">object</td>
+  <td class="col-mono">all_market_summary.json</td>
+  <td>Multi-snapshot velocity summary comparing earliest, previous, and latest archived runs.</td>
+</tr>
+<tr>
+  <td class="col-mono"><code>files[]</code></td>
+  <td class="col-mono">array[object]</td>
+  <td class="col-mono">feed_manifest.json</td>
+  <td>Inventory of exported feed artifacts with `name`, `path`, `media_type`, `row_count`, `byte_size`, and 64-hex `sha256` digest.</td>
+</tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tab-pane hidden" id="tab-receipt-schema">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Receipt Field</th>
+              <th>Type</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+  <td class="col-mono"><code>source_name</code></td>
+  <td class="col-mono">string</td>
+  <td>Audited public API or feed identifier.</td>
+</tr>
+<tr>
+  <td class="col-mono"><code>endpoint</code></td>
+  <td class="col-mono">string (URL)</td>
+  <td>Exact public API endpoint queried during the sweep.</td>
+</tr>
+<tr>
+  <td class="col-mono"><code>status / http_status</code></td>
+  <td class="col-mono">string / integer</td>
+  <td>Outcome (`ok` or `blocked_antibot`) paired with observed HTTP status code (e.g., 200 or 403).</td>
+</tr>
+<tr>
+  <td class="col-mono"><code>raw_items_scanned</code></td>
+  <td class="col-mono">integer</td>
+  <td>Total raw job objects fetched from the endpoint prior to AI filtering and deduplication.</td>
+</tr>
+<tr>
+  <td class="col-mono"><code>ai_jobs_matched / jds_with_text</code></td>
+  <td class="col-mono">integer</td>
+  <td>AI-matched postings and count with extracted full job description text.</td>
+</tr>
+<tr>
+  <td class="col-mono"><code>elapsed_ms / checked_at_utc</code></td>
+  <td class="col-mono">number / ISO-8601</td>
+  <td>Wall-clock fetch latency in milliseconds and exact UTC audit timestamp.</td>
+</tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Live Source Audit Receipts -->
+  <section class="panel" id="receipts">
+    <div class="panel-header">
+      <div>
+        <h2>Source Audit Receipts (9 Audited Endpoints)</h2>
+        <p class="panel-sub">Observed HTTP status, raw scan volume, deduplicated AI postings in <code>STATE.json</code>, and full-JD text yield per source.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Source</th>
+            <th>Audit Status</th>
+            <th class="num">Raw Scanned</th>
+            <th class="num">Deduplicated AI</th>
+            <th class="num">Full JDs</th>
+            <th class="num">Elapsed</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+  <td class="col-name">arbeitnow</td>
+  <td><span class="status-pill ok">ok (200)</span></td>
+  <td class="num">2,384</td>
+  <td class="num"><strong>481</strong></td>
+  <td class="num">236</td>
+  <td class="num">8,675 ms</td>
+</tr><tr>
+  <td class="col-name">himalayas</td>
+  <td><span class="status-pill ok">ok (200)</span></td>
+  <td class="num">240</td>
+  <td class="num"><strong>40</strong></td>
+  <td class="num">25</td>
+  <td class="num">3,803 ms</td>
+</tr><tr>
+  <td class="col-name">hn_who_is_hiring</td>
+  <td><span class="status-pill ok">ok (200)</span></td>
+  <td class="num">769</td>
+  <td class="num"><strong>56</strong></td>
+  <td class="num">57</td>
+  <td class="num">9,607 ms</td>
+</tr><tr>
+  <td class="col-name">jobicy</td>
+  <td><span class="status-pill ok">ok (200)</span></td>
+  <td class="num">154</td>
+  <td class="num"><strong>91</strong></td>
+  <td class="num">34</td>
+  <td class="num">2,269 ms</td>
+</tr><tr>
+  <td class="col-name">LinkedIn (ScrapeCreators)</td>
+  <td><span class="status-pill ok">ok (200)</span></td>
+  <td class="num">520</td>
+  <td class="num"><strong>664</strong></td>
+  <td class="num">657</td>
+  <td class="num">147,384 ms</td>
+</tr><tr>
+  <td class="col-name">remoteok</td>
+  <td><span class="status-pill ok">ok (200)</span></td>
+  <td class="num">100</td>
+  <td class="num"><strong>19</strong></td>
+  <td class="num">13</td>
+  <td class="num">798 ms</td>
+</tr><tr>
+  <td class="col-name">remotive</td>
+  <td><span class="status-pill ok">ok (200)</span></td>
+  <td class="num">9</td>
+  <td class="num"><strong>4</strong></td>
+  <td class="num">2</td>
+  <td class="num">226 ms</td>
+</tr><tr>
+  <td class="col-name">themuse</td>
+  <td><span class="status-pill blocked">blocked_antibot (403)</span></td>
+  <td class="num">0</td>
+  <td class="num"><strong>0</strong></td>
+  <td class="num">0</td>
+  <td class="num">101 ms</td>
+</tr><tr>
+  <td class="col-name">workingnomads</td>
+  <td><span class="status-pill ok">ok (200)</span></td>
+  <td class="num">35</td>
+  <td class="num"><strong>7</strong></td>
+  <td class="num">6</td>
+  <td class="num">420 ms</td>
+</tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Explicit Boundary -->
+  <section class="boundary-box" aria-labelledby="boundary-heading">
+    <h2 id="boundary-heading">What This Does Not Show</h2>
+    <ul class="boundary-list">
+      <li><strong>Not an exhaustive census of all global AI hiring:</strong> Exports cover only the 9 audited public job APIs and niche sweeps recorded in <code>source_receipts</code>. Closed corporate ATS boards, unindexed internal requisitions, and anti-bot blocked endpoints (such as HTTP 403 responses) are excluded.</li>
+      <li><strong>No full raw JD prose in CSV/Atom exports:</strong> To keep public feeds compact and fast to parse, <code>all_market_ai_jobs.csv</code> and <code>ai_jobs_feed.xml</code> contain normalized metadata, track labels, and canonical URLs rather than full job description text (which resides in <code>data/all_market_ai_jobs.sqlite</code>).</li>
+      <li><strong>Base salary bands only where explicitly disclosed:</strong> <code>salary_min</code> and <code>salary_max</code> reflect employer-published base salary ranges and omit equity grants, sign-on bonuses, and unposted compensation bands.</li>
+      <li><strong>Point-in-time checksums:</strong> SHA-256 digests correspond to the build timestamped <code>2027-01-02T02:41:03.487517+00:00</code>. Scheduled weekly refreshes regenerate <code>docs/exports/*</code> and update <code>feed_manifest.json</code> with new digests.</li>
+    </ul>
+  </section>
+
+  <footer class="page-footer">
+    <div>Signal Desk Open-Data Hub &middot; Manifest built 2027-01-02 02:41:03 UTC &middot; Zero External CDNs</div>
+    <div class="footer-links">
+      <a class="footer-pill" href="exports/all_market_ai_jobs.csv" download>CSV</a>
+      <a class="footer-pill" href="exports/all_market_summary.json" download>Summary JSON</a>
+      <a class="footer-pill" href="exports/ai_jobs_feed.xml" download>Atom XML</a>
+      <a class="footer-pill" href="exports/feed_manifest.json" download>Manifest JSON</a>
+      <a class="footer-pill" href="index.html">Web Atlas</a>
+    </div>
+  </footer>
+</main>
+
+<div id="copyLiveRegion" class="sr-live" aria-live="polite"></div>
+
+<script id="manifestData" type="application/json">{"all_market_ai_jobs.csv":{"sha256":"df430d6b40527d9d5e4d52ab6ee9a69dbdaffdb39dad864d6ba16e11ab0bfece","byte_size":357090},"all_market_summary.json":{"sha256":"20f058e1a20abc1fca497bd9a60f7efbc8324b4a91bd0aae7f9ba47ab03870c7","byte_size":17158},"ai_jobs_feed.xml":{"sha256":"6173b06f1373669b998eb435248f8343ecb30dd2bb7cfda0c66f4f71d8d2c506","byte_size":62094},"feed_manifest.json":{"sha256":"199f4a80a0bde63609facebbe3ab89a43fa1e9f9054431a69f036e6bf8a97d25","byte_size":1857}}</script>
+<script>
+(() => {
+  const manifestEl = document.getElementById("manifestData");
+  const MANIFEST = manifestEl ? JSON.parse(manifestEl.textContent || "{}") : {};
+  const liveRegion = document.getElementById("copyLiveRegion");
+
+  function announce(msg) {
+    if (liveRegion) liveRegion.textContent = msg;
+  }
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+  }
+
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const targetId = btn.getAttribute("data-copy-target");
+      const rawText = targetId
+        ? (document.getElementById(targetId)?.textContent || "")
+        : (btn.getAttribute("data-copy-text") || "");
+      if (!rawText) return;
+      const origLabel = btn.getAttribute("data-copy-label") || btn.textContent || "Copy";
+      try {
+        await copyText(rawText);
+        btn.textContent = "Copied";
+        btn.classList.add("copied");
+        announce("Copied to clipboard.");
+        window.setTimeout(() => {
+          btn.textContent = origLabel;
+          btn.classList.remove("copied");
+        }, 1800);
+      } catch (_err) {
+        btn.textContent = "Copy failed";
+        window.setTimeout(() => {
+          btn.textContent = origLabel;
+        }, 1800);
+      }
+    });
+  });
+
+  // Schema tabs
+  const tabBtns = document.querySelectorAll("#schemaTabs [data-tab]");
+  const tabPanes = {
+    csv: document.getElementById("tab-csv"),
+    json: document.getElementById("tab-json"),
+    "receipt-schema": document.getElementById("tab-receipt-schema"),
+  };
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const active = btn.getAttribute("data-tab");
+      tabBtns.forEach((b) => {
+        const isMatch = b.getAttribute("data-tab") === active;
+        b.classList.toggle("active", isMatch);
+        b.setAttribute("aria-selected", isMatch ? "true" : "false");
+      });
+      Object.entries(tabPanes).forEach(([key, pane]) => {
+        if (pane) pane.classList.toggle("hidden", key !== active);
+      });
+    });
+  });
+
+  // Local file SHA-256 verifier via Web Crypto
+  const fileInput = document.getElementById("localFileVerifyInput");
+  const verifyOut = document.getElementById("localVerifyOutput");
+  if (fileInput && verifyOut) {
+    fileInput.addEventListener("change", async () => {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      if (!window.crypto || !window.crypto.subtle) {
+        verifyOut.textContent = "Web Crypto SHA-256 unavailable in this browser context.";
+        return;
+      }
+      verifyOut.textContent = "Hashing " + file.name + "...";
+      try {
+        const buf = await file.arrayBuffer();
+        const digestBuf = await window.crypto.subtle.digest("SHA-256", buf);
+        const hex = Array.from(new Uint8Array(digestBuf))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+        const expected = MANIFEST[file.name];
+        if (!expected) {
+          verifyOut.textContent = file.name + " SHA-256: " + hex.slice(0, 16) + "... (not listed in manifest)";
+        } else if (expected.sha256 === hex && expected.byte_size === file.size) {
+          verifyOut.textContent = "MATCH: " + file.name + " (" + file.size.toLocaleString() + " bytes, SHA-256 verified)";
+        } else {
+          verifyOut.textContent = "MISMATCH: " + file.name + " got " + hex.slice(0, 16) + "... (expected " + expected.sha256.slice(0, 16) + "...)";
+        }
+      } catch (_err) {
+        verifyOut.textContent = "Could not hash selected file.";
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

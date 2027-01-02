@@ -17,6 +17,7 @@ NEW_PAGES = (
     "skills.html",
     "matcher.html",
     "trends.html",
+    "open-data.html",
 )
 
 BANNED_CLICHES = (
