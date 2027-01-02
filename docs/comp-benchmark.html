@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Desk &middot; AI Compensation &amp; Offer Benchmark Calculator</title>
+<meta name="description" content="Zero-CDN Signal Desk interactive AI Compensation and Offer Benchmark Calculator backed by 365 live USD-disclosed salary bands from 1,362 AI job postings.">
+<style>
+:root {
+  --paper: #f3ede2;
+  --card: #faf6ee;
+  --card-alt: #ede4d5;
+  --ink: #1f1b18;
+  --ink-muted: #574e46;
+  --ink-faint: #786d63;
+  --rule: #d8cebe;
+  --rule-strong: #b9ab96;
+  --rust: #9a4a22;
+  --rust-dark: #783717;
+  --rust-soft: #f2e1d5;
+  --rust-border: #d4a48a;
+  --shadow: 0 1px 2px rgba(31, 27, 24, 0.06), 0 8px 22px rgba(31, 27, 24, 0.05);
+  --radius: 8px;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--rust);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  color: var(--rust-dark);
+}
+
+.wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Sticky Navigation Bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(243, 237, 226, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 58px;
+  padding: 8px 0;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  background: var(--ink);
+  color: var(--card);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  border-left: 1px solid var(--rule-strong);
+  padding-left: 10px;
+}
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+
+.nav-link:hover {
+  border-color: var(--rust);
+  color: var(--rust);
+  text-decoration: none;
+}
+
+.nav-link.primary {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: var(--card);
+}
+
+.nav-link.primary:hover {
+  background: var(--rust-dark);
+  border-color: var(--rust-dark);
+  color: var(--card);
+}
+
+/* Masthead */
+.masthead {
+  padding: 30px 0 22px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--rust);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rust);
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 3.6vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.deck {
+  margin: 0 0 16px;
+  max-width: 76ch;
+  color: var(--ink-muted);
+  font-size: 15px;
+}
+
+.meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--card);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.meta-pill strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Panels & Sections */
+.panel {
+  margin-top: 22px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.panel-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  color: var(--ink);
+}
+
+.panel-sub {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+/* Controls Grid */
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.field select,
+.field input[type="number"],
+.field input[type="text"] {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.field select:focus,
+.field input:focus {
+  outline: 2px solid var(--rust-soft);
+  border-color: var(--rust);
+  background: var(--card);
+}
+
+.offer-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.offer-prefix {
+  position: absolute;
+  left: 11px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--rust);
+  pointer-events: none;
+}
+
+.offer-input-wrap input {
+  padding-left: 26px !important;
+  font-family: var(--font-mono) !important;
+}
+
+.quick-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--rule);
+}
+
+.preset-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.preset-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-right: 4px;
+}
+
+.chip-btn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip-btn:hover,
+.chip-btn.active {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: var(--card);
+}
+
+.reset-btn {
+  padding: 5px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  background: var(--card);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reset-btn:hover {
+  border-color: var(--rust);
+  color: var(--rust);
+}
+
+/* Basis Notice */
+.basis-note {
+  margin-top: 14px;
+  padding: 10px 13px;
+  border-radius: 6px;
+  border-left: 3px solid var(--rust);
+  background: var(--paper);
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.basis-note strong {
+  color: var(--ink);
+}
+
+/* KPI Readout Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.kpi-card {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kpi-card.highlight {
+  background: var(--rust-soft);
+  border-color: var(--rust-border);
+}
+
+.kpi-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+
+.kpi-value {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.kpi-card.highlight .kpi-value {
+  color: var(--rust-dark);
+}
+
+.kpi-sub {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* Pure-CSS Distribution Bar */
+.dist-section {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+
+.dist-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.dist-title {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.dist-scale-note {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+.bar-stage {
+  position: relative;
+  padding: 36px 0 42px;
+}
+
+.bar-track {
+  position: relative;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--card-alt);
+  border: 1px solid var(--rule-strong);
+}
+
+.bar-iqr {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  background: var(--rust-soft);
+  border: 1px solid var(--rust-border);
+  border-radius: 999px;
+}
+
+.bar-upper {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  background: rgba(154, 74, 34, 0.24);
+  border-radius: 0 999px 999px 0;
+}
+
+.bar-tick {
+  position: absolute;
+  top: -4px;
+  width: 2px;
+  height: 26px;
+  background: var(--ink-muted);
+  transform: translateX(-50%);
+}
+
+.bar-tick.median {
+  width: 3px;
+  background: var(--ink);
+}
+
+.bar-tick-label {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  text-align: center;
+  line-height: 1.25;
+}
+
+.bar-tick.median .bar-tick-label {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.offer-pin {
+  position: absolute;
+  top: -8px;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.offer-pin-tag {
+  position: absolute;
+  bottom: 34px;
+  white-space: nowrap;
+  background: var(--rust);
+  color: var(--card);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(31, 27, 24, 0.18);
+}
+
+.offer-pin-stem {
+  width: 3px;
+  height: 34px;
+  background: var(--rust);
+  border-radius: 2px;
+}
+
+.offer-pin-dot {
+  position: absolute;
+  top: 11px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--rust);
+  border: 2px solid var(--card);
+}
+
+/* Pure-CSS Binned Histogram */
+.hist-wrap {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 7px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+}
+
+.hist-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-muted);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.hist-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hist-row {
+  display: grid;
+  grid-template-columns: 128px 1fr 48px;
+  gap: 10px;
+  align-items: center;
+}
+
+.hist-label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+.hist-bar-bg {
+  height: 14px;
+  background: var(--card-alt);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.hist-bar-fill {
+  height: 100%;
+  background: var(--ink-faint);
+  border-radius: 3px;
+  transition: width 0.2s ease;
+}
+
+.hist-row.has-offer .hist-bar-fill {
+  background: var(--rust);
+}
+
+.hist-row.has-offer .hist-label,
+.hist-row.has-offer .hist-count {
+  color: var(--rust-dark);
+  font-weight: 700;
+}
+
+.hist-count {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+/* Negotiation Counter-Band & Levers */
+.counter-box {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 7px;
+  border: 1px solid var(--rust-border);
+  background: var(--rust-soft);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.counter-left {
+  max-width: 68ch;
+}
+
+.counter-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--rust-dark);
+  margin-bottom: 4px;
+}
+
+.counter-band {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.counter-rationale {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.verdict-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--card);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.levers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.lever-card {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  padding: 13px 14px;
+}
+
+.lever-signal {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--rust);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.lever-title {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.lever-body {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+  line-height: 1.48;
+}
+
+/* Sortable Table */
+.table-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.search-box {
+  flex: 1 1 260px;
+  max-width: 380px;
+  padding: 8px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13.5px;
+}
+
+.search-box:focus {
+  outline: 2px solid var(--rust-soft);
+  border-color: var(--rust);
+  background: var(--card);
+}
+
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  background: var(--card);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+thead {
+  background: var(--card-alt);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+th {
+  text-align: left;
+  padding: 10px 11px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+
+th:hover {
+  color: var(--rust);
+}
+
+th.num, td.num {
+  text-align: right;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+tbody tr:hover {
+  background: var(--paper);
+}
+
+.track-tag {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--card-alt);
+  border: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.mode-tag {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--rust);
+  white-space: nowrap;
+}
+
+.empty-state {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 13.5px;
+}
+
+/* Boundary Panel & Footer */
+.boundary-panel {
+  margin-top: 26px;
+  background: var(--card-alt);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+
+.boundary-title {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.boundary-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.boundary-list strong {
+  color: var(--ink);
+}
+
+.page-footer {
+  margin: 24px 0 36px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-faint);
+}
+
+.footer-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.footer-pill {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.footer-pill:hover {
+  border-color: var(--rust);
+  color: var(--rust);
+  text-decoration: none;
+}
+
+@media (max-width: 680px) {
+  .hist-row {
+    grid-template-columns: 96px 1fr 38px;
+  }
+  .bar-tick-label {
+    font-size: 9.5px;
+  }
+}
+
+@media print {
+  .topbar, .quick-bar, .table-toolbar { display: none !important; }
+  body { background: #ffffff; }
+  .panel { box-shadow: none; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">SD</span>
+      <span class="brand-name">Signal Desk</span>
+      <span class="brand-sub">Compensation &amp; Offer Benchmark</span>
+    </div>
+    <nav class="top-nav" aria-label="Primary Navigation">
+      <a class="nav-link" href="index.html">3-Way Web Atlas</a>
+      <a class="nav-link" href="digest.html">Market Pulse Digest</a>
+      <a class="nav-link" href="interviews.html">12-Track Interviews</a>
+      <button type="button" class="nav-link primary" id="printBtn">Print / PDF</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="masthead">
+    <div class="eyebrow">Signal Desk &middot; Live USD Salary Band Telemetry</div>
+    <h1>AI Compensation &amp; Offer Benchmark Calculator</h1>
+    <p class="deck">
+      Benchmark a USD base salary offer against <strong>365 live USD-disclosed salary bands</strong>
+      spanning 275 employers inside the 1,362-posting All-Market AI Jobs SQLite corpus.
+      Filter by technical track (<code>JF01</code>&ndash;<code>JF12</code>), seniority, and work mode for instant
+      percentile rank, P25/Median/P75/P90 base midpoints, and a data-backed counter-band.
+    </p>
+    <div class="meta-strip">
+      <span class="meta-pill">USD Bands: <strong>365 live postings</strong></span>
+      <span class="meta-pill">Disclosing Employers: <strong>275</strong></span>
+      <span class="meta-pill">Full Corpus: <strong>1,362 postings &middot; 873 companies</strong></span>
+      <span class="meta-pill">Snapshot: <strong>2027-01-02</strong></span>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Offer Benchmark Controls">
+    <div class="panel-head">
+      <h2 class="panel-title">Benchmark Parameters</h2>
+      <span class="panel-sub" id="sliceSummary">Loading live USD bands...</span>
+    </div>
+
+    <div class="controls-grid">
+      <div class="field">
+        <label for="trackSelect">Track (JF01&ndash;JF12)</label>
+        <select id="trackSelect">
+          <option value="All">All Tracks (JF01–JF12 · 365 bands)</option><option value="JF01">JF01 · Frontier Research &amp; Pre-Training (20)</option><option value="JF02">JF02 · Post-Training, RL &amp; Alignment (12)</option><option value="JF03">JF03 · Applied AI, RAG &amp; Data Science (141)</option><option value="JF04">JF04 · Agents &amp; Autonomous Coding (31)</option><option value="JF05">JF05 · Inference, Serving &amp; AI Platform (13)</option><option value="JF06">JF06 · GPU Kernels, Compilers &amp; Training Infra (9)</option><option value="JF07">JF07 · AI Hardware &amp; Custom Silicon (0)</option><option value="JF08">JF08 · Robotics &amp; Physical AI (36)</option><option value="JF09">JF09 · Security, Safety &amp; Model Risk (27)</option><option value="JF10">JF10 · Clinical, Bio &amp; Regulated AI (11)</option><option value="JF11">JF11 · Forward-Deployed &amp; AI Solutions/GTM (50)</option><option value="JF12">JF12 · AI Product, Design &amp; Governance Ops (15)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="senioritySelect">Seniority</label>
+        <select id="senioritySelect">
+          <option value="All">All Seniority</option><option value="Intern / Entry">Intern</option><option value="Mid / IC">Mid</option><option value="Senior">Senior</option><option value="Staff / Principal / Lead">Staff</option><option value="Exec / VP / Director">Exec</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="workModeSelect">Work Mode</label>
+        <select id="workModeSelect">
+          <option value="All">All Work Modes</option><option value="Remote">Remote</option><option value="Hybrid">Hybrid</option><option value="Onsite">Onsite</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="offerInput">Base Offer ($ USD / yr)</label>
+        <div class="offer-input-wrap">
+          <span class="offer-prefix">$</span>
+          <input id="offerInput" type="number" min="25000" max="1500000" step="5000" value="200000" aria-label="Base salary offer in USD">
+        </div>
+      </div>
+    </div>
+
+    <div class="quick-bar">
+      <div class="preset-group" aria-label="Quick offer presets">
+        <span class="preset-label">Quick Offer:</span>
+        <button type="button" class="chip-btn" data-offer="150000">$150k</button>
+        <button type="button" class="chip-btn" data-offer="185000">$185k</button>
+        <button type="button" class="chip-btn active" data-offer="200000">$200k</button>
+        <button type="button" class="chip-btn" data-offer="240000">$240k</button>
+        <button type="button" class="chip-btn" data-offer="300000">$300k</button>
+      </div>
+      <button type="button" class="reset-btn" id="resetBtn">Reset Filters</button>
+    </div>
+
+    <div class="basis-note" id="basisNote"></div>
+
+    <div class="kpi-grid" id="kpiGrid" aria-live="polite"></div>
+
+    <div class="dist-section" aria-label="Base Salary Distribution">
+      <div class="dist-head">
+        <span class="dist-title">Base Midpoint Distribution &amp; Offer Marker</span>
+        <span class="dist-scale-note" id="distScaleNote"></span>
+      </div>
+      <div class="bar-stage" id="distBarStage"></div>
+      <div class="hist-wrap" id="histWrap"></div>
+    </div>
+
+    <div class="counter-box" id="counterBox" aria-live="polite"></div>
+
+    <div class="levers-grid" id="leversGrid"></div>
+  </section>
+
+  <section class="panel" aria-label="Matching Live USD Postings">
+    <div class="panel-head">
+      <h2 class="panel-title">Matching Live USD-Disclosed Postings</h2>
+      <span class="panel-sub" id="tableCountLabel">0 postings</span>
+    </div>
+
+    <div class="table-toolbar">
+      <input type="text" id="tableSearch" class="search-box" placeholder="Filter by company, role title, or location..." aria-label="Filter matching postings">
+      <span class="panel-sub">Click any column header to sort</span>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th data-sort="c">Company <span class="sort-ind"></span></th>
+            <th data-sort="t">Role Title <span class="sort-ind"></span></th>
+            <th data-sort="f">Track <span class="sort-ind"></span></th>
+            <th data-sort="s">Seniority <span class="sort-ind"></span></th>
+            <th data-sort="w">Mode <span class="sort-ind"></span></th>
+            <th data-sort="mn" class="num">Disclosed Band <span class="sort-ind"></span></th>
+            <th data-sort="md" class="num">Midpoint <span class="sort-ind"></span></th>
+            <th>Link</th>
+          </tr>
+        </thead>
+        <tbody id="postingsTbody"></tbody>
+      </table>
+    </div>
+
+    <noscript>
+      <div class="empty-state">
+        <p>JavaScript is required for interactive filtering and percentile calculation. Top USD-disclosed postings in this snapshot:</p>
+        <ul style="text-align:left;max-width:720px;margin:10px auto;"><li><strong>Anthropic</strong> &mdash; Staff+ Research Scientist, Multi-Agent (JF04 &middot; $500,000&ndash;$850,000)</li>
+<li><strong>OpenAI</strong> &mdash; Research Scientist / Research Engineer - Foundations, Search (JF01 &middot; $380,000&ndash;$850,000)</li>
+<li><strong>OpenAI</strong> &mdash; Research Engineer / Research Scientist, Human Flourishing (JF01 &middot; $380,000&ndash;$500,000)</li>
+<li><strong>NVIDIA</strong> &mdash; Global Account Manager, Developer Relations - Amazon (JF03 &middot; $232,500&ndash;$546,000)</li>
+<li><strong>CrowdStrike</strong> &mdash; VP, AI Safety (JF09 &middot; $350,000&ndash;$375,000)</li>
+<li><strong>Kaon AI</strong> &mdash; Research Engineer - LLM Post-Training &amp; Agents (JF02 &middot; $200,000&ndash;$500,000)</li>
+<li><strong>Postman</strong> &mdash; Frontier AI Engineer (JF03 &middot; $300,000&ndash;$400,000)</li>
+<li><strong>Zoox</strong> &mdash; Staff / Senior Staff Machine Learning Engineer - Collision Avoidance System (JF03 &middot; $291,000&ndash;$409,000)</li>
+<li><strong>Altos Labs</strong> &mdash; Director / Senior Director, Machine Learning for Biology (JF03 &middot; $297,400&ndash;$381,300)</li>
+<li><strong>OpenAI</strong> &mdash; Technical Program Manager, AI Safety &amp; Safeguards (JF09 &middot; $207,000&ndash;$445,000)</li>
+<li><strong>OpenAI</strong> &mdash; Machine Learning Engineer, API Multicloud (JF03 &middot; $223,000&ndash;$423,000)</li>
+<li><strong>Stripe</strong> &mdash; Staff Machine Learning Engineer, Financial Connections (JF03 &middot; $253,500&ndash;$380,300)</li>
+<li><strong>BigHat Biosciences</strong> &mdash; Director of Machine Learning (JF03 &middot; $250,000&ndash;$365,000)</li>
+<li><strong>Deployed Lab</strong> &mdash; Applied AI Engineer, Codex Core Agent (JF03 &middot; $230,000&ndash;$385,000)</li>
+<li><strong>Zoox</strong> &mdash; Senior Machine Learning Engineer - Perception 3D Segmentation (JF08 &middot; $254,000&ndash;$350,000)</li></ul>
+      </div>
+    </noscript>
+  </section>
+
+  <section class="boundary-panel" aria-label="What This Does Not Show">
+    <h2 class="boundary-title">What This Does Not Show</h2>
+    <ul class="boundary-list">
+      <li><strong>Base salary only &mdash; no equity, RSUs, or bonus:</strong> Every range in this calculator reflects disclosed annual base salary in USD. Stock grants, RSUs, startup options, sign-on cash, performance bonuses, and carry are excluded and frequently represent 20%&ndash;60%+ of total compensation at frontier labs and public tech employers.</li>
+      <li><strong>Public USD-disclosed postings only:</strong> Only the 365 deduplicated open-market postings in the current SQLite snapshot that publish explicit USD base ranges are included. Employers that omit pay ranges, non-USD international roles, and referral-only or confidential executive searches are not represented.</li>
+      <li><strong>Posted ranges vs. signed offers:</strong> Employer-posted statutory pay bands (e.g., California, New York, Colorado, Washington pay-transparency laws) often span wide ranges; actual signed offers depend on interview calibration, leveling, and geographic tier.</li>
+      <li><strong>Small-sample calibration fallback:</strong> When a narrow Track &times; Seniority &times; Work Mode filter matches fewer than 4 live postings, percentile anchors fall back to corpus-calibrated seniority multipliers rather than overfitting to 1&ndash;3 rows.</li>
+    </ul>
+  </section>
+
+  <footer class="page-footer">
+    <div>Signal Desk &middot; All-Market AI Jobs Census &middot; Zero-CDN Static Artifact</div>
+    <div class="footer-links">
+      <a class="footer-pill" href="index.html">3-Way Web Atlas</a>
+      <a class="footer-pill" href="digest.html">Market Pulse Digest</a>
+      <a class="footer-pill" href="interviews.html">12-Track Interviews</a>
+      <a class="footer-pill" href="exports/all_market_summary.json">JSON Summary</a>
+    </div>
+  </footer>
+</main>
+
+<script type="application/json" id="comp-benchmark-data">{"schema":"all_market_ai_jobs.comp_benchmark.v1","snapshot_date":"2027-01-02","total_postings":1362,"usd_postings_count":365,"usd_companies_count":275,"unique_companies":873,"overall_median_usd":200000,"fortune_1000_median_usd":209080,"seniority_multipliers":{"Intern / Entry":0.72,"Mid / IC":0.9,"Senior":1.0,"Staff / Principal / Lead":1.18,"Exec / VP / Director":1.38},"all_tracks_levers":[{"title":"Quantified Production Reliability & Cost Savings","signal":"Latency / GPU Spend / Eval Pass-Rate","rationale":"Anchoring negotiation around measurable production outcomes (inference cost reduction, p95 latency wins, or eval regression gates) moves offers from median toward P75+."},{"title":"Cross-Stack Ownership (Model + Infra + Product)","signal":"Python + Cloud/K8s + Evaluation","rationale":"Candidates who bridge model behavior, deployment infrastructure, and auditability reduce headcount risk and qualify for top-quartile base bands."},{"title":"Competing Written Bands & Level Calibration","signal":"Level Scope + Competing Benchmarks","rationale":"Base salary ceilings are tightly bound to level; demonstrating Staff-level architectural ownership or a competing written band is the cleanest lever to lift base."}],"tracks":[{"id":"JF01","label":"JF01 · Frontier Research & Pre-Training","count":20,"calibrated_senior_median":200000,"levers":[{"title":"Distributed Pre-Training Scale (PyTorch / FSDP / Megatron-LM)","signal":"PyTorch + Multi-Node Training","rationale":"Demonstrating hands-on multi-node training stability, loss-spike recovery, and scaling-law ablations justifies top-quartile base plus research equity."},{"title":"Multimodal & Long-Context Data Curation","signal":"Data Mixing & Deduplication","rationale":"Teams pay a premium for researchers who improve model quality via data filtering and synthetic curricula rather than brute-force GPU spend."},{"title":"First-Author Benchmark & Reproducibility Proof","signal":"Published Ablations","rationale":"Concrete published results or verifiable open-source training recipes compress leveling risk and support Staff/Senior Scientist bands."}]},{"id":"JF02","label":"JF02 · Post-Training, RL & Alignment","count":12,"calibrated_senior_median":210000,"levers":[{"title":"RLHF / DPO / GRPO Reward-Hacking Diagnostics","signal":"Fine-Tuning / LoRA / RLHF","rationale":"Production alignment teams price rare expertise in diagnosing reward hacking, preference collapse, and verifier-guided post-training."},{"title":"Automated Grading Harnesses & Regression Gates","signal":"LLM-as-a-Judge & CI Evals","rationale":"Owning deterministic eval harnesses that gate model releases ties directly to enterprise reliability SLAs."},{"title":"Domain-Specific Synthetic Data Generation","signal":"Synthetic Preference Pipelines","rationale":"Closing domain accuracy gaps in code, math, or regulated verticals with curated preference pairs commands above-median packages."}]},{"id":"JF03","label":"JF03 · Applied AI, RAG & Data Science","count":141,"calibrated_senior_median":195000,"levers":[{"title":"Multi-Cloud Production RAG + Hybrid Retrieval","signal":"AWS / Bedrock + RAG / Vector Search","rationale":"AWS Bedrock, GCP Vertex AI, and hybrid BM25 + vector search appear across the highest-paying Applied AI roles; citation verification separates Senior from Mid."},{"title":"Full-Stack Shipping (Python + TypeScript / React)","signal":"Python + TypeScript / Next.js / React","rationale":"Open-market employers pay a premium when one engineer can own both the Python retrieval/eval backend and the TypeScript product surface."},{"title":"Enterprise Data & Governance Integration","signal":"Databricks / Snowflake + SOC 2 / GDPR","rationale":"Wiring RAG into Databricks/Snowflake with RBAC and PII controls moves compensation toward the Fortune 1000 median ($209,125)."}]},{"id":"JF04","label":"JF04 · Agents & Autonomous Coding","count":31,"calibrated_senior_median":175000,"levers":[{"title":"Production Agent Harness & Sandbox Isolation","signal":"LangChain / LangGraph / MCP","rationale":"JF04 is sharply bimodal: low-code workflow builders cluster near $134k, while engineers owning bounded tool-calling harnesses and sandboxes command $175k–$275k."},{"title":"Deterministic Replay & Cost/Loop Guardrails","signal":"Anthropic / Claude + Policy Replay","rationale":"Proving you can bound token spend, enforce idempotency, and replay failed agent trajectories moves an offer from P25 to P75."},{"title":"Enterprise System Action Wiring (ERP / CRM / SOC)","signal":"SAP / ServiceNow / Salesforce","rationale":"Integrating agents safely into audited enterprise systems of record commands a substantial enterprise risk premium."}]},{"id":"JF05","label":"JF05 · Inference, Serving & AI Platform","count":13,"calibrated_senior_median":218000,"levers":[{"title":"Low-Latency Serving Stack (vLLM / SGLang / TensorRT-LLM)","signal":"vLLM / SGLang / TensorRT","rationale":"JF05 is the #1 highest-paid Fortune 1000 family ($246,150 median) because KV-cache efficiency and TTFT/TPOT tuning directly cut GPU spend."},{"title":"Kubernetes GPU Orchestration & Multi-Region Failover","signal":"Kubernetes / Docker + Ray","rationale":"Owning autoscaling GPU pools, cold-start reduction, and zero-downtime model routing justifies Staff/Principal platform bands."},{"title":"Token FinOps & Per-Tenant Observability","signal":"OpenTelemetry + Cost Routing","rationale":"Quantifying prior inference cost reductions (e.g., 30–60% GPU bill savings via quantization and tiered routing) is the strongest base-salary lever."}]},{"id":"JF06","label":"JF06 · GPU Kernels, Compilers & Training Infra","count":9,"calibrated_senior_median":265000,"levers":[{"title":"Fused CUDA / Triton Kernel Speedups","signal":"CUDA / Triton Kernels","rationale":"Verified Nsight Compute roofline gains on FlashAttention, quantized GEMMs, or MoE routing directly anchor top-decile base + equity."},{"title":"Collective Communication & Multi-Node NCCL Tuning","signal":"NCCL / InfiniBand / C++20","rationale":"Eliminating cluster communication bottlenecks at 100+ GPU scale is one of the scarcest skills in the market."},{"title":"Compiler Lowering (MLIR / LLVM / PTX)","signal":"Compiler & Graph Optimization","rationale":"Bridging PyTorch/JAX frontends to custom hardware or TensorRT backends qualifies candidates for semiconductor and frontier-lab comp bands."}]},{"id":"JF07","label":"JF07 · AI Hardware & Custom Silicon","count":0,"calibrated_senior_median":235000,"levers":[{"title":"Accelerator Microarchitecture & Memory Hierarchy","signal":"Systolic Arrays / HBM3e / UCIe","rationale":"Bandwidth-bound inference makes HBM/SRAM co-design and chiplet interconnect expertise a direct lever for Principal Silicon bands."},{"title":"RTL-to-Silicon Verification Closure","signal":"SystemVerilog / UVM Verification","rationale":"Track record of first-pass tapeout signoff and formal verification reduces multi-million-dollar respin risk."},{"title":"Hardware-Software Co-Design for Quantized Formats","signal":"FP8 / FP4 / Custom Datapaths","rationale":"Aligning silicon datapaths with frontier model quantization roadmaps differentiates candidates in hyperscaler custom-silicon groups."}]},{"id":"JF08","label":"JF08 · Robotics & Physical AI","count":36,"calibrated_senior_median":195000,"levers":[{"title":"Sim-to-Real Transfer & Closed-Loop Control","signal":"MuJoCo / Isaac Sim + ROS 2","rationale":"Bridging simulation policies to reliable hardware manipulation or navigation under perturbation commands the Fortune 1000 median ($202,323+)."},{"title":"Real-Time C++ Perception & Sensor Fusion","signal":"C++ / Embedded Linux / PyTorch","rationale":"Deterministic low-latency C++ control loops paired with PyTorch VLA/perception models are far scarcer than Python-only ML profiles."},{"title":"Safety-Critical Certification & Field Reliability","signal":"ISO / Medical / Aerospace Safety","rationale":"Experience shipping physical AI into regulated medical, industrial, or aerospace deployments supports senior enterprise compensation."}]},{"id":"JF09","label":"JF09 · Security, Safety & Model Risk","count":27,"calibrated_senior_median":247500,"levers":[{"title":"Agentic Threat Modeling & Automated Red-Teaming","signal":"OWASP LLM Top 10 / Prompt-Injection Defense","rationale":"JF09 is the #1 highest-paid Open Market family ($247,500 median) because enterprises cannot ship tool-using agents without verified defense-in-depth."},{"title":"Regulated AI Compliance Ownership","signal":"SOC 2 / ISO 42001 / EU AI Act / SR 11-7","rationale":"Combining hands-on security engineering with audit-ready NIST AI RMF, ISO 42001, or SR 11-7 model risk governance qualifies for Staff/Principal comp."},{"title":"Zero-Trust AI Gateways & PII/Secrets Redaction","signal":"BYOK Gateways + Policy-as-Code","rationale":"Architecting inline guardrails with cryptographic audit receipts ties directly to enterprise deal velocity and CISO budget."}]},{"id":"JF10","label":"JF10 · Clinical, Bio & Regulated AI","count":11,"calibrated_senior_median":210000,"levers":[{"title":"FDA SaMD / 21 CFR Part 11 Traceability","signal":"FDA / 21 CFR / GxP","rationale":"Shipping audit-ready validation artifacts and subgroup bias studies for regulated clinical AI commands a steep compliance premium."},{"title":"EHR & Clinical Interoperability","signal":"Epic / HL7 / FHIR + HIPAA / PHI","rationale":"Production HIPAA-compliant PHI de-identification and live FHIR/Epic integration dramatically narrow the qualified candidate pool."},{"title":"Domain Foundation Models (MONAI / Bio / Genomics)","signal":"PyTorch + Clinical/Bio Stacks","rationale":"Pairing deep biomedical domain rigor with modern PyTorch/LLM evaluation pipelines anchors top-quartile healthcare AI offers."}]},{"id":"JF11","label":"JF11 · Forward-Deployed & AI Solutions/GTM","count":50,"calibrated_senior_median":161875,"levers":[{"title":"30-to-90 Day Enterprise Production Prototyping","signal":"Python + TypeScript + Cloud AI","rationale":"Forward-Deployed Engineers who close technical POCs into production renewals justify Fortune 1000 medians ($204,487) plus 15–25% OTE."},{"title":"VPC, SSO & Enterprise System Wiring","signal":"AWS / Azure + Salesforce / SAP / ServiceNow","rationale":"Navigating customer security reviews, private VPC deployments, and legacy ERP/CRM connectors is the primary differentiator over pure demo engineers."},{"title":"Executive Discovery & Quantified ROI Framing","signal":"C-Suite Architecture & Deal Expansion","rationale":"Documenting prior ACV expansion or production deployment velocity directly supports negotiating higher base + variable commission."}]},{"id":"JF12","label":"JF12 · AI Product, Design & Governance Ops","count":15,"calibrated_senior_median":205000,"levers":[{"title":"Eval-Driven Product Specifications","signal":"Precision / Recall / Latency Budgets","rationale":"AI PMs who define quantitative eval gates and failure-mode budgets instead of static PRDs command top-quartile product bands."},{"title":"AI Unit Economics & Margin Ownership","signal":"Token Cost / Gross Margin Modeling","rationale":"Owning inference margin modeling and model-tier routing tradeoffs ties AI product leadership directly to P&L."},{"title":"Cross-Functional AI Governance Readiness","signal":"EU AI Act / NIST AI RMF / GDPR","rationale":"Guiding probabilistic products smoothly through legal, privacy, and risk signoff accelerates enterprise GTM and expands scope."}]}],"postings":[{"c":"Anthropic","t":"Staff+ Research Scientist, Multi-Agent","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Staff / Principal / Lead","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":500000,"mx":850000,"md":675000,"u":"https://www.linkedin.com/jobs/view/4485788484/","d":"2026-12-16"},{"c":"OpenAI","t":"Research Scientist / Research Engineer - Foundations, Search","f":"JF01","fl":"JF01 · Frontier Research & Pre-Training","s":"Mid / IC","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":380000,"mx":850000,"md":615000,"u":"https://www.linkedin.com/jobs/view/4417166201/","d":"2026-12-23"},{"c":"OpenAI","t":"Research Engineer / Research Scientist, Human Flourishing","f":"JF01","fl":"JF01 · Frontier Research & Pre-Training","s":"Mid / IC","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":380000,"mx":500000,"md":440000,"u":"https://www.linkedin.com/jobs/view/4493194965/","d":"2026-12-14"},{"c":"NVIDIA","t":"Global Account Manager, Developer Relations - Amazon","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Staff / Principal / Lead","w":"Remote","l":"United States","r":"United States","mn":232500,"mx":546000,"md":389250,"u":"https://himalayas.app/companies/nvidia/jobs/global-account-manager-developer-relations-amazon?utm_source=api","d":"1798812656"},{"c":"CrowdStrike","t":"VP, AI Safety","f":"JF09","fl":"JF09 · Security, Safety & Model Risk","s":"Exec / VP / Director","w":"Remote","l":"US Only","r":"United States","mn":350000,"mx":375000,"md":362500,"u":"https://remoteOK.com/remote-jobs/remote-vp-ai-safety-crowdstrike-1139454","d":"2026-12-23"},{"c":"Kaon AI","t":"Research Engineer - LLM Post-Training & Agents","f":"JF02","fl":"JF02 · Post-Training, RL & Alignment","s":"Mid / IC","w":"Unspecified","l":"San Francisco Bay Area","r":"United States","mn":200000,"mx":500000,"md":350000,"u":"https://www.linkedin.com/jobs/view/4463577142/","d":"2026-09-10"},{"c":"Postman","t":"Frontier AI Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"New York, NY","r":"United States","mn":300000,"mx":400000,"md":350000,"u":"https://www.linkedin.com/jobs/view/4488049788/","d":"2026-12-19"},{"c":"Zoox","t":"Staff / Senior Staff Machine Learning Engineer - Collision Avoidance System","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Staff / Principal / Lead","w":"Unspecified","l":"Foster City, CA","r":"Other / Regional","mn":291000,"mx":409000,"md":350000,"u":"https://www.linkedin.com/jobs/view/4487553341/","d":"2026-12-17"},{"c":"Altos Labs","t":"Director / Senior Director, Machine Learning for Biology","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Exec / VP / Director","w":"Unspecified","l":"San Diego, CA","r":"Other / Regional","mn":297400,"mx":381300,"md":339350,"u":"https://www.linkedin.com/jobs/view/4456052119/","d":"2026-12-29"},{"c":"OpenAI","t":"Technical Program Manager, AI Safety & Safeguards","f":"JF09","fl":"JF09 · Security, Safety & Model Risk","s":"Staff / Principal / Lead","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":207000,"mx":445000,"md":326000,"u":"https://www.linkedin.com/jobs/view/4454935205/","d":"2026-12-26"},{"c":"OpenAI","t":"Machine Learning Engineer, API Multicloud","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":223000,"mx":423000,"md":323000,"u":"https://www.linkedin.com/jobs/view/4452905145/","d":"2026-12-19"},{"c":"Stripe","t":"Staff Machine Learning Engineer, Financial Connections","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Staff / Principal / Lead","w":"Unspecified","l":"New York, NY","r":"United States","mn":253500,"mx":380300,"md":316900,"u":"https://www.linkedin.com/jobs/view/4505996458/","d":"2026-12-23"},{"c":"BigHat Biosciences","t":"Director of Machine Learning","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Exec / VP / Director","w":"Unspecified","l":"San Mateo, CA","r":"Other / Regional","mn":250000,"mx":365000,"md":307500,"u":"https://www.linkedin.com/jobs/view/4481253438/","d":"2026-12-26"},{"c":"Deployed Lab","t":"Applied AI Engineer, Codex Core Agent","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":230000,"mx":385000,"md":307500,"u":"https://www.linkedin.com/jobs/view/4492724279/","d":"2026-11-19"},{"c":"Zoox","t":"Senior Machine Learning Engineer - Perception 3D Segmentation","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Senior","w":"Unspecified","l":"Foster City, CA","r":"Other / Regional","mn":254000,"mx":350000,"md":302000,"u":"https://www.linkedin.com/jobs/view/4442162498/","d":"2026-12-15"},{"c":"Clera","t":"Founding Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Exec / VP / Director","w":"Remote","l":"United States","r":"United States","mn":200000,"mx":400000,"md":300000,"u":"https://himalayas.app/companies/clera/jobs/founding-engineer-2543134896?utm_source=api","d":"1798851284"},{"c":"Institute of Foundation Models","t":"Machine Learning Engineer — GPU Kernel","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"Sunnyvale, CA","r":"Other / Regional","mn":150000,"mx":450000,"md":300000,"u":"https://www.linkedin.com/jobs/view/4476339579/","d":"2026-10-06"},{"c":"Kastle","t":"Staff AI Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Staff / Principal / Lead","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":250000,"mx":350000,"md":300000,"u":"https://www.linkedin.com/jobs/view/4485775055/","d":"2026-12-16"},{"c":"True Talent Solutions Partners","t":"Research Engineer, Product","f":"JF05","fl":"JF05 · Inference, Serving & AI Platform","s":"Mid / IC","w":"Onsite","l":"London","r":"Europe / UK","mn":200000,"mx":400000,"md":300000,"u":"https://www.arbeitnow.co.uk/jobs/companies/true-talent-solutions-partners/research-engineer-product-london-408617","d":"1798645213"},{"c":"CrowdStrike","t":"Sr. Principal Engineer, Frontier Agentic AI (Remote)","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Staff / Principal / Lead","w":"Remote","l":"US Only","r":"United States","mn":235000,"mx":355000,"md":295000,"u":"https://remoteOK.com/remote-jobs/remote-sr-principal-engineer-frontier-agentic-ai-remote-crowdstrike-1139602","d":"2026-12-30"},{"c":"Scale","t":"Research Scientist, AI Safety and Alignment","f":"JF09","fl":"JF09 · Security, Safety & Model Risk","s":"Mid / IC","w":"Unspecified","l":"San Francisco Bay Area","r":"United States","mn":259200,"mx":324000,"md":291600,"u":"https://www.linkedin.com/jobs/view/4489127016/","d":"2026-12-22"},{"c":"Gimlet Labs","t":"Member of Technical Staff - Compiler Engineer","f":"JF06","fl":"JF06 · GPU Kernels, Compilers & Training Infra","s":"Staff / Principal / Lead","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":180000,"mx":400000,"md":290000,"u":"https://www.linkedin.com/jobs/view/4412414896/","d":"2026-05-09"},{"c":"SpaceX Super Intelligence","t":"Sr. Software Engineer, Kernels/CUDA (C++)","f":"JF06","fl":"JF06 · GPU Kernels, Compilers & Training Infra","s":"Senior","w":"Unspecified","l":"Palo Alto, CA","r":"Other / Regional","mn":220000,"mx":357000,"md":288500,"u":"https://www.linkedin.com/jobs/view/4497688680/","d":"2026-12-24"},{"c":"Hopper","t":"Forward Deployed AI Engineer, Travel Intelligence","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Mid / IC","w":"Unspecified","l":"Miami, FL","r":"Other / Regional","mn":250000,"mx":320000,"md":285000,"u":"https://www.linkedin.com/jobs/view/4492519333/","d":"2026-12-11"},{"c":"Hopper","t":"Forward Deployed Engineer, Applied ML and Data","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Mid / IC","w":"Unspecified","l":"Miami, FL","r":"Other / Regional","mn":250000,"mx":320000,"md":285000,"u":"https://www.linkedin.com/jobs/view/4492518381/","d":"2026-12-11"},{"c":"Capital Group","t":"Artificial Intelligence Scientist IV","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Mid / IC","w":"Unspecified","l":"Irvine, CA","r":"Other / Regional","mn":208245,"mx":354017,"md":281131,"u":"https://www.linkedin.com/jobs/view/4437014262/","d":"2026-12-30"},{"c":"Notion","t":"Applied AI Architect, Enterprise","f":"JF09","fl":"JF09 · Security, Safety & Model Risk","s":"Staff / Principal / Lead","w":"Unspecified","l":"New York, NY","r":"United States","mn":250000,"mx":310000,"md":280000,"u":"https://www.linkedin.com/jobs/view/4503797476/","d":"2026-12-18"},{"c":"Doctronic","t":"Senior AI Engineer, Applied Research","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Onsite","l":"New York, NY","r":"United States","mn":200000,"mx":350000,"md":275000,"u":"https://www.linkedin.com/jobs/view/4503280431/","d":"2026-12-16"},{"c":"Airbnb","t":"Senior Staff Machine Learning Engineer, Data & Eval","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Staff / Principal / Lead","w":"Unspecified","l":"United States","r":"United States","mn":244000,"mx":305000,"md":274500,"u":"https://www.linkedin.com/jobs/view/4196829894/","d":"2026-12-24"},{"c":"Analog Devices","t":"Forward Deployed Engineer","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Mid / IC","w":"Unspecified","l":"San Jose, CA","r":"Other / Regional","mn":230000,"mx":316250,"md":273125,"u":"https://www.linkedin.com/jobs/view/4454131968/","d":"2026-12-30"},{"c":"FDE Times","t":"Forward Deployed Engineer","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Mid / IC","w":"Unspecified","l":"San Jose, CA","r":"Other / Regional","mn":230000,"mx":316250,"md":273125,"u":"https://www.linkedin.com/jobs/view/4479444446/","d":"2026-10-21"},{"c":"Eve","t":"Machine Learning Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":195000,"mx":350000,"md":272500,"u":"https://www.linkedin.com/jobs/view/4472005759/","d":"2026-10-09"},{"c":"Plaid","t":"Senior Machine Learning Engineer - Fraud","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"Greater Seattle Area","r":"United States","mn":228960,"mx":315360,"md":272160,"u":"https://www.linkedin.com/jobs/view/4466498024/","d":"2026-12-27"},{"c":"Stripe","t":"Staff Product Manager, GenAI and Agent Foundations","f":"JF12","fl":"JF12 · AI Product, Design & Governance Ops","s":"Staff / Principal / Lead","w":"Unspecified","l":"Seattle, WA","r":"United States","mn":214300,"mx":321500,"md":267900,"u":"https://www.linkedin.com/jobs/view/4506104275/","d":"2026-12-23"},{"c":"Anthropic","t":"Technical Enforcement Lead, Agentic Alignment & Frontier Technical Harms","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Staff / Principal / Lead","w":"Unspecified","l":"Washington DC-Baltimore Area","r":"Other / Regional","mn":245000,"mx":285000,"md":265000,"u":"https://www.linkedin.com/jobs/view/4504433921/","d":"2026-12-22"},{"c":"The D. E. Shaw Group","t":"Senior Product Manager - Generative AI Tech Services","f":"JF12","fl":"JF12 · AI Product, Design & Governance Ops","s":"Staff / Principal / Lead","w":"Unspecified","l":"New York, NY","r":"United States","mn":230000,"mx":300000,"md":265000,"u":"https://www.linkedin.com/jobs/view/4471620423/","d":"2026-12-20"},{"c":"Vapi","t":"Machine Learning Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":230000,"mx":300000,"md":265000,"u":"https://www.linkedin.com/jobs/view/4501546350/","d":"2026-12-11"},{"c":"Figma","t":"AI Applied Scientist","f":"JF01","fl":"JF01 · Frontier Research & Pre-Training","s":"Mid / IC","w":"Remote","l":"San Francisco, CA","r":"United States","mn":153000,"mx":376000,"md":264500,"u":"https://www.linkedin.com/jobs/view/4344337370/","d":"2026-12-17"},{"c":"Hone Health","t":"Machine Learning Engineer - Health AI","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"New York, NY","r":"United States","mn":200000,"mx":325000,"md":262500,"u":"https://www.linkedin.com/jobs/view/4496239040/","d":"2026-11-30"},{"c":"Reddit, Inc.","t":"Senior Machine Learning Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":216700,"mx":303400,"md":260050,"u":"https://www.linkedin.com/jobs/view/4442731755/","d":"2026-12-20"},{"c":"Vercel","t":"Software Engineer, Trust & Safety","f":"JF09","fl":"JF09 · Security, Safety & Model Risk","s":"Mid / IC","w":"Remote","l":"USA","r":"United States","mn":208000,"mx":312000,"md":260000,"u":"https://jobicy.com/jobs/171346-software-engineer-trust-safety","d":"2026-12-25"},{"c":"Brain Co.","t":"Security Engineer, AI Platform","f":"JF05","fl":"JF05 · Inference, Serving & AI Platform","s":"Mid / IC","w":"Remote","l":"USA","r":"United States","mn":190000,"mx":325000,"md":257500,"u":"https://jobicy.com/jobs/172707-security-engineer-ai-platform","d":"2026-12-28"},{"c":"Quora","t":"Staff Machine Learning Engineer, Recommendation Systems - Quora","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Staff / Principal / Lead","w":"Remote","l":"Canada,  Ireland,  USA","r":"United States","mn":211200,"mx":303500,"md":257350,"u":"https://jobicy.com/jobs/172376-staff-machine-learning-engineer-recommendation-systems-quora-2","d":"2026-12-28"},{"c":"Rivian","t":"Staff ML Engineer, Perception Scene Understanding","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Staff / Principal / Lead","w":"Unspecified","l":"Palo Alto, CA","r":"Other / Regional","mn":228000,"mx":285000,"md":256500,"u":"https://www.linkedin.com/jobs/view/4446707226/","d":"2026-12-27"},{"c":"May Mobility","t":"Lead Machine Learning Engineer - Localization","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Staff / Principal / Lead","w":"Unspecified","l":"Ann Arbor, MI","r":"Other / Regional","mn":225000,"mx":285000,"md":255000,"u":"https://www.linkedin.com/jobs/view/4449050776/","d":"2026-08-04"},{"c":"Xaira Therapeutics","t":"AI Scientist, Computational Protein Design","f":"JF10","fl":"JF10 · Clinical, Bio & Regulated AI","s":"Mid / IC","w":"Unspecified","l":"South San Francisco, CA","r":"United States","mn":198000,"mx":308000,"md":253000,"u":"https://www.linkedin.com/jobs/view/4486918784/","d":"2026-12-03"},{"c":"Fluidstack","t":"Software Engineer, Robotics","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Mid / IC","w":"Unspecified","l":"Austin, TX","r":"United States","mn":224000,"mx":279000,"md":251500,"u":"https://www.linkedin.com/jobs/view/4441384270/","d":"2026-12-15"},{"c":"Faire","t":"Senior Applied ML/AI Scientist - Search","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":211000,"mx":290500,"md":250750,"u":"https://www.linkedin.com/jobs/view/4435277202/","d":"2026-12-21"},{"c":"Acceler8 Talent","t":"Chief Technology Officer (CTO) - AI / Deep Learning","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Exec / VP / Director","w":"Remote","l":"United States","r":"United States","mn":200000,"mx":300000,"md":250000,"u":"https://www.linkedin.com/jobs/view/4497461716/","d":"2026-12-22"},{"c":"All Purpose","t":"Member of Technical Staff, Forward Deployed Engineer","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Staff / Principal / Lead","w":"Unspecified","l":"New York, NY","r":"United States","mn":200000,"mx":300000,"md":250000,"u":"https://www.linkedin.com/jobs/view/4503780664/","d":"2026-12-17"},{"c":"All Purpose","t":"Member of Technical Staff, Forward Deployed Engineer (US Government)","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Staff / Principal / Lead","w":"Unspecified","l":"New York, NY","r":"United States","mn":200000,"mx":300000,"md":250000,"u":"https://www.linkedin.com/jobs/view/4503792137/","d":"2026-12-17"},{"c":"Edra","t":"Forward Deployed AI Engineer (New York)","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Mid / IC","w":"Unspecified","l":"New York, NY","r":"United States","mn":200000,"mx":300000,"md":250000,"u":"https://www.linkedin.com/jobs/view/4440117511/","d":"2026-12-20"},{"c":"Holiday Robotics","t":"Senior Research Scientist / Engineer: Dexterous Robot Manipulation","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Senior","w":"Onsite","l":"Mountain View, CA","r":"Other / Regional","mn":200000,"mx":300000,"md":250000,"u":"https://www.linkedin.com/jobs/view/4470216449/","d":"2026-09-22"},{"c":"Holiday Robotics","t":"Senior Research Scientist / Engineer: Robot Learning","f":"JF01","fl":"JF01 · Frontier Research & Pre-Training","s":"Senior","w":"Hybrid","l":"Mountain View, CA","r":"Other / Regional","mn":200000,"mx":300000,"md":250000,"u":"https://www.linkedin.com/jobs/view/4470208585/","d":"2026-09-22"},{"c":"Shield","t":"Staff Engineer, AI Governance & Operations","f":"JF12","fl":"JF12 · AI Product, Design & Governance Ops","s":"Staff / Principal / Lead","w":"Remote","l":"San Diego, CA","r":"Other / Regional","mn":200000,"mx":300000,"md":250000,"u":"https://www.linkedin.com/jobs/view/4502792094/","d":"2026-12-15"},{"c":"Tesla","t":"Machine Learning Engineer, Maps & Navigation, Robotaxi","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"Palo Alto, CA","r":"Other / Regional","mn":140000,"mx":360000,"md":250000,"u":"https://www.linkedin.com/jobs/view/4487735101/","d":"2026-11-05"},{"c":"Intuit","t":"Staff AI Scientist","f":"JF05","fl":"JF05 · Inference, Serving & AI Platform","s":"Staff / Principal / Lead","w":"Remote","l":"Mountain View, CA","r":"Other / Regional","mn":209500,"mx":283500,"md":246500,"u":"https://www.linkedin.com/jobs/view/4501720154/","d":"2026-12-12"},{"c":"Capital One","t":"AI Engineer 5 (AI Foundations: Evaluations and Agentic Workflows)","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Mid / IC","w":"Unspecified","l":"McLean, VA","r":"Other / Regional","mn":229900,"mx":262400,"md":246150,"u":"https://www.linkedin.com/jobs/view/4488717955/","d":"2026-12-20"},{"c":"Capital One","t":"Machine Learning Engineer 5 - Finance Tech","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"Richmond, VA","r":"Other / Regional","mn":229900,"mx":262400,"md":246150,"u":"https://www.linkedin.com/jobs/view/4504368146/","d":"2026-12-19"},{"c":"Abby Care","t":"Senior Applied AI Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":220000,"mx":270000,"md":245000,"u":"https://www.linkedin.com/jobs/view/4478840625/","d":"2026-12-17"},{"c":"Nominal","t":"Forward Deployed Engineer, AI","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Mid / IC","w":"Unspecified","l":"Austin, TX","r":"United States","mn":220000,"mx":270000,"md":245000,"u":"https://www.linkedin.com/jobs/view/4474415937/","d":"2026-12-26"},{"c":"Plaid","t":"Machine Learning Engineer - Income Insights","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"New York City Metropolitan Area","r":"United States","mn":211680,"mx":272160,"md":241920,"u":"https://www.linkedin.com/jobs/view/4486127363/","d":"2026-12-15"},{"c":"6sense Insights, Inc.","t":"Director, Business Solutions","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Exec / VP / Director","w":"Remote","l":"United States","r":"United States","mn":211085,"mx":272591,"md":241838,"u":"https://himalayas.app/companies/6sense-insights-inc/jobs/director-business-solutions?utm_source=api","d":"1798572949"},{"c":"Deloitte","t":"Senior Agentic AI Engineer — Healthcare AI","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Senior","w":"Unspecified","l":"Greater Indianapolis","r":"Other / Regional","mn":110700,"mx":372900,"md":241800,"u":"https://www.linkedin.com/jobs/view/4475062286/","d":"2026-12-26"},{"c":"Genentech","t":"Senior AI Engineer- Imaging","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"South San Francisco, CA","r":"United States","mn":168100,"mx":312300,"md":240200,"u":"https://www.linkedin.com/jobs/view/4484756273/","d":"2026-12-11"},{"c":"Everlywell","t":"Director of Security Engineering","f":"JF09","fl":"JF09 · Security, Safety & Model Risk","s":"Exec / VP / Director","w":"Remote","l":"USA","r":"United States","mn":220000,"mx":260000,"md":240000,"u":"https://jobicy.com/jobs/172918-director-of-security-engineering","d":"2026-12-29"},{"c":"Glean","t":"AI Engineer - Data and Evals","f":"JF02","fl":"JF02 · Post-Training, RL & Alignment","s":"Mid / IC","w":"Unspecified","l":"San Francisco Bay Area","r":"United States","mn":200000,"mx":280000,"md":240000,"u":"https://www.linkedin.com/jobs/view/4481662173/","d":"2026-12-24"},{"c":"Glean","t":"AI Engineer - Quality and Post-Training","f":"JF02","fl":"JF02 · Post-Training, RL & Alignment","s":"Mid / IC","w":"Unspecified","l":"San Francisco Bay Area","r":"United States","mn":200000,"mx":280000,"md":240000,"u":"https://www.linkedin.com/jobs/view/4481660266/","d":"2026-12-24"},{"c":"Intuitive","t":"Sr. Machine Learning Engineer, Medical Imaging","f":"JF10","fl":"JF10 · Clinical, Bio & Regulated AI","s":"Senior","w":"Remote","l":"Sunnyvale, CA","r":"Other / Regional","mn":196800,"mx":283200,"md":240000,"u":"https://www.linkedin.com/jobs/view/4482134977/","d":"2026-12-24"},{"c":"Tempus AI","t":"(Staff) Senior Machine Learning Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Staff / Principal / Lead","w":"Unspecified","l":"New York, NY","r":"United States","mn":220000,"mx":260000,"md":240000,"u":"https://www.linkedin.com/jobs/view/4498626298/","d":"2026-12-29"},{"c":"Tempus AI","t":"Staff AI Scientist, Foundation Models","f":"JF10","fl":"JF10 · Clinical, Bio & Regulated AI","s":"Staff / Principal / Lead","w":"Unspecified","l":"New York, NY","r":"United States","mn":220000,"mx":260000,"md":240000,"u":"https://www.linkedin.com/jobs/view/4465716112/","d":"2026-12-30"},{"c":"twentyAI","t":"Machine Learning Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"New York City Metropolitan Area","r":"United States","mn":180000,"mx":300000,"md":240000,"u":"https://www.linkedin.com/jobs/view/4497075092/","d":"2026-12-01"},{"c":"Waymo","t":"Senior ML Compiler Engineer, Compute","f":"JF06","fl":"JF06 · GPU Kernels, Compilers & Training Infra","s":"Senior","w":"Unspecified","l":"Mountain View, CA","r":"Other / Regional","mn":213000,"mx":263000,"md":238000,"u":"https://www.linkedin.com/jobs/view/4441136909/","d":"2026-09-21"},{"c":"Waymo","t":"Senior Research Scientist, Perception","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Senior","w":"Unspecified","l":"New York, NY","r":"United States","mn":213000,"mx":263000,"md":238000,"u":"https://www.linkedin.com/jobs/view/4427266069/","d":"2026-08-08"},{"c":"Affirm","t":"Analytics Manager, Full Stack","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Staff / Principal / Lead","w":"Remote","l":"USA","r":"United States","mn":195000,"mx":280000,"md":237500,"u":"https://jobicy.com/jobs/174123-analytics-manager-full-stack","d":"2027-01-01"},{"c":"Altis Labs","t":"Senior Machine Learning Scientist (US)","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"United States","r":"United States","mn":175000,"mx":300000,"md":237500,"u":"https://www.linkedin.com/jobs/view/4442919007/","d":"2026-12-26"},{"c":"Qognitive","t":"Machine Learning Engineer (Senior)","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"Miami, NM","r":"Other / Regional","mn":175000,"mx":300000,"md":237500,"u":"https://www.linkedin.com/jobs/view/4430637642/","d":"2026-06-27"},{"c":"TRM Labs","t":"AI Agent Engineer - US Remote","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Mid / IC","w":"Remote","l":"USA","r":"United States","mn":200000,"mx":275000,"md":237500,"u":"https://jobicy.com/jobs/171786-ai-agent-engineer-us-remote","d":"2026-12-26"},{"c":"TRM Labs","t":"Staff Agent Engineer - US Remote","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Staff / Principal / Lead","w":"Remote","l":"USA","r":"United States","mn":200000,"mx":275000,"md":237500,"u":"https://jobicy.com/jobs/174073-staff-agent-engineer-us-remote-2","d":"2027-01-01"},{"c":"Videa","t":"Head of Machine Learning","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Exec / VP / Director","w":"Unspecified","l":"Boston, MA","r":"United States","mn":200000,"mx":275000,"md":237500,"u":"https://www.linkedin.com/jobs/view/4492877002/","d":"2026-11-21"},{"c":"Rubrik","t":"Senior AI Engineer, Agentic Systems","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Senior","w":"Unspecified","l":"Palo Alto, CA","r":"Other / Regional","mn":188500,"mx":282700,"md":235600,"u":"https://www.linkedin.com/jobs/view/4478558763/","d":"2026-12-17"},{"c":"Evolution USA","t":"Senior Machine Learning Engineer - Physical AI & Robotics","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Senior","w":"Unspecified","l":"Orange County, CA","r":"Other / Regional","mn":190000,"mx":280000,"md":235000,"u":"https://www.linkedin.com/jobs/view/4502428277/","d":"2026-12-17"},{"c":"Kong Inc.","t":"Senior Solutions Engineer","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Senior","w":"Remote","l":"USA","r":"United States","mn":220000,"mx":250000,"md":235000,"u":"https://jobicy.com/jobs/174382-senior-solutions-engineer-3","d":"2027-01-01"},{"c":"Nebius","t":"Senior Systems Software Engineer, GPU Compute","f":"JF09","fl":"JF09 · Security, Safety & Model Risk","s":"Senior","w":"Onsite","l":"Amsterdam","r":"Europe / UK","mn":170000,"mx":300000,"md":235000,"u":"https://www.arbeitnow.nl/jobs/companies/nebius/senior-systems-software-engineer-gpu-compute-amsterdam-246192","d":"1797728125"},{"c":"TRM Labs","t":"Agent Engineer - US Remote","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Mid / IC","w":"Remote","l":"USA","r":"United States","mn":200000,"mx":270000,"md":235000,"u":"https://jobicy.com/jobs/174072-agent-engineer-us-remote","d":"2027-01-01"},{"c":"Analog Devices","t":"Staff Forward Deployed Engineer","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Staff / Principal / Lead","w":"Unspecified","l":"San Jose, CA","r":"Other / Regional","mn":197800,"mx":271975,"md":234887,"u":"https://www.linkedin.com/jobs/view/4483092762/","d":"2026-12-13"},{"c":"Verily Health","t":"AI Applied Scientist","f":"JF01","fl":"JF01 · Frontier Research & Pre-Training","s":"Mid / IC","w":"Unspecified","l":"San Bruno, CA","r":"Other / Regional","mn":219000,"mx":246000,"md":232500,"u":"https://www.linkedin.com/jobs/view/4460624232/","d":"2026-10-20"},{"c":"Rivian","t":"Staff Machine Learning Compiler Engineer","f":"JF06","fl":"JF06 · GPU Kernels, Compilers & Training Infra","s":"Staff / Principal / Lead","w":"Unspecified","l":"Palo Alto, CA","r":"Other / Regional","mn":206000,"mx":258000,"md":232000,"u":"https://www.linkedin.com/jobs/view/4426157577/","d":"2026-12-21"},{"c":"Deloitte","t":"Senior Anthropic Forward Deployed Engineer - GPS","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Senior","w":"Unspecified","l":"Chicago, IL","r":"United States","mn":155600,"mx":306800,"md":231200,"u":"https://www.linkedin.com/jobs/view/4422643641/","d":"2026-12-14"},{"c":"Deloitte","t":"Senior Forward Deployed Engineer, Frontier GenAI","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Senior","w":"Unspecified","l":"Miami, FL","r":"Other / Regional","mn":155600,"mx":306800,"md":231200,"u":"https://www.linkedin.com/jobs/view/4419858262/","d":"2026-12-31"},{"c":"Deloitte","t":"Senior OpenAI Forward Deployed Engineer - GPS","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Senior","w":"Unspecified","l":"Chicago, IL","r":"United States","mn":155600,"mx":306800,"md":231200,"u":"https://www.linkedin.com/jobs/view/4505403015/","d":"2026-12-22"},{"c":"Bubble","t":"Senior Applied AI Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Remote","l":"New York City Metropolitan Area","r":"United States","mn":201000,"mx":261000,"md":231000,"u":"https://www.linkedin.com/jobs/view/4319073994/","d":"2026-12-15"},{"c":"Latitude AI","t":"Senior Software Engineer - Machine Learning - Learned Autonomy Behavior","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Senior","w":"Unspecified","l":"Pittsburgh, PA","r":"Other / Regional","mn":184160,"mx":276240,"md":230200,"u":"https://www.linkedin.com/jobs/view/4497871316/","d":"2026-12-24"},{"c":"Metriport","t":"Senior AI/ML Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":200000,"mx":260000,"md":230000,"u":"https://www.linkedin.com/jobs/view/4501960138/","d":"2026-12-14"},{"c":"Tata Consultancy Services","t":"AI Architect","f":"JF09","fl":"JF09 · Security, Safety & Model Risk","s":"Staff / Principal / Lead","w":"Unspecified","l":"Houston, TX","r":"Other / Regional","mn":220000,"mx":240000,"md":230000,"u":"https://www.linkedin.com/jobs/view/4461304491/","d":"2026-12-25"},{"c":"TetraMem - Accelerate The World","t":"Compiler Engineer","f":"JF06","fl":"JF06 · GPU Kernels, Compilers & Training Infra","s":"Mid / IC","w":"Unspecified","l":"San Jose, CA","r":"Other / Regional","mn":160000,"mx":300000,"md":230000,"u":"https://www.linkedin.com/jobs/view/4494749263/","d":"2026-12-19"},{"c":"Twin Health","t":"Principal Conversation & Agentic Experience Architect","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Staff / Principal / Lead","w":"Remote","l":"USA","r":"United States","mn":220000,"mx":240000,"md":230000,"u":"https://jobicy.com/jobs/173956-principal-conversation-agentic-experience-architect","d":"2026-12-31"},{"c":"Altos Labs","t":"Senior Scientist, Machine Learning","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"San Diego, CA","r":"Other / Regional","mn":200900,"mx":257500,"md":229200,"u":"https://www.linkedin.com/jobs/view/4476880809/","d":"2026-12-13"},{"c":"Rad AI","t":"Staff ML Research Scientist","f":"JF01","fl":"JF01 · Frontier Research & Pre-Training","s":"Staff / Principal / Lead","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":190000,"mx":265000,"md":227500,"u":"https://www.linkedin.com/jobs/view/4481220130/","d":"2026-10-19"},{"c":"Rhoda AI","t":"Robot Perception Engineer","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Mid / IC","w":"Unspecified","l":"Sunnyvale, CA","r":"Other / Regional","mn":175000,"mx":280000,"md":227500,"u":"https://www.linkedin.com/jobs/view/4437876159/","d":"2026-07-07"},{"c":"Squarespace","t":"Staff Product Manager & Software Engineer, Infrastructure Efficiency","f":"JF12","fl":"JF12 · AI Product, Design & Governance Ops","s":"Staff / Principal / Lead","w":"Remote","l":"USA","r":"United States","mn":155000,"mx":299000,"md":227000,"u":"https://jobicy.com/jobs/171439-staff-product-manager-software-engineer-infrastructure-efficiency","d":"2026-12-25"},{"c":"Citizen Health","t":"Senior AI Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":150000,"mx":300000,"md":225000,"u":"https://www.linkedin.com/jobs/view/4487987789/","d":"2026-11-10"},{"c":"Descript","t":"Lead Data Scientist, Product","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Staff / Principal / Lead","w":"Remote","l":"USA","r":"United States","mn":200000,"mx":250000,"md":225000,"u":"https://jobicy.com/jobs/171843-lead-data-scientist-product","d":"2026-12-26"},{"c":"New York Life","t":"Principal AI Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Staff / Principal / Lead","w":"Hybrid","l":"New York, NY","r":"United States","mn":185000,"mx":264500,"md":224750,"u":"https://www.linkedin.com/jobs/view/4459623060/","d":"2026-12-11"},{"c":"Skydio","t":"Senior Autonomy Engineer - Computer Vision","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Senior","w":"Unspecified","l":"San Mateo, CA","r":"Other / Regional","mn":170000,"mx":277500,"md":223750,"u":"https://www.linkedin.com/jobs/view/4467974111/","d":"2026-12-31"},{"c":"Johnson & Johnson Innovative Medicine","t":"Director, Data Science - GenAI - Neuroscience","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Exec / VP / Director","w":"Unspecified","l":"San Diego, CA","r":"Other / Regional","mn":164000,"mx":282900,"md":223450,"u":"https://www.linkedin.com/jobs/view/4482027752/","d":"2026-12-23"},{"c":"Lucid Motors","t":"Staff Machine Learning Engineer – (ADAS/Autonomous Driving)","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Staff / Principal / Lead","w":"Unspecified","l":"Newark, CA","r":"Other / Regional","mn":180900,"mx":265320,"md":223110,"u":"https://www.linkedin.com/jobs/view/4205914517/","d":"2026-05-13"},{"c":"Reddit","t":"Machine Learning Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Remote","l":"USA","r":"United States","mn":185800,"mx":260100,"md":222950,"u":"https://jobicy.com/jobs/171841-machine-learning-engineer-11","d":"2026-12-26"},{"c":"Reddit","t":"Machine Learning Platform Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Remote","l":"USA","r":"United States","mn":185800,"mx":260100,"md":222950,"u":"https://jobicy.com/jobs/171846-machine-learning-platform-engineer","d":"2026-12-26"},{"c":"Ridgeline","t":"Senior Staff AI Product Manager, Agent Foundry","f":"JF12","fl":"JF12 · AI Product, Design & Governance Ops","s":"Staff / Principal / Lead","w":"Unspecified","l":"Reno, NV","r":"Other / Regional","mn":198000,"mx":247500,"md":222750,"u":"https://www.linkedin.com/jobs/view/4485537498/","d":"2026-12-18"},{"c":"1mind","t":"AI Product Manager, Agents & Orchestration","f":"JF12","fl":"JF12 · AI Product, Design & Governance Ops","s":"Staff / Principal / Lead","w":"Remote","l":"USA","r":"United States","mn":185000,"mx":260000,"md":222500,"u":"https://jobicy.com/jobs/172709-ai-product-manager-agents-orchestration","d":"2026-12-28"},{"c":"Oliver Wyman","t":"Oliver Wyman - Senior Lead AI Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Staff / Principal / Lead","w":"Unspecified","l":"Boston, MA","r":"United States","mn":195000,"mx":250000,"md":222500,"u":"https://www.linkedin.com/jobs/view/4487084184/","d":"2026-11-03"},{"c":"Sony Interactive Entertainment","t":"Senior Software Engineer - AI & Agentic Architecture","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Senior","w":"Unspecified","l":"Aliso Viejo, CA","r":"Other / Regional","mn":177300,"mx":265900,"md":221600,"u":"https://www.linkedin.com/jobs/view/4473404921/","d":"2026-12-27"},{"c":"Atria Health and Research Institute","t":"Senior AI Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":190000,"mx":250000,"md":220000,"u":"https://www.linkedin.com/jobs/view/4499241060/","d":"2026-12-07"},{"c":"Sciforium","t":"Distributed Training and Inference Engineer","f":"JF06","fl":"JF06 · GPU Kernels, Compilers & Training Infra","s":"Mid / IC","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":190000,"mx":250000,"md":220000,"u":"https://www.linkedin.com/jobs/view/4434710905/","d":"2026-06-29"},{"c":"Sciforium","t":"GPU Kernel Engineer","f":"JF06","fl":"JF06 · GPU Kernels, Compilers & Training Infra","s":"Mid / IC","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":190000,"mx":250000,"md":220000,"u":"https://www.linkedin.com/jobs/view/4492661470/","d":"2026-12-26"},{"c":"Taktile","t":"Senior Forward Deployed Engineer","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Senior","w":"Unspecified","l":"New York, NY","r":"United States","mn":175000,"mx":265000,"md":220000,"u":"https://www.linkedin.com/jobs/view/4497683831/","d":"2026-12-02"},{"c":"TRM Labs","t":"Software Engineer, Marketing AI & Automation","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Mid / IC","w":"Remote","l":"Brazil,  USA","r":"United States","mn":220000,"mx":220000,"md":220000,"u":"https://jobicy.com/jobs/171758-software-engineer-marketing-ai-automation","d":"2026-12-26"},{"c":"Samsung Research America (SRA)","t":"Staff Machine Learning Researcher, Genomics","f":"JF10","fl":"JF10 · Clinical, Bio & Regulated AI","s":"Staff / Principal / Lead","w":"Unspecified","l":"Mountain View, CA","r":"Other / Regional","mn":184600,"mx":253550,"md":219075,"u":"https://www.linkedin.com/jobs/view/4496808893/","d":"2026-12-29"},{"c":"hims &#038; hers","t":"Staff Forward Deployed Engineer","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Staff / Principal / Lead","w":"Remote","l":"USA","r":"United States","mn":195000,"mx":240000,"md":217500,"u":"https://jobicy.com/jobs/174365-staff-forward-deployed-engineer-2","d":"2027-01-01"},{"c":"Mecka","t":"Senior Robotics Engineer","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Senior","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":160000,"mx":275000,"md":217500,"u":"https://www.linkedin.com/jobs/view/4504183173/","d":"2026-12-18"},{"c":"Salesforce","t":"Lead AI Engineer - Agent Optimization & RL","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Staff / Principal / Lead","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":172500,"mx":260100,"md":216300,"u":"https://www.linkedin.com/jobs/view/4505140421/","d":"2026-12-22"},{"c":"Plaid","t":"AI Security Engineer","f":"JF09","fl":"JF09 · Security, Safety & Model Risk","s":"Mid / IC","w":"Unspecified","l":"Greater Seattle Area","r":"United States","mn":188748,"mx":242676,"md":215712,"u":"https://www.linkedin.com/jobs/view/4469299635/","d":"2026-12-13"},{"c":"FloQast","t":"Senior Machine Learning Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"San Jose, CA","r":"Other / Regional","mn":196000,"mx":235000,"md":215500,"u":"https://www.linkedin.com/jobs/view/4492232676/","d":"2026-12-10"},{"c":"Auger","t":"Applied Scientist - Small Language Models and Post-Training","f":"JF02","fl":"JF02 · Post-Training, RL & Alignment","s":"Mid / IC","w":"Unspecified","l":"Bellevue, WA","r":"Other / Regional","mn":180000,"mx":250000,"md":215000,"u":"https://www.linkedin.com/jobs/view/4497294376/","d":"2026-12-23"},{"c":"Calder Search","t":"Senior AI Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Remote","l":"San Francisco Bay Area","r":"United States","mn":180000,"mx":250000,"md":215000,"u":"https://www.linkedin.com/jobs/view/4505741760/","d":"2026-12-31"},{"c":"Layer Health","t":"Machine Learning Scientist","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"Greater Boston","r":"United States","mn":180000,"mx":250000,"md":215000,"u":"https://www.linkedin.com/jobs/view/4500468140/","d":"2026-12-09"},{"c":"Provectus","t":"Senior Forward Deployed AI Architect (Claude, AWS)","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Staff / Principal / Lead","w":"Hybrid","l":"New York, NY; open to NYC metro, NJ, CT, Philadelphia area | HYBRID (2 days/week at our NYC office or client sites)","r":"United States","mn":180000,"mx":250000,"md":215000,"u":"https://news.ycombinator.com/item?id=50717006","d":"2026-12-01"},{"c":"Sodalis AI","t":"Sr. ML Engineer, Clinical Automation","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Hybrid","l":"Palo Alto, CA","r":"Other / Regional","mn":200000,"mx":230000,"md":215000,"u":"https://www.linkedin.com/jobs/view/4447248381/","d":"2026-07-31"},{"c":"Talener","t":"Senior Machine Learning Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Remote","l":"New York, NY","r":"United States","mn":180000,"mx":250000,"md":215000,"u":"https://www.linkedin.com/jobs/view/4494571414/","d":"2026-12-22"},{"c":"Venture Global LNG","t":"Principal, AI Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Staff / Principal / Lead","w":"Unspecified","l":"Arlington, VA","r":"Other / Regional","mn":190400,"mx":238000,"md":214200,"u":"https://www.linkedin.com/jobs/view/4454795671/","d":"2026-12-27"},{"c":"Airbnb","t":"Senior Machine Learning Engineer, Trust","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":200000,"mx":227000,"md":213500,"u":"https://www.linkedin.com/jobs/view/4471842229/","d":"2026-12-24"},{"c":"Illumina","t":"Associate Director - AI Platform, Governance, and Trust","f":"JF05","fl":"JF05 · Inference, Serving & AI Platform","s":"Exec / VP / Director","w":"Unspecified","l":"San Diego, CA","r":"Other / Regional","mn":170600,"mx":255800,"md":213200,"u":"https://www.linkedin.com/jobs/view/4498110007/","d":"2026-12-22"},{"c":"Agility Robotics","t":"AI Research Engineer III","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Senior","w":"Unspecified","l":"Salem, OR","r":"Other / Regional","mn":166000,"mx":260000,"md":213000,"u":"https://www.linkedin.com/jobs/view/4489684994/","d":"2026-11-11"},{"c":"Berkadia","t":"Senior Engineer - Machine Learning","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"Midvale, UT","r":"Other / Regional","mn":200000,"mx":225000,"md":212500,"u":"https://www.linkedin.com/jobs/view/4499483431/","d":"2026-12-29"},{"c":"Jobot","t":"Senior Machine Learning Scientist","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"Wake Forest, NC","r":"Other / Regional","mn":175000,"mx":250000,"md":212500,"u":"https://www.linkedin.com/jobs/view/4504732325/","d":"2026-12-27"},{"c":"RoboForce","t":"Senior / Staff Robotics Engineer, Motion Planning","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Staff / Principal / Lead","w":"Unspecified","l":"Milpitas, CA","r":"Other / Regional","mn":160000,"mx":265000,"md":212500,"u":"https://www.linkedin.com/jobs/view/4442153168/","d":"2026-06-22"},{"c":"Speak to Kit","t":"Senior Forward Deployed Engineer","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Senior","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":175000,"mx":250000,"md":212500,"u":"https://www.linkedin.com/jobs/view/4500521063/","d":"2026-12-11"},{"c":"CoreWeave","t":"Senior Software Engineer - GPU Kernel Authoring & Optimization","f":"JF05","fl":"JF05 · Inference, Serving & AI Platform","s":"Senior","w":"Unspecified","l":"Bellevue, WA","r":"Other / Regional","mn":182000,"mx":242000,"md":212000,"u":"https://www.linkedin.com/jobs/view/4461828353/","d":"2026-12-21"},{"c":"Databricks","t":"Staff Software Engineer - GenAI inference","f":"JF05","fl":"JF05 · Inference, Serving & AI Platform","s":"Staff / Principal / Lead","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":190900,"mx":232800,"md":211850,"u":"https://www.linkedin.com/jobs/view/4312003724/","d":"2027-01-01"},{"c":"Capital One","t":"Machine Learning Engineer 4 - Finance Tech","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"McLean, VA","r":"Other / Regional","mn":197300,"mx":225100,"md":211200,"u":"https://www.linkedin.com/jobs/view/4489697381/","d":"2026-12-23"},{"c":"Slalom","t":"Enterprise - Senior AI Solutions Architect","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Staff / Principal / Lead","w":"Unspecified","l":"Miami, FL","r":"Other / Regional","mn":190000,"mx":232000,"md":211000,"u":"https://www.linkedin.com/jobs/view/4501273934/","d":"2026-12-14"},{"c":"Genentech","t":"Machine Learning Scientist/Senior Machine Learning Scientist, Agents for Applied Small Molecule Drug Design, AIDD","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":147600,"mx":274000,"md":210800,"u":"https://www.linkedin.com/jobs/view/4472731998/","d":"2026-12-22"},{"c":"Crexi","t":"Senior AI Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"Los Angeles, CA","r":"United States","mn":179000,"mx":241000,"md":210000,"u":"https://www.linkedin.com/jobs/view/4450172858/","d":"2026-12-20"},{"c":"CrowdStrike","t":"Sr. AI Security Engineer (Remote)","f":"JF09","fl":"JF09 · Security, Safety & Model Risk","s":"Senior","w":"Unspecified","l":"California, United States","r":"United States","mn":160000,"mx":260000,"md":210000,"u":"https://www.linkedin.com/jobs/view/4494525811/","d":"2026-12-22"},{"c":"CrowdStrike","t":"Sr. Data Scientist II, Applied AI/ML (Remote)","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Remote","l":"US Only","r":"United States","mn":160000,"mx":260000,"md":210000,"u":"https://remoteOK.com/remote-jobs/remote-sr-data-scientist-ii-applied-ai-ml-remote-crowdstrike-1139400","d":"2026-12-22"},{"c":"EvenUp","t":"Senior Machine Learning Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":170000,"mx":250000,"md":210000,"u":"https://www.linkedin.com/jobs/view/4437312010/","d":"2026-12-26"},{"c":"Heartflow","t":"Senior Research Scientist, Multimodal Deep Learning and Risk Prediction","f":"JF01","fl":"JF01 · Frontier Research & Pre-Training","s":"Senior","w":"Remote","l":"San Francisco, CA","r":"United States","mn":180000,"mx":240000,"md":210000,"u":"https://www.linkedin.com/jobs/view/4492866561/","d":"2026-12-12"},{"c":"Kong Inc.","t":"Staff Product Manager, AI Management","f":"JF12","fl":"JF12 · AI Product, Design & Governance Ops","s":"Staff / Principal / Lead","w":"Remote","l":"USA","r":"United States","mn":200000,"mx":220000,"md":210000,"u":"https://jobicy.com/jobs/174376-staff-product-manager-ai-management","d":"2027-01-01"},{"c":"Luminai","t":"Applied AI Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"New York, NY","r":"United States","mn":170000,"mx":250000,"md":210000,"u":"https://www.linkedin.com/jobs/view/4394312789/","d":"2026-04-01"},{"c":"MOXFIVE","t":"Senior Applied AI Engineer (Agents & Evals)","f":"JF02","fl":"JF02 · Post-Training, RL & Alignment","s":"Senior","w":"Unspecified","l":"United States","r":"United States","mn":180000,"mx":240000,"md":210000,"u":"https://www.linkedin.com/jobs/view/4494170326/","d":"2026-11-24"},{"c":"TRM Labs","t":"Senior Software Engineer, Data Infrastructure (RDBMS)","f":"JF05","fl":"JF05 · Inference, Serving & AI Platform","s":"Senior","w":"Remote","l":"Canada,  USA","r":"United States","mn":200000,"mx":220000,"md":210000,"u":"https://jobicy.com/jobs/174071-senior-software-engineer-data-infrastructure-rdbms-2","d":"2027-01-01"},{"c":"SeatGeek","t":"Engineering Manager, SupportX","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Staff / Principal / Lead","w":"Remote","l":"United States","r":"United States","mn":171000,"mx":248000,"md":209500,"u":"https://himalayas.app/companies/seatgeek/jobs/engineering-manager-supportx-5257524640?utm_source=api","d":"1798838695"},{"c":"Kirkland & Ellis","t":"Innovation AI Developer","f":"JF02","fl":"JF02 · Post-Training, RL & Alignment","s":"Mid / IC","w":"Remote","l":"Chicago, IL","r":"United States","mn":176000,"mx":242000,"md":209000,"u":"https://www.linkedin.com/jobs/view/4465907689/","d":"2026-12-11"},{"c":"Microsoft","t":"Principal Applied Scientist - CoreAI","f":"JF01","fl":"JF01 · Frontier Research & Pre-Training","s":"Staff / Principal / Lead","w":"Unspecified","l":"Redmond, WA","r":"Other / Regional","mn":142800,"mx":274800,"md":208800,"u":"https://www.linkedin.com/jobs/view/4426792692/","d":"2026-12-21"},{"c":"USAA","t":"Senior AI Data Scientist – Solutions Developer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"Plano, TX","r":"Other / Regional","mn":143320,"mx":273930,"md":208625,"u":"https://www.linkedin.com/jobs/view/4497451868/","d":"2026-12-29"},{"c":"BetterHelp","t":"Staff Machine Learning Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Staff / Principal / Lead","w":"Unspecified","l":"Mountain View, CA","r":"Other / Regional","mn":170000,"mx":245000,"md":207500,"u":"https://www.linkedin.com/jobs/view/4461902499/","d":"2026-12-22"},{"c":"Abby Care","t":"Applied AI Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":175000,"mx":235000,"md":205000,"u":"https://www.linkedin.com/jobs/view/4478848216/","d":"2026-12-17"},{"c":"Antares Therapeutics","t":"Sr. Scientist I/Sr. Scientist II, Applied AI & Agentic Systems for Drug Discovery","f":"JF10","fl":"JF10 · Clinical, Bio & Regulated AI","s":"Senior","w":"Hybrid","l":"Boston, MA","r":"United States","mn":160000,"mx":250000,"md":205000,"u":"https://www.linkedin.com/jobs/view/4454125733/","d":"2026-12-28"},{"c":"ASAPP","t":"Staff Machine Learning Engineer, Evaluations","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Staff / Principal / Lead","w":"Unspecified","l":"Mountain View, CA","r":"Other / Regional","mn":190000,"mx":220000,"md":205000,"u":"https://www.linkedin.com/jobs/view/4466374937/","d":"2026-12-27"},{"c":"Evolution USA","t":"Senior Autonomy Software Engineer - Robotics & Physical AI","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Senior","w":"Unspecified","l":"Pittsburgh, PA","r":"Other / Regional","mn":170000,"mx":240000,"md":205000,"u":"https://www.linkedin.com/jobs/view/4502418848/","d":"2026-12-17"},{"c":"FutureSearch","t":"Research Scientist","f":"JF01","fl":"JF01 · Frontier Research & Pre-Training","s":"Mid / IC","w":"Remote","l":"REMOTE (London, SF) | Full-time","r":"United States","mn":160000,"mx":250000,"md":205000,"u":"https://news.ycombinator.com/item?id=50734886","d":"2026-12-02"},{"c":"May Mobility","t":"Sr. Machine Learning Engineer II - Mapping","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"Ann Arbor, MI","r":"Other / Regional","mn":180000,"mx":230000,"md":205000,"u":"https://www.linkedin.com/jobs/view/4502773934/","d":"2026-12-15"},{"c":"Sift","t":"Machine Learning Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":170000,"mx":240000,"md":205000,"u":"https://www.linkedin.com/jobs/view/4442794447/","d":"2026-07-20"},{"c":"SpaceX Super Intelligence","t":"Software Engineer, Kernels/CUDA (C++)","f":"JF06","fl":"JF06 · GPU Kernels, Compilers & Training Infra","s":"Mid / IC","w":"Unspecified","l":"Palo Alto, CA","r":"Other / Regional","mn":160000,"mx":250000,"md":205000,"u":"https://www.linkedin.com/jobs/view/4497689647/","d":"2026-12-02"},{"c":"Formation Bio","t":"Data Scientist, Medical Imaging (Open Level)","f":"JF10","fl":"JF10 · Clinical, Bio & Regulated AI","s":"Mid / IC","w":"Unspecified","l":"Boston, MA","r":"United States","mn":177500,"mx":232000,"md":204750,"u":"https://www.linkedin.com/jobs/view/4502721520/","d":"2026-12-15"},{"c":"Hyperfine | AI-Powered Portable MRI","t":"Senior AI Scientist","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"Palo Alto, CA","r":"Other / Regional","mn":190000,"mx":215000,"md":202500,"u":"https://www.linkedin.com/jobs/view/4448061031/","d":"2026-08-05"},{"c":"Joulent","t":"AI Engineer, Company Brain","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Onsite","l":"San Francisco | Onsite","r":"United States","mn":175000,"mx":230000,"md":202500,"u":"https://news.ycombinator.com/item?id=50487782","d":"2026-11-13"},{"c":"Nimble","t":"Founding Forward Deployed Engineer","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Exec / VP / Director","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":170000,"mx":235000,"md":202500,"u":"https://www.linkedin.com/jobs/view/4490689187/","d":"2026-11-16"},{"c":"Scion Ventures","t":"Staff Robotics Engineer","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Staff / Principal / Lead","w":"Unspecified","l":"Fremont, CA","r":"Other / Regional","mn":180000,"mx":225000,"md":202500,"u":"https://www.linkedin.com/jobs/view/4499094076/","d":"2026-12-09"},{"c":"WireScreen (Series A)","t":"Senior Software Engineer (Backend) & Senior Machine Learning Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Hybrid","l":"NYC - hybrid | Full-time","r":"United States","mn":180000,"mx":225000,"md":202500,"u":"https://news.ycombinator.com/item?id=50716658","d":"2026-12-01"},{"c":"Latitude AI","t":"Machine Learning Engineer, Perception and Autonomy","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Mid / IC","w":"Unspecified","l":"Pittsburgh, PA","r":"Other / Regional","mn":128080,"mx":276240,"md":202160,"u":"https://www.linkedin.com/jobs/view/4505114550/","d":"2026-12-22"},{"c":"Brain Corp","t":"Senior Autonomy Engineer","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Senior","w":"Unspecified","l":"San Diego, CA","r":"Other / Regional","mn":179505,"mx":224381,"md":201943,"u":"https://www.linkedin.com/jobs/view/4444664262/","d":"2026-12-15"},{"c":"Nebius","t":"Forward Deployed Engineer, Enterprise - Tavily","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Mid / IC","w":"Unspecified","l":"New York, United States","r":"United States","mn":179500,"mx":224300,"md":201900,"u":"https://www.linkedin.com/jobs/view/4437662564/","d":"2026-12-21"},{"c":"Tavily","t":"Forward Deployed Engineer, Enterprise","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Mid / IC","w":"Unspecified","l":"New York, NY","r":"United States","mn":179500,"mx":224300,"md":201900,"u":"https://www.linkedin.com/jobs/view/4443829420/","d":"2026-07-30"},{"c":"Iambic","t":"Machine Learning Scientist II / Sr. Machine Learning Scientist - Clinical Prediction","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"Boston, MA","r":"United States","mn":168000,"mx":235000,"md":201500,"u":"https://www.linkedin.com/jobs/view/4504952100/","d":"2026-12-24"},{"c":"Ludo Robotics","t":"Robotics Engineer","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Mid / IC","w":"Unspecified","l":"Palo Alto, CA","r":"Other / Regional","mn":98000,"mx":305000,"md":201500,"u":"https://www.linkedin.com/jobs/view/4449986205/","d":"2026-12-13"},{"c":"Tata Consultancy Services","t":"Solution Architect - Agentic AI & Data - BFSI Industry","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Staff / Principal / Lead","w":"Unspecified","l":"Edison, NJ","r":"Other / Regional","mn":155550,"mx":247250,"md":201400,"u":"https://www.linkedin.com/jobs/view/4449139292/","d":"2026-12-25"},{"c":"Motional","t":"Staff Engineer, Data & ML Infrastructure","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Staff / Principal / Lead","w":"Remote","l":"USA","r":"United States","mn":172000,"mx":229000,"md":200500,"u":"https://jobicy.com/jobs/173063-staff-engineer-data-ml-infrastructure","d":"2026-12-29"},{"c":"Ataraxis AI","t":"Member of Technical Staff, Research Engineer / Research Scientist","f":"JF01","fl":"JF01 · Frontier Research & Pre-Training","s":"Staff / Principal / Lead","w":"Unspecified","l":"New York, NY","r":"United States","mn":100000,"mx":300000,"md":200000,"u":"https://www.linkedin.com/jobs/view/4436705118/","d":"2026-07-03"},{"c":"Auxo Talent","t":"Robotics Engineer","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Mid / IC","w":"Unspecified","l":"New York, NY","r":"United States","mn":170000,"mx":230000,"md":200000,"u":"https://www.linkedin.com/jobs/view/4481362173/","d":"2026-12-23"},{"c":"Bosch USA","t":"Senior Research Scientist- Robotics AI","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Senior","w":"Remote","l":"Sunnyvale, CA","r":"Other / Regional","mn":185000,"mx":215000,"md":200000,"u":"https://www.linkedin.com/jobs/view/4494850652/","d":"2026-12-22"},{"c":"Circadia Health","t":"Forward Deployed AI Engineer","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Mid / IC","w":"Unspecified","l":"Los Angeles, CA","r":"United States","mn":150000,"mx":250000,"md":200000,"u":"https://www.linkedin.com/jobs/view/4488679590/","d":"2026-12-30"},{"c":"Fluency","t":"AI Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":150000,"mx":250000,"md":200000,"u":"https://www.linkedin.com/jobs/view/4415595848/","d":"2026-05-16"},{"c":"Iterable","t":"Senior Machine Learning Engineer, Nova Intelligence","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"Atlanta, GA","r":"Other / Regional","mn":150000,"mx":250000,"md":200000,"u":"https://www.linkedin.com/jobs/view/4488457539/","d":"2026-12-20"},{"c":"Pony.ai","t":"Machine Learning Engineer - Reinforcement Learning","f":"JF02","fl":"JF02 · Post-Training, RL & Alignment","s":"Mid / IC","w":"Unspecified","l":"Fremont, CA","r":"Other / Regional","mn":150000,"mx":250000,"md":200000,"u":"https://www.linkedin.com/jobs/view/4452538344/","d":"2026-11-04"},{"c":"Power Integrations","t":"Lead AI Solutions Architect","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Staff / Principal / Lead","w":"Remote","l":"San Jose, CA","r":"Other / Regional","mn":180000,"mx":220000,"md":200000,"u":"https://www.linkedin.com/jobs/view/4502303956/","d":"2026-12-17"},{"c":"Quadric","t":"Staff Deep Learning Compiler Engineer","f":"JF06","fl":"JF06 · GPU Kernels, Compilers & Training Infra","s":"Staff / Principal / Lead","w":"Unspecified","l":"United States","r":"United States","mn":170000,"mx":230000,"md":200000,"u":"https://www.linkedin.com/jobs/view/4474364110/","d":"2026-11-04"},{"c":"Capital Group","t":"AI Engineer Lead","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Staff / Principal / Lead","w":"Unspecified","l":"Charlotte, NC","r":"Other / Regional","mn":153842,"mx":246147,"md":199994,"u":"https://www.linkedin.com/jobs/view/4490171724/","d":"2026-12-30"},{"c":"Deloitte","t":"Anthropic Forward Deployed Engineer - GPS","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Mid / IC","w":"Unspecified","l":"Nashville, TN","r":"Other / Regional","mn":134500,"mx":265100,"md":199800,"u":"https://www.linkedin.com/jobs/view/4505190565/","d":"2026-12-22"},{"c":"Deloitte","t":"Applied AI Lead Product Manager","f":"JF12","fl":"JF12 · AI Product, Design & Governance Ops","s":"Staff / Principal / Lead","w":"Unspecified","l":"Hermitage, TN","r":"Other / Regional","mn":130900,"mx":268700,"md":199800,"u":"https://www.linkedin.com/jobs/view/4469281247/","d":"2026-12-14"},{"c":"Deloitte","t":"Forward Deployed Engineer, Frontier GenAI","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Mid / IC","w":"Unspecified","l":"Miami, FL","r":"Other / Regional","mn":134500,"mx":265100,"md":199800,"u":"https://www.linkedin.com/jobs/view/4506109681/","d":"2026-12-24"},{"c":"Deloitte","t":"Forward Deployed Engineer- AWS","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Mid / IC","w":"Unspecified","l":"Miami, FL","r":"Other / Regional","mn":134500,"mx":265100,"md":199800,"u":"https://www.linkedin.com/jobs/view/4418117535/","d":"2026-12-26"},{"c":"Deloitte","t":"Forward Deployed Engineer- Palantir","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Mid / IC","w":"Unspecified","l":"Miami, FL","r":"Other / Regional","mn":134500,"mx":265100,"md":199800,"u":"https://www.linkedin.com/jobs/view/4419844983/","d":"2026-12-29"},{"c":"Deloitte","t":"Palantir Forward Deployed Engineer - GPS","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Mid / IC","w":"Unspecified","l":"Chicago, IL","r":"United States","mn":134500,"mx":265100,"md":199800,"u":"https://www.linkedin.com/jobs/view/4506140630/","d":"2026-12-24"},{"c":"Eli Lilly and Company","t":"Senior Data & AI Solutions Architect","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Staff / Principal / Lead","w":"Unspecified","l":"Indianapolis, IN","r":"Other / Regional","mn":153000,"mx":246400,"md":199700,"u":"https://www.linkedin.com/jobs/view/4500089111/","d":"2026-12-30"},{"c":"CDW","t":"Principal Solutions Engineer, Amazon Connect","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Staff / Principal / Lead","w":"Remote","l":"US Only","r":"United States","mn":164000,"mx":231120,"md":197560,"u":"https://remoteOK.com/remote-jobs/remote-principal-solutions-engineer-amazon-connect-cdw-1139476","d":"2026-12-23"},{"c":"Amae Health","t":"Staff Applied AI/ML Engineer - Clinical","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Staff / Principal / Lead","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":185000,"mx":210000,"md":197500,"u":"https://www.linkedin.com/jobs/view/4503294565/","d":"2026-12-16"},{"c":"Twilio","t":"Machine Learning Engineer L3","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Remote","l":"USA","r":"United States","mn":159120,"mx":234000,"md":196560,"u":"https://jobicy.com/jobs/172492-machine-learning-engineer-l3","d":"2026-12-28"},{"c":"C3 AI","t":"Senior Product Manager - C3 Generative AI","f":"JF12","fl":"JF12 · AI Product, Design & Governance Ops","s":"Staff / Principal / Lead","w":"Unspecified","l":"Redwood City, CA","r":"Other / Regional","mn":165000,"mx":228000,"md":196500,"u":"https://www.linkedin.com/jobs/view/4441888197/","d":"2026-12-21"},{"c":"GRAIL","t":"Staff Research Scientist – Machine Learning #5041","f":"JF01","fl":"JF01 · Frontier Research & Pre-Training","s":"Staff / Principal / Lead","w":"Unspecified","l":"Sunnyvale, CA","r":"Other / Regional","mn":169000,"mx":224000,"md":196500,"u":"https://www.linkedin.com/jobs/view/4504419038/","d":"2026-12-22"},{"c":"Optum","t":"Lead AI/ML Engineer - Remote","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Staff / Principal / Lead","w":"Unspecified","l":"Eden Prairie, MN","r":"Other / Regional","mn":174500,"mx":218500,"md":196500,"u":"https://www.linkedin.com/jobs/view/4507024782/","d":"2026-12-29"},{"c":"MITRE","t":"Lead AI Security Engineer","f":"JF09","fl":"JF09 · Security, Safety & Model Risk","s":"Staff / Principal / Lead","w":"Unspecified","l":"McLean, VA","r":"Other / Regional","mn":174000,"mx":217500,"md":195750,"u":"https://www.linkedin.com/jobs/view/4437417885/","d":"2026-07-17"},{"c":"Abiologics","t":"(Senior) Machine Learning Scientist","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"Watertown, MA","r":"Other / Regional","mn":132000,"mx":258500,"md":195250,"u":"https://www.linkedin.com/jobs/view/4504605663/","d":"2026-12-24"},{"c":"Archer","t":"Principal Applied Scientist (AI Agents, Large Language Models (LLMs))","f":"JF01","fl":"JF01 · Frontier Research & Pre-Training","s":"Staff / Principal / Lead","w":"Unspecified","l":"United States","r":"United States","mn":126200,"mx":264100,"md":195150,"u":"https://www.linkedin.com/jobs/view/4505276591/","d":"2026-12-26"},{"c":"Oracle","t":"Principal Applied Scientist","f":"JF01","fl":"JF01 · Frontier Research & Pre-Training","s":"Staff / Principal / Lead","w":"Unspecified","l":"Nashville, TN","r":"Other / Regional","mn":126200,"mx":264100,"md":195150,"u":"https://www.linkedin.com/jobs/view/4463937178/","d":"2026-12-28"},{"c":"Circadia Health","t":"Senior Machine Learning Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"Los Angeles Metropolitan Area","r":"United States","mn":150000,"mx":240000,"md":195000,"u":"https://www.linkedin.com/jobs/view/4453257543/","d":"2026-12-30"},{"c":"Hestus","t":"Machine Learning Engineer (Python, ML)","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Onsite","l":"Peninsula (Onsite) | Full-time","r":"Other / Regional","mn":150000,"mx":240000,"md":195000,"u":"https://news.ycombinator.com/item?id=50342280","d":"2026-11-02"},{"c":"HFBAC - Hiring For and Building Awesome Companies","t":"Forward Deployed Engineer","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Mid / IC","w":"Unspecified","l":"San Francisco Bay Area","r":"United States","mn":170000,"mx":220000,"md":195000,"u":"https://www.linkedin.com/jobs/view/4507527865/","d":"2026-12-30"},{"c":"Rad AI","t":"Senior ML Research Scientist","f":"JF01","fl":"JF01 · Frontier Research & Pre-Training","s":"Senior","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":170000,"mx":220000,"md":195000,"u":"https://www.linkedin.com/jobs/view/4481212320/","d":"2026-10-19"},{"c":"Raydar","t":"Forward Deployed Engineer","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Mid / IC","w":"Unspecified","l":"New York, NY","r":"United States","mn":150000,"mx":240000,"md":195000,"u":"https://www.linkedin.com/jobs/view/4506308244/","d":"2026-12-24"},{"c":"TRM Labs","t":"Senior Data Scientist, Full Stack","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Remote","l":"Canada,  USA","r":"United States","mn":180000,"mx":210000,"md":195000,"u":"https://jobicy.com/jobs/174068-senior-data-scientist-full-stack-2","d":"2027-01-01"},{"c":"TrueBiz (YC S22)","t":"Senior Applied Scientist","f":"JF01","fl":"JF01 · Frontier Research & Pre-Training","s":"Senior","w":"Remote","l":"$180k–$210k + equity | Remote (US/Canada)","r":"Canada / North America","mn":180000,"mx":210000,"md":195000,"u":"https://news.ycombinator.com/item?id=50717876","d":"2026-12-01"},{"c":"Waymo","t":"Machine Learning Engineer, Driver Refinement & Validation","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"Pittsburgh, PA","r":"Other / Regional","mn":175000,"mx":215000,"md":195000,"u":"https://www.linkedin.com/jobs/view/4464802823/","d":"2026-11-03"},{"c":"Samsung Research America (SRA)","t":"Senior Machine Learning Researcher, Genomics","f":"JF10","fl":"JF10 · Clinical, Bio & Regulated AI","s":"Senior","w":"Unspecified","l":"Mountain View, CA","r":"Other / Regional","mn":163600,"mx":224600,"md":194100,"u":"https://www.linkedin.com/jobs/view/4496823224/","d":"2026-12-29"},{"c":"Divergent","t":"Industrial Robotics Engineer","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Mid / IC","w":"Unspecified","l":"Torrance, CA","r":"Other / Regional","mn":163270,"mx":224500,"md":193885,"u":"https://www.linkedin.com/jobs/view/4492629763/","d":"2026-11-23"},{"c":"Capgemini","t":"Capgemini Invent: Managing Consultant - AI Solutions Architect","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Staff / Principal / Lead","w":"Unspecified","l":"Greater Chicago Area","r":"United States","mn":180000,"mx":205000,"md":192500,"u":"https://www.linkedin.com/jobs/view/4489991632/","d":"2026-11-13"},{"c":"Curai Health","t":"Senior Software Engineer, Agentic AI","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Senior","w":"Unspecified","l":"United States","r":"United States","mn":175000,"mx":210000,"md":192500,"u":"https://www.linkedin.com/jobs/view/4474113810/","d":"2026-10-01"},{"c":"Qualified Digital","t":"Principal Applied AI Engineer / Forward-Deployed Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Staff / Principal / Lead","w":"Remote","l":"USA","r":"United States","mn":175000,"mx":210000,"md":192500,"u":"https://jobicy.com/jobs/174054-principal-applied-ai-engineer-forward-deployed-engineer-2","d":"2027-01-01"},{"c":"Sereact","t":"Core Robotics Engineer","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Mid / IC","w":"Unspecified","l":"Greater Boston","r":"United States","mn":125000,"mx":260000,"md":192500,"u":"https://www.linkedin.com/jobs/view/4500028134/","d":"2026-12-08"},{"c":"Natera","t":"Staff Scientist, Machine Learning (Genomics)","f":"JF10","fl":"JF10 · Clinical, Bio & Regulated AI","s":"Staff / Principal / Lead","w":"Unspecified","l":"San Carlos, CA","r":"Other / Regional","mn":170600,"mx":213300,"md":191950,"u":"https://www.linkedin.com/jobs/view/4487831985/","d":"2026-11-10"},{"c":"Dataminr","t":"Senior Software Engineer, AI Research","f":"JF05","fl":"JF05 · Inference, Serving & AI Platform","s":"Senior","w":"Unspecified","l":"Arlington, VA","r":"Other / Regional","mn":154800,"mx":227500,"md":191150,"u":"https://www.linkedin.com/jobs/view/4482524959/","d":"2026-12-10"},{"c":"Harness","t":"Forward Deployed Engineer - DevOps/SRE","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Mid / IC","w":"Remote","l":"USA","r":"United States","mn":180000,"mx":202000,"md":191000,"u":"https://jobicy.com/jobs/174040-forward-deployed-engineer-devops-sre-2","d":"2026-12-31"},{"c":"SAP","t":"Data Scientist (multiple positions available)","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Hybrid","l":"Palo Alto, CA","r":"Other / Regional","mn":174783,"mx":206460,"md":190621,"u":"https://www.linkedin.com/jobs/view/4478600404/","d":"2026-12-23"},{"c":"Corient","t":"Staff AI Security Engineer","f":"JF09","fl":"JF09 · Security, Safety & Model Risk","s":"Staff / Principal / Lead","w":"Unspecified","l":"Chicago, IL","r":"United States","mn":180000,"mx":200000,"md":190000,"u":"https://www.linkedin.com/jobs/view/4500305993/","d":"2026-12-14"},{"c":"Edwards Lifesciences","t":"Principal Engineer, NLP and Agentic AI","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Staff / Principal / Lead","w":"Unspecified","l":"Irvine, CA","r":"Other / Regional","mn":157000,"mx":223000,"md":190000,"u":"https://www.linkedin.com/jobs/view/4490475925/","d":"2026-12-30"},{"c":"Karman","t":"AI Infrastructure Engineer","f":"JF05","fl":"JF05 · Inference, Serving & AI Platform","s":"Mid / IC","w":"Unspecified","l":"Ann Arbor, MI","r":"Other / Regional","mn":170000,"mx":210000,"md":190000,"u":"https://www.linkedin.com/jobs/view/4469963414/","d":"2026-09-21"},{"c":"Moondream AI","t":"Inference Engineer","f":"JF05","fl":"JF05 · Inference, Serving & AI Platform","s":"Mid / IC","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":165000,"mx":215000,"md":190000,"u":"https://www.linkedin.com/jobs/view/4476278310/","d":"2026-10-09"},{"c":"Teamworks","t":"Senior Software Engineer (Applied AI)","f":"JF02","fl":"JF02 · Post-Training, RL & Alignment","s":"Senior","w":"Remote","l":"USA","r":"United States","mn":180000,"mx":200000,"md":190000,"u":"https://jobicy.com/jobs/174063-senior-software-engineer-applied-ai","d":"2027-01-01"},{"c":"Intuitive","t":"Future Opportunity -- Machine Learning Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"Sunnyvale, CA","r":"Other / Regional","mn":155000,"mx":223000,"md":189000,"u":"https://www.linkedin.com/jobs/view/4255307474/","d":"2026-12-16"},{"c":"HP","t":"Principal Product Manager, Edge AI, LLM & Agentic Workflows","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Staff / Principal / Lead","w":"Unspecified","l":"Palo Alto, CA","r":"Other / Regional","mn":147050,"mx":230850,"md":188950,"u":"https://www.linkedin.com/jobs/view/4489983429/","d":"2026-11-11"},{"c":"Lucid Motors","t":"Senior Machine Learning Engineer, End-to-End Planning","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"Newark, CA","r":"Other / Regional","mn":158400,"mx":217800,"md":188100,"u":"https://www.linkedin.com/jobs/view/4444062558/","d":"2026-07-24"},{"c":"Red Ventures","t":"Senior AI Product Manager | Delivery","f":"JF12","fl":"JF12 · AI Product, Design & Governance Ops","s":"Staff / Principal / Lead","w":"Hybrid","l":"Charlotte, NC","r":"Other / Regional","mn":155000,"mx":220000,"md":187500,"u":"https://www.linkedin.com/jobs/view/4482733783/","d":"2026-12-25"},{"c":"Tensor Auto","t":"Perception Engineer: LiDAR Object Detection","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Mid / IC","w":"Unspecified","l":"San Jose, CA","r":"Other / Regional","mn":75000,"mx":300000,"md":187500,"u":"https://www.linkedin.com/jobs/view/4443505547/","d":"2026-07-21"},{"c":"Tensor Auto","t":"Perception Engineer: Machine Learning","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Mid / IC","w":"Unspecified","l":"San Jose, CA","r":"Other / Regional","mn":75000,"mx":300000,"md":187500,"u":"https://www.linkedin.com/jobs/view/4443504498/","d":"2026-07-21"},{"c":"Scale","t":"Machine Learning Research Scientist, Post-Training","f":"JF02","fl":"JF02 · Post-Training, RL & Alignment","s":"Mid / IC","w":"Unspecified","l":"New York City Metropolitan Area","r":"United States","mn":165600,"mx":207000,"md":186300,"u":"https://www.linkedin.com/jobs/view/4459621310/","d":"2026-12-12"},{"c":"ClickUp","t":"Senior Software Engineer, Internally Deployed Products","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Senior","w":"Remote","l":"USA","r":"United States","mn":160000,"mx":210000,"md":185000,"u":"https://jobicy.com/jobs/174189-senior-software-engineer-internally-deployed-products-2","d":"2027-01-01"},{"c":"DeepRec.ai","t":"Machine Learning Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":150000,"mx":220000,"md":185000,"u":"https://www.linkedin.com/jobs/view/4480905615/","d":"2026-10-21"},{"c":"Harness","t":"AI Applied Engineer","f":"JF09","fl":"JF09 · Security, Safety & Model Risk","s":"Mid / IC","w":"Remote","l":"United States","r":"United States","mn":170000,"mx":200000,"md":185000,"u":"https://himalayas.app/companies/harness/jobs/ai-applied-engineer?utm_source=api","d":"1798277179"},{"c":"Integrated Biosciences, Inc.","t":"Software Engineer, Robotics","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Mid / IC","w":"Unspecified","l":"Redwood City, CA","r":"Other / Regional","mn":140000,"mx":230000,"md":185000,"u":"https://www.linkedin.com/jobs/view/4489878002/","d":"2026-11-14"},{"c":"Multiply Labs","t":"Senior / Staff Robotics Research Scientist - Dexterous & Mobile Manipulation","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Staff / Principal / Lead","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":160000,"mx":210000,"md":185000,"u":"https://www.linkedin.com/jobs/view/4427993984/","d":"2026-06-12"},{"c":"Norm","t":"AI Security Engineer, Defensive Automation","f":"JF09","fl":"JF09 · Security, Safety & Model Risk","s":"Mid / IC","w":"Unspecified","l":"Washington, DC","r":"Other / Regional","mn":155000,"mx":215000,"md":185000,"u":"https://www.linkedin.com/jobs/view/4486402169/","d":"2026-12-16"},{"c":"Publicis Sapient","t":"Senior AI Product Manager, Renewable Energy","f":"JF12","fl":"JF12 · AI Product, Design & Governance Ops","s":"Staff / Principal / Lead","w":"Unspecified","l":"Houston, TX","r":"Other / Regional","mn":160000,"mx":210000,"md":185000,"u":"https://www.linkedin.com/jobs/view/4478927995/","d":"2026-12-24"},{"c":"Rovex Technologies Corporation","t":"Senior Autonomy Engineer (SLAM and Localization)","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Senior","w":"Unspecified","l":"Gainesville, FL","r":"Other / Regional","mn":160000,"mx":210000,"md":185000,"u":"https://www.linkedin.com/jobs/view/4500063524/","d":"2026-12-08"},{"c":"PointClickCare","t":"Senior Applied Researcher – Healthcare AI & Generative AI (US)","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"United States","r":"United States","mn":163000,"mx":204000,"md":183500,"u":"https://www.linkedin.com/jobs/view/4439850758/","d":"2026-12-19"},{"c":"Siemens Healthineers","t":"Senior AI/ML Scientist – Cardiovascular AI","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"Princeton, NJ","r":"Other / Regional","mn":154450,"mx":212366,"md":183408,"u":"https://www.linkedin.com/jobs/view/4500361866/","d":"2026-12-15"},{"c":"Bonfire Analytics","t":"Senior Data Scientist, Staff Data Scientist","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Staff / Principal / Lead","w":"Hybrid","l":"New York, NY (FiDi) | ONSITE / HYBRID","r":"United States","mn":140000,"mx":225000,"md":182500,"u":"https://news.ycombinator.com/item?id=50487397","d":"2026-11-13"},{"c":"Power Integrations","t":"Enterprise AI Architect (Forward Deployed)","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Staff / Principal / Lead","w":"Onsite","l":"San Jose, CA","r":"Other / Regional","mn":145000,"mx":220000,"md":182500,"u":"https://www.linkedin.com/jobs/view/4498206257/","d":"2026-12-25"},{"c":"Adaptive Biotechnologies Corp.","t":"Senior or Principal Machine Learning Scientist","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Staff / Principal / Lead","w":"Unspecified","l":"United States","r":"United States","mn":144600,"mx":217000,"md":180800,"u":"https://www.linkedin.com/jobs/view/4386961851/","d":"2026-03-17"},{"c":"Cyclotron, Inc.","t":"Sr. AI Governance Architect","f":"JF12","fl":"JF12 · AI Product, Design & Governance Ops","s":"Staff / Principal / Lead","w":"Remote","l":"Chicago, IL","r":"United States","mn":160000,"mx":200000,"md":180000,"u":"https://www.linkedin.com/jobs/view/4472818075/","d":"2026-12-26"},{"c":"GC Therapeutics","t":"Machine Learning Researcher","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"Cambridge, MA","r":"Other / Regional","mn":150000,"mx":210000,"md":180000,"u":"https://www.linkedin.com/jobs/view/4504091712/","d":"2026-12-22"},{"c":"Harnham","t":"Senior ML Engineer","f":"JF05","fl":"JF05 · Inference, Serving & AI Platform","s":"Senior","w":"Remote","l":"Boston, MA","r":"United States","mn":170000,"mx":190000,"md":180000,"u":"https://www.linkedin.com/jobs/view/4501258361/","d":"2026-12-14"},{"c":"Helmsted","t":"Founding AI Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Exec / VP / Director","w":"Remote","l":"REMOTE (US) | Full-time","r":"Other / Regional","mn":160000,"mx":200000,"md":180000,"u":"https://news.ycombinator.com/item?id=50340551","d":"2026-11-02"},{"c":"Mitre Media","t":"Tech Lead Full-Stack Rails Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Staff / Principal / Lead","w":"Remote","l":"USA, Canada, USA timezones","r":"United States","mn":160000,"mx":200000,"md":180000,"u":"https://remotive.com/remote-jobs/software-development/tech-lead-full-stack-rails-engineer-2069746","d":"2026-12-14"},{"c":"Arrive Logistics","t":"Senior Data Scientist, Applied ML & Agent Systems","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"Chicago, IL","r":"United States","mn":163000,"mx":195000,"md":179000,"u":"https://www.linkedin.com/jobs/view/4491590555/","d":"2026-12-10"},{"c":"Socure","t":"Senior Data Engineer","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Senior","w":"Remote","l":"USA","r":"United States","mn":160000,"mx":195000,"md":177500,"u":"https://jobicy.com/jobs/171353-senior-data-engineer-16","d":"2026-12-25"},{"c":"Microsoft","t":"Senior Applied Scientist","f":"JF01","fl":"JF01 · Frontier Research & Pre-Training","s":"Senior","w":"Unspecified","l":"Redmond, WA","r":"Other / Regional","mn":119800,"mx":234700,"md":177250,"u":"https://www.linkedin.com/jobs/view/4487281749/","d":"2026-12-17"},{"c":"Microsoft","t":"Senior/Principal Applied Scientist - CoreAI","f":"JF01","fl":"JF01 · Frontier Research & Pre-Training","s":"Staff / Principal / Lead","w":"Unspecified","l":"Redmond, WA","r":"Other / Regional","mn":119800,"mx":234700,"md":177250,"u":"https://www.linkedin.com/jobs/view/4491089344/","d":"2026-12-28"},{"c":"SeatGeek","t":"Senior Machine Learning Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Remote","l":"USA","r":"United States","mn":145000,"mx":209000,"md":177000,"u":"https://jobicy.com/jobs/174387-senior-machine-learning-engineer-2","d":"2027-01-01"},{"c":"Civ Robotics","t":"Senior Perception Engineer","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Senior","w":"Remote","l":"San Francisco, CA","r":"United States","mn":150000,"mx":200000,"md":175000,"u":"https://www.linkedin.com/jobs/view/4497576588/","d":"2026-12-04"},{"c":"GlobalLogic","t":"Forward Deployed AI Architect – FDE IRC308975","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Staff / Principal / Lead","w":"Unspecified","l":"Las Vegas, NV","r":"Other / Regional","mn":150000,"mx":200000,"md":175000,"u":"https://www.linkedin.com/jobs/view/4492887587/","d":"2026-12-12"},{"c":"Lumen Labs","t":"Robotics/Hardware Engineer, Simulation Engineer","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Mid / IC","w":"Onsite","l":"San Francisco, CA | ONSITE","r":"United States","mn":150000,"mx":200000,"md":175000,"u":"https://news.ycombinator.com/item?id=50361229","d":"2026-11-04"},{"c":"Neuroscale AI","t":"Founding Software Engineer","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Exec / VP / Director","w":"Remote","l":"Worldwide","r":"Global / Worldwide","mn":150000,"mx":200000,"md":175000,"u":"https://remoteOK.com/remote-jobs/remote-founding-software-engineer-neuroscale-ai-1139578","d":"2026-12-29"},{"c":"Prevail Recruiting","t":"Founding Robotics Engineer","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Exec / VP / Director","w":"Hybrid","l":"San Diego, CA","r":"Other / Regional","mn":150000,"mx":200000,"md":175000,"u":"https://www.linkedin.com/jobs/view/4497689950/","d":"2026-12-02"},{"c":"Signifyd","t":"Senior Machine Learning Engineer I // II","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Remote","l":"USA","r":"United States","mn":160000,"mx":190000,"md":175000,"u":"https://jobicy.com/jobs/173193-senior-machine-learning-engineer-i-ii-2","d":"2026-12-29"},{"c":"Videa","t":"Senior Machine Learning Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"Boston, MA","r":"United States","mn":160000,"mx":190000,"md":175000,"u":"https://www.linkedin.com/jobs/view/4498850485/","d":"2026-12-05"},{"c":"Capital One","t":"AI Engineer 3 (AI Foundations)","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"New York, NY","r":"United States","mn":161800,"mx":184600,"md":173200,"u":"https://www.linkedin.com/jobs/view/4469528970/","d":"2026-12-14"},{"c":"HackerOne","t":"Senior Security Engineer, Incident Response","f":"JF09","fl":"JF09 · Security, Safety & Model Risk","s":"Senior","w":"Remote","l":"USA","r":"United States","mn":143000,"mx":202000,"md":172500,"u":"https://jobicy.com/jobs/174231-senior-security-engineer-incident-response","d":"2027-01-01"},{"c":"Xylem","t":"Senior AI Product Manager","f":"JF12","fl":"JF12 · AI Product, Design & Governance Ops","s":"Staff / Principal / Lead","w":"Unspecified","l":"Charlotte, NC","r":"Other / Regional","mn":165000,"mx":180000,"md":172500,"u":"https://www.linkedin.com/jobs/view/4486484693/","d":"2026-12-16"},{"c":"Camunda","t":"AI Process Forward Deployed Engineer","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Mid / IC","w":"Remote","l":"Remote","r":"Other / Regional","mn":131100,"mx":211400,"md":171250,"u":"https://www.arbeitnow.com/jobs/companies/camunda/remote-ai-process-forward-deployed-engineer-62163","d":"1798256420"},{"c":"Littler","t":"Sr. Cybersecurity AI Engineer – Multiple Offices (Hybrid)","f":"JF09","fl":"JF09 · Security, Safety & Model Risk","s":"Senior","w":"Hybrid","l":"Miami, FL","r":"Other / Regional","mn":162700,"mx":179000,"md":170850,"u":"https://www.linkedin.com/jobs/view/4471699956/","d":"2026-12-20"},{"c":"Daley And Associates, LLC","t":"Applied AI Data Scientist","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"Boston, MA","r":"United States","mn":150000,"mx":190000,"md":170000,"u":"https://www.linkedin.com/jobs/view/4476381099/","d":"2026-12-31"},{"c":"Found AI","t":"Forward Deployed Engineer","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Mid / IC","w":"Unspecified","l":"Chicago, IL","r":"United States","mn":155000,"mx":185000,"md":170000,"u":"https://www.linkedin.com/jobs/view/4491006653/","d":"2026-11-13"},{"c":"Janicki","t":"Robotics AI Engineer - Robot Learning","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Mid / IC","w":"Hybrid","l":"Bellingham, WA","r":"Other / Regional","mn":120000,"mx":220000,"md":170000,"u":"https://www.linkedin.com/jobs/view/4488607489/","d":"2026-11-10"},{"c":"Morgan Stanley","t":"Principal Software Engineer (AI Platform) - Parametric","f":"JF05","fl":"JF05 · Inference, Serving & AI Platform","s":"Staff / Principal / Lead","w":"Remote","l":"Seattle, WA","r":"United States","mn":115000,"mx":225000,"md":170000,"u":"https://www.linkedin.com/jobs/view/4496296515/","d":"2026-12-22"},{"c":"Solace","t":"Analytics Engineer","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Mid / IC","w":"Remote","l":"USA","r":"United States","mn":145000,"mx":195000,"md":170000,"u":"https://jobicy.com/jobs/171845-analytics-engineer-7","d":"2026-12-26"},{"c":"Tempus AI","t":"Senior AI Scientist, AI Products / Life Sciences","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"Chicago, IL","r":"United States","mn":140000,"mx":200000,"md":170000,"u":"https://www.linkedin.com/jobs/view/4453708666/","d":"2026-12-22"},{"c":"DoorDash","t":"Perception Engineer - Dot","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Mid / IC","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":137400,"mx":202000,"md":169700,"u":"https://www.linkedin.com/jobs/view/4503559038/","d":"2026-12-22"},{"c":"Handshake","t":"Machine Learning Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":150000,"mx":189000,"md":169500,"u":"https://www.linkedin.com/jobs/view/4477621256/","d":"2026-12-12"},{"c":"Deloitte","t":"Cyber AI Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"McLean, VA","r":"Other / Regional","mn":119000,"mx":218300,"md":168650,"u":"https://www.linkedin.com/jobs/view/4500804913/","d":"2026-12-10"},{"c":"EvenUp","t":"Machine Learning Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":130000,"mx":205000,"md":167500,"u":"https://www.linkedin.com/jobs/view/4481152600/","d":"2026-12-26"},{"c":"Janus Henderson Investors","t":"AI Security Engineer","f":"JF09","fl":"JF09 · Security, Safety & Model Risk","s":"Mid / IC","w":"Unspecified","l":"Denver, CO","r":"Other / Regional","mn":145000,"mx":190000,"md":167500,"u":"https://www.linkedin.com/jobs/view/4469746232/","d":"2026-12-20"},{"c":"Palantir Technologies","t":"Forward Deployed AI Engineer","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Mid / IC","w":"Unspecified","l":"New York, NY","r":"United States","mn":135000,"mx":200000,"md":167500,"u":"https://www.linkedin.com/jobs/view/3867112975/","d":"2026-07-07"},{"c":"Palantir Technologies","t":"Forward Deployed Software Engineer - Warp Speed","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Mid / IC","w":"Unspecified","l":"New York, NY","r":"United States","mn":135000,"mx":200000,"md":167500,"u":"https://www.linkedin.com/jobs/view/4147217886/","d":"2025-02-19"},{"c":"Optum","t":"Senior AI/ML Engineer - Remote","f":"JF09","fl":"JF09 · Security, Safety & Model Risk","s":"Senior","w":"Unspecified","l":"Eden Prairie, MN","r":"Other / Regional","mn":120100,"mx":214500,"md":167300,"u":"https://www.linkedin.com/jobs/view/4499460388/","d":"2026-12-07"},{"c":"Optum","t":"Sr. AI/ML Engineer - Digital Experience - Remote","f":"JF09","fl":"JF09 · Security, Safety & Model Risk","s":"Senior","w":"Unspecified","l":"Eden Prairie, MN","r":"Other / Regional","mn":120100,"mx":214500,"md":167300,"u":"https://www.linkedin.com/jobs/view/4507360711/","d":"2026-12-30"},{"c":"Optum","t":"Sr. AI/ML Engineer - Remote","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"Richardson, TX","r":"Other / Regional","mn":120100,"mx":214500,"md":167300,"u":"https://www.linkedin.com/jobs/view/4497232690/","d":"2026-12-01"},{"c":"UnitedHealth Group","t":"Senior AI/ML Engineer","f":"JF09","fl":"JF09 · Security, Safety & Model Risk","s":"Senior","w":"Unspecified","l":"Eden Prairie, MN","r":"Other / Regional","mn":120100,"mx":214500,"md":167300,"u":"https://www.linkedin.com/jobs/view/4499068272/","d":"2026-12-08"},{"c":"Philips","t":"Data & AI Scientist","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Mid / IC","w":"Unspecified","l":"Cambridge, MA","r":"Other / Regional","mn":129000,"mx":205000,"md":167000,"u":"https://www.linkedin.com/jobs/view/4500180777/","d":"2026-12-11"},{"c":"PathAI","t":"Machine Learning Engineer III (Applied Research & Model Development)","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"Utica-Rome Area","r":"Other / Regional","mn":130500,"mx":200100,"md":165300,"u":"https://www.linkedin.com/jobs/view/4494558305/","d":"2026-12-22"},{"c":"Care Access","t":"Senior Machine Learning Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"United States","r":"United States","mn":140000,"mx":190000,"md":165000,"u":"https://www.linkedin.com/jobs/view/4475277305/","d":"2026-10-29"},{"c":"Deloitte","t":"AI Engineer II","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"Washington, DC","r":"Other / Regional","mn":110700,"mx":218300,"md":164500,"u":"https://www.linkedin.com/jobs/view/4473987460/","d":"2026-12-25"},{"c":"Deloitte","t":"Senior Generative AI Engineer III - Federal Health & State & Local","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"Nashville, TN","r":"Other / Regional","mn":110700,"mx":218300,"md":164500,"u":"https://www.linkedin.com/jobs/view/4490338401/","d":"2026-12-26"},{"c":"Boston Dynamics","t":"Senior Research Scientist, Reinforcement Learning - Atlas","f":"JF02","fl":"JF02 · Post-Training, RL & Alignment","s":"Senior","w":"Unspecified","l":"Waltham, MA","r":"Other / Regional","mn":140000,"mx":185000,"md":162500,"u":"https://www.linkedin.com/jobs/view/4499439781/","d":"2026-12-29"},{"c":"Twilio","t":"Machine Learning Engineer L2","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Remote","l":"USA","r":"United States","mn":131440,"mx":193300,"md":162370,"u":"https://jobicy.com/jobs/172490-machine-learning-engineer-l2","d":"2026-12-28"},{"c":"EY","t":"Forward Deployed Engineer - Model Engineering - Senior - Consulting - OPEN Location","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Senior","w":"Remote","l":"Louisville, KY","r":"Other / Regional","mn":128400,"mx":192500,"md":160450,"u":"https://www.linkedin.com/jobs/view/4504944094/","d":"2026-12-23"},{"c":"Repertoire Immune Medicines","t":"Deep Learning Scientist II, Protein Sciences","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"Watertown, MA","r":"Other / Regional","mn":150000,"mx":170000,"md":160000,"u":"https://www.linkedin.com/jobs/view/4486076067/","d":"2026-12-23"},{"c":"Vibrant Emotional Health","t":"Senior Director, Data Science & Machine Learning","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Exec / VP / Director","w":"Remote","l":"United States","r":"United States","mn":140000,"mx":180000,"md":160000,"u":"https://himalayas.app/companies/vibrant-emotional-health/jobs/senior-director-data-science-machine-learning?utm_source=api","d":"1798831918"},{"c":"Milliman IntelliScript","t":"Senior Data Scientist - IntelliScript (Remote)","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"Brookfield, WI","r":"Other / Regional","mn":93700,"mx":222985,"md":158342,"u":"https://www.linkedin.com/jobs/view/4473183778/","d":"2026-12-28"},{"c":"BOLD","t":"Senior Data Scientist, Product Analytics","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Remote","l":"USA","r":"United States","mn":145000,"mx":170000,"md":157500,"u":"https://jobicy.com/jobs/172614-senior-data-scientist-product-analytics-2","d":"2026-12-28"},{"c":"FICO","t":"Software Engineering – Senior Engineer","f":"JF09","fl":"JF09 · Security, Safety & Model Risk","s":"Senior","w":"Remote","l":"United States","r":"United States","mn":122500,"mx":192500,"md":157500,"u":"https://himalayas.app/companies/fico/jobs/software-engineering-senior-engineer?utm_source=api","d":"1798833077"},{"c":"Vals AI","t":"Member of Technical Staff - Research, AI Safety","f":"JF09","fl":"JF09 · Security, Safety & Model Risk","s":"Staff / Principal / Lead","w":"Unspecified","l":"San Francisco, CA","r":"United States","mn":130000,"mx":185000,"md":157500,"u":"https://www.linkedin.com/jobs/view/4482084077/","d":"2026-10-21"},{"c":"Siemens Healthineers","t":"AI/ML Scientist - Neuroclinical AI","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"Princeton, NJ","r":"Other / Regional","mn":132500,"mx":182182,"md":157341,"u":"https://www.linkedin.com/jobs/view/4499580945/","d":"2026-12-13"},{"c":"Deloitte","t":"AI Security Senior Consultant","f":"JF09","fl":"JF09 · Security, Safety & Model Risk","s":"Senior","w":"Unspecified","l":"Honolulu, HI","r":"Other / Regional","mn":105400,"mx":207800,"md":156600,"u":"https://www.linkedin.com/jobs/view/4469110554/","d":"2026-12-13"},{"c":"Mutual of Enumclaw","t":"Artificial Intelligence Engineer","f":"JF02","fl":"JF02 · Post-Training, RL & Alignment","s":"Mid / IC","w":"Unspecified","l":"Seattle, WA","r":"United States","mn":148600,"mx":161900,"md":155250,"u":"https://www.linkedin.com/jobs/view/4499761076/","d":"2026-12-10"},{"c":"Archer","t":"Software Engineer (Forward Deployed)","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Mid / IC","w":"Unspecified","l":"New York, NY","r":"United States","mn":93000,"mx":217000,"md":155000,"u":"https://www.linkedin.com/jobs/view/4502091208/","d":"2026-12-18"},{"c":"Clarapath","t":"Computer Vision Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Onsite","l":"Hawthorne, NY","r":"Other / Regional","mn":130000,"mx":180000,"md":155000,"u":"https://www.linkedin.com/jobs/view/4463556482/","d":"2026-09-08"},{"c":"SambaNova Systems","t":"Forward Deployment Engineer","f":"JF05","fl":"JF05 · Inference, Serving & AI Platform","s":"Mid / IC","w":"Remote","l":"United States","r":"United States","mn":138000,"mx":170000,"md":154000,"u":"https://himalayas.app/companies/sambanova/jobs/forward-deployment-engineer-6610574981?utm_source=api","d":"1798838689"},{"c":"Roblox","t":"[2027] Machine Learning Engineer, Early Career","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Remote","l":"San Mateo, CA","r":"Other / Regional","mn":153120,"mx":153120,"md":153120,"u":"https://www.linkedin.com/jobs/view/4501848893/","d":"2026-12-16"},{"c":"Vultr","t":"Senior Forward Deployed Engineer","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Senior","w":"Remote","l":"US Only","r":"United States","mn":150000,"mx":155000,"md":152500,"u":"https://remoteOK.com/remote-jobs/remote-senior-forward-deployed-engineer-vultr-1139451","d":"2026-12-23"},{"c":"Microsoft","t":"Applied Scientist II / Senior Applied Scientist - Responsible AI (CoreAI)","f":"JF01","fl":"JF01 · Frontier Research & Pre-Training","s":"Senior","w":"Unspecified","l":"Redmond, WA","r":"Other / Regional","mn":102100,"mx":202200,"md":152150,"u":"https://www.linkedin.com/jobs/view/4345170633/","d":"2026-12-23"},{"c":"FCCI Insurance Group","t":"Forward Deployed Engineer-AI","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Mid / IC","w":"Unspecified","l":"Sarasota, FL","r":"Other / Regional","mn":118864,"mx":183051,"md":150957,"u":"https://www.linkedin.com/jobs/view/4483589046/","d":"2026-10-26"},{"c":"NBCUniversal","t":"Sr. Product Manager, Enterprise AI Solutions","f":"JF12","fl":"JF12 · AI Product, Design & Governance Ops","s":"Staff / Principal / Lead","w":"Unspecified","l":"Universal City, CA","r":"Other / Regional","mn":130000,"mx":170000,"md":150000,"u":"https://www.linkedin.com/jobs/view/4483716668/","d":"2026-12-21"},{"c":"PRESHai","t":"AI Solutions Architect","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Staff / Principal / Lead","w":"Unspecified","l":"Tampa, FL","r":"Other / Regional","mn":125000,"mx":175000,"md":150000,"u":"https://www.linkedin.com/jobs/view/4486859701/","d":"2026-11-03"},{"c":"Talus Bio","t":"Software Engineer, Agentic Discovery","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Mid / IC","w":"Unspecified","l":"Seattle, WA","r":"United States","mn":110000,"mx":190000,"md":150000,"u":"https://www.linkedin.com/jobs/view/4500224624/","d":"2026-12-07"},{"c":"CareDx, Inc.","t":"Data & AI Engineer II","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"Brisbane, CA","r":"Other / Regional","mn":133000,"mx":166000,"md":149500,"u":"https://www.linkedin.com/jobs/view/4504382347/","d":"2026-12-19"},{"c":"Gifthealth","t":"Senior Data Scientist","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"Columbus, OH","r":"Other / Regional","mn":132000,"mx":165000,"md":148500,"u":"https://www.linkedin.com/jobs/view/4497847655/","d":"2026-12-24"},{"c":"Tavily","t":"Forward Deployed Engineer, Ecosystem","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Mid / IC","w":"Unspecified","l":"New York, United States","r":"United States","mn":112700,"mx":183900,"md":148300,"u":"https://www.linkedin.com/jobs/view/4459436081/","d":"2026-08-28"},{"c":"Optum","t":"Senior AI/ML Applied Scientist","f":"JF01","fl":"JF01 · Frontier Research & Pre-Training","s":"Senior","w":"Unspecified","l":"Bellevue, WA","r":"Other / Regional","mn":130000,"mx":162500,"md":146250,"u":"https://www.linkedin.com/jobs/view/4503976616/","d":"2026-12-18"},{"c":"St. Jude Children's Research Hospital","t":"Senior Bioinformatics Research Scientist","f":"JF10","fl":"JF10 · Clinical, Bio & Regulated AI","s":"Senior","w":"Unspecified","l":"Memphis, TN","r":"Other / Regional","mn":104000,"mx":186160,"md":145080,"u":"https://www.linkedin.com/jobs/view/4497591351/","d":"2026-12-26"},{"c":"Blue Orange Digital","t":"Senior Business Data Analyst","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Remote","l":"United States","r":"United States","mn":130000,"mx":160000,"md":145000,"u":"https://himalayas.app/companies/blue-orange-digital/jobs/senior-business-data-analyst?utm_source=api","d":"1798580593"},{"c":"Fractal","t":"Senior GenAI Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"Minneapolis, MN","r":"Other / Regional","mn":140000,"mx":150000,"md":145000,"u":"https://www.linkedin.com/jobs/view/4501491519/","d":"2026-12-15"},{"c":"Compass","t":"Senior Product Manager - Machine Learning","f":"JF12","fl":"JF12 · AI Product, Design & Governance Ops","s":"Staff / Principal / Lead","w":"Unspecified","l":"Seattle, WA","r":"United States","mn":137000,"mx":152000,"md":144500,"u":"https://www.linkedin.com/jobs/view/4501796415/","d":"2026-12-13"},{"c":"Edwards Lifesciences","t":"Senior Scientist, AI / ML & Computer Vision","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"Irvine, CA","r":"Other / Regional","mn":119000,"mx":168000,"md":143500,"u":"https://www.linkedin.com/jobs/view/4474408821/","d":"2026-12-10"},{"c":"The Johns Hopkins University","t":"Sr. Radiomics and AI Engineer (Radiology)","f":"JF10","fl":"JF10 · Clinical, Bio & Regulated AI","s":"Senior","w":"Unspecified","l":"Baltimore, MD","r":"Other / Regional","mn":104035,"mx":182245,"md":143140,"u":"https://www.linkedin.com/jobs/view/4482798128/","d":"2026-10-26"},{"c":"Commence","t":"AI/ML Engineer","f":"JF10","fl":"JF10 · Clinical, Bio & Regulated AI","s":"Mid / IC","w":"Unspecified","l":"Virginia Beach, VA","r":"Other / Regional","mn":125000,"mx":160000,"md":142500,"u":"https://www.linkedin.com/jobs/view/4496670229/","d":"2026-12-23"},{"c":"Dragonfly","t":"ML Engineer, Reinforcement Learning - Dragonfly Portfolio","f":"JF02","fl":"JF02 · Post-Training, RL & Alignment","s":"Mid / IC","w":"Unspecified","l":"San Francisco Bay Area","r":"United States","mn":130000,"mx":155000,"md":142500,"u":"https://www.linkedin.com/jobs/view/4502977806/","d":"2026-12-18"},{"c":"PepsiCo","t":"Sr Agentic AI Engineer","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Senior","w":"Hybrid","l":"Chicago, IL","r":"United States","mn":106400,"mx":178100,"md":142250,"u":"https://www.linkedin.com/jobs/view/4351900701/","d":"2026-12-18"},{"c":"PathAI","t":"Machine Learning Engineer II (Applied Research & Model Development)","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"Utica-Rome Area","r":"Other / Regional","mn":107250,"mx":177000,"md":142125,"u":"https://www.linkedin.com/jobs/view/4494551517/","d":"2026-12-22"},{"c":"Siemens Healthineers","t":"Software Developer Computer Vision/ Intelligence Logic","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"Newton, MA","r":"Other / Regional","mn":118300,"mx":162668,"md":140484,"u":"https://www.linkedin.com/jobs/view/4499143461/","d":"2026-12-11"},{"c":"Alternative Funding Group (AFG)","t":"Applied AI Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Hybrid","l":"Fort Lauderdale, FL (hybrid or onsite preferred) | REMOTE considered for exceptional candidates with 4+ hours of US East","r":"Other / Regional","mn":120000,"mx":160000,"md":140000,"u":"https://news.ycombinator.com/item?id=50838670","d":"2026-12-10"},{"c":"Via Agentic","t":"AI Engineer (Forward Deployed)","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Mid / IC","w":"Hybrid","l":"Los Angeles, CA (MUST BE BASED IN LA OR WILL NOT BE CONSIDERED AT THIS TIME | Hybrid, client sites","r":"United States","mn":120000,"mx":160000,"md":140000,"u":"https://news.ycombinator.com/item?id=50740373","d":"2026-12-03"},{"c":"Benesch Law","t":"AI Security Engineer","f":"JF09","fl":"JF09 · Security, Safety & Model Risk","s":"Mid / IC","w":"Unspecified","l":"Cleveland, OH","r":"Other / Regional","mn":123000,"mx":156000,"md":139500,"u":"https://www.linkedin.com/jobs/view/4498299219/","d":"2026-12-03"},{"c":"Accenture","t":"Snowflake Advanced AI Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"Carmel, IN","r":"Other / Regional","mn":72400,"mx":205800,"md":139100,"u":"https://www.linkedin.com/jobs/view/4490267453/","d":"2026-12-28"},{"c":"The Hartford","t":"Sr. Applied AI Data Scientist","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"Hartford, CT","r":"Other / Regional","mn":110720,"mx":166080,"md":138400,"u":"https://www.linkedin.com/jobs/view/4495714390/","d":"2026-12-03"},{"c":"Optum","t":"AI/ML Engineer- Digital Experience - Remote","f":"JF09","fl":"JF09 · Security, Safety & Model Risk","s":"Mid / IC","w":"Unspecified","l":"Eden Prairie, MN","r":"Other / Regional","mn":98500,"mx":176000,"md":137250,"u":"https://www.linkedin.com/jobs/view/4507352985/","d":"2026-12-30"},{"c":"MITRE","t":"AI Security Engineer","f":"JF09","fl":"JF09 · Security, Safety & Model Risk","s":"Mid / IC","w":"Unspecified","l":"McLean, VA","r":"Other / Regional","mn":121600,"mx":152000,"md":136800,"u":"https://www.linkedin.com/jobs/view/4414217473/","d":"2026-05-28"},{"c":"Deloitte","t":"Generative AI Engineer II - Federal Health & State & Local","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"Nashville, TN","r":"Other / Regional","mn":102500,"mx":170900,"md":136700,"u":"https://www.linkedin.com/jobs/view/4506354339/","d":"2026-12-25"},{"c":"Lendistry","t":"AI Agentic Engineer","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Mid / IC","w":"Unspecified","l":"Dallas, TX","r":"Other / Regional","mn":126300,"mx":144100,"md":135200,"u":"https://www.linkedin.com/jobs/view/4502569429/","d":"2026-12-18"},{"c":"Chooch AI","t":"Forward Deployed Engineer - Inventory Control Tower","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Mid / IC","w":"Remote","l":"United States","r":"United States","mn":120000,"mx":150000,"md":135000,"u":"https://himalayas.app/companies/chooch-ai/jobs/forward-deployed-engineer-inventory-control-tower?utm_source=api","d":"1798265540"},{"c":"FieldAI","t":"Robotics Autonomy Engineer, Planning & Control","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Mid / IC","w":"Unspecified","l":"Irvine, CA","r":"Other / Regional","mn":70000,"mx":200000,"md":135000,"u":"https://www.linkedin.com/jobs/view/4498803603/","d":"2026-12-26"},{"c":"SeatGeek","t":"Senior Data Analyst, Supply","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Remote","l":"USA","r":"United States","mn":108000,"mx":157000,"md":132500,"u":"https://jobicy.com/jobs/174378-senior-data-analyst-supply","d":"2027-01-01"},{"c":"University of Alabama at Birmingham","t":"DATA SCIENTIST SENIOR","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"Greater Birmingham, Alabama Area","r":"Other / Regional","mn":99090,"mx":161025,"md":130057,"u":"https://www.linkedin.com/jobs/view/4500089744/","d":"2026-12-09"},{"c":"Avoma","t":"ML Engineer - NLP","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"San Jose, CA","r":"Other / Regional","mn":120000,"mx":140000,"md":130000,"u":"https://www.linkedin.com/jobs/view/4433487729/","d":"2026-06-03"},{"c":"Universal Display Corporation","t":"Research Scientist - Agentic AI and Knowledge Extraction","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Mid / IC","w":"Unspecified","l":"Ewing, NJ","r":"Other / Regional","mn":115000,"mx":140000,"md":127500,"u":"https://www.linkedin.com/jobs/view/4492973152/","d":"2026-12-12"},{"c":"Isuzu Technical Center of America, Inc","t":"Autonomous Driving Kit Software Engineer","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Mid / IC","w":"Unspecified","l":"Sunnyvale, CA","r":"Other / Regional","mn":111059,"mx":141600,"md":126329,"u":"https://www.linkedin.com/jobs/view/4405894142/","d":"2026-04-23"},{"c":"CrowdStrike","t":"Professional Services Technical Operations Engineer- Agentic AI (Remote)","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Mid / IC","w":"Remote","l":"US Only","r":"United States","mn":100000,"mx":150000,"md":125000,"u":"https://remoteOK.com/remote-jobs/remote-professional-services-technical-operations-engineer-agentic-ai-remote-crowdstrike-1139534","d":"2026-12-26"},{"c":"iFIT","t":"Senior User Acquisition Analyst, iFIT App","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Remote","l":"USA","r":"United States","mn":115000,"mx":135000,"md":125000,"u":"https://jobicy.com/jobs/171686-senior-user-acquisition-analyst-ifit-app","d":"2026-12-26"},{"c":"Brunswick Corporation","t":"AI Lead Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Staff / Principal / Lead","w":"Hybrid","l":"Mettawa, IL","r":"Other / Regional","mn":103200,"mx":144000,"md":123600,"u":"https://www.linkedin.com/jobs/view/4501554196/","d":"2026-12-12"},{"c":"College of the Holy Cross","t":"AI Solutions Engineer","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Mid / IC","w":"Unspecified","l":"Worcester, MA","r":"Other / Regional","mn":114000,"mx":121000,"md":117500,"u":"https://www.linkedin.com/jobs/view/4501300752/","d":"2026-12-11"},{"c":"iManage","t":"Applied AI Engineer (2026 or 2027 Grad)","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"Chicago, IL","r":"United States","mn":100000,"mx":130000,"md":115000,"u":"https://www.linkedin.com/jobs/view/4500798377/","d":"2026-12-21"},{"c":"Oddball","t":"Data Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Remote","l":"USA","r":"United States","mn":100000,"mx":130000,"md":115000,"u":"https://jobicy.com/jobs/172948-data-engineer","d":"2026-12-29"},{"c":"Zetta²","t":"Forward Deployed Engineer","f":"JF11","fl":"JF11 · Forward-Deployed & AI Solutions/GTM","s":"Mid / IC","w":"Unspecified","l":"Houston, TX","r":"Other / Regional","mn":80000,"mx":150000,"md":115000,"u":"https://www.linkedin.com/jobs/view/4507531443/","d":"2026-12-30"},{"c":"Peraton","t":"AI/ML Engineer - Generative AI & LLM Applications","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"Reston, VA","r":"Other / Regional","mn":86000,"mx":138000,"md":112000,"u":"https://www.linkedin.com/jobs/view/4494082715/","d":"2026-12-15"},{"c":"Cognizant","t":"Senior Generative AI Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"Louisville, KY","r":"Other / Regional","mn":105000,"mx":117000,"md":111000,"u":"https://www.linkedin.com/jobs/view/4498644705/","d":"2026-12-29"},{"c":"Veracode","t":"AI Security Engineer","f":"JF09","fl":"JF09 · Security, Safety & Model Risk","s":"Mid / IC","w":"Remote","l":"Burlington, MA","r":"Other / Regional","mn":96000,"mx":125000,"md":110500,"u":"https://www.linkedin.com/jobs/view/4496630858/","d":"2026-12-26"},{"c":"Empire State Realty Trust","t":"Applied AI Engineer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Unspecified","l":"New York, NY","r":"United States","mn":105000,"mx":115000,"md":110000,"u":"https://www.linkedin.com/jobs/view/4489855131/","d":"2026-12-26"},{"c":"Advantech USA","t":"Software Engineer II- Robotics & Edge AI","f":"JF08","fl":"JF08 · Robotics & Physical AI","s":"Mid / IC","w":"Unspecified","l":"Tustin, CA","r":"Other / Regional","mn":95000,"mx":113000,"md":104000,"u":"https://www.linkedin.com/jobs/view/4463110492/","d":"2026-09-03"},{"c":"Protective Life","t":"JR and SR AI Developer","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Senior","w":"Unspecified","l":"Greater Birmingham, Alabama Area","r":"Other / Regional","mn":90000,"mx":115000,"md":102500,"u":"https://www.linkedin.com/jobs/view/4496140243/","d":"2026-12-26"},{"c":"Alternative Payments","t":"Senior Software Engineer, Alti (AI agents)","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Senior","w":"Remote","l":"REMOTE (Brazil) | Full-time","r":"Latin America","mn":90000,"mx":105000,"md":97500,"u":"https://news.ycombinator.com/item?id=50474550","d":"2026-11-12"},{"c":"PointClickCare","t":"Database Analyst, Data Operations (SQL Server)","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Remote","l":"USA","r":"United States","mn":84300,"mx":105400,"md":94850,"u":"https://jobicy.com/jobs/174415-database-analyst-data-operations-sql-server","d":"2027-01-01"},{"c":"YNAB","t":"Relentlessly Curious Payments Operations Specialist","f":"JF03","fl":"JF03 · Applied AI, RAG & Data Science","s":"Mid / IC","w":"Remote","l":"USA","r":"United States","mn":75000,"mx":95000,"md":85000,"u":"https://remotive.com/remote-jobs/finance/relentlessly-curious-payments-operations-specialist-2091220","d":"2026-12-17"},{"c":"Stratirus (a Tennetech company)","t":"AI Developer + Linux Admin (junior to mid)","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Intern / Entry","w":"Remote","l":"REMOTE (US only, Central Time hours) | US work authorization required, no sponsorship","r":"United States","mn":65000,"mx":100000,"md":82500,"u":"https://news.ycombinator.com/item?id=50340134","d":"2026-11-02"},{"c":"University of Colorado","t":"Research Scientist","f":"JF01","fl":"JF01 · Frontier Research & Pre-Training","s":"Mid / IC","w":"Unspecified","l":"Aurora, CO","r":"Other / Regional","mn":65000,"mx":85000,"md":75000,"u":"https://www.linkedin.com/jobs/view/4497451760/","d":"2026-12-09"},{"c":"Clera","t":"Founding Harness Engineer","f":"JF04","fl":"JF04 · Agents & Autonomous Coding","s":"Exec / VP / Director","w":"Remote","l":"Worldwide","r":"Global / Worldwide","mn":60000,"mx":60000,"md":60000,"u":"https://himalayas.app/companies/clera/jobs/founding-harness-engineer-1864797819?utm_source=api","d":"1798253507"}]}</script>
+<script>
+(function () {
+  "use strict";
+
+  const dataEl = document.getElementById("comp-benchmark-data");
+  if (!dataEl) return;
+  const DATA = JSON.parse(dataEl.textContent || "{}");
+  const ALL_POSTINGS = Array.isArray(DATA.postings) ? DATA.postings : [];
+  const TRACKS = Array.isArray(DATA.tracks) ? DATA.tracks : [];
+  const TRACK_BY_ID = Object.create(null);
+  TRACKS.forEach(function (t) { TRACK_BY_ID[t.id] = t; });
+
+  const trackSelect = document.getElementById("trackSelect");
+  const senioritySelect = document.getElementById("senioritySelect");
+  const workModeSelect = document.getElementById("workModeSelect");
+  const offerInput = document.getElementById("offerInput");
+  const resetBtn = document.getElementById("resetBtn");
+  const printBtn = document.getElementById("printBtn");
+  const tableSearch = document.getElementById("tableSearch");
+
+  const sliceSummary = document.getElementById("sliceSummary");
+  const basisNote = document.getElementById("basisNote");
+  const kpiGrid = document.getElementById("kpiGrid");
+  const distScaleNote = document.getElementById("distScaleNote");
+  const distBarStage = document.getElementById("distBarStage");
+  const histWrap = document.getElementById("histWrap");
+  const counterBox = document.getElementById("counterBox");
+  const leversGrid = document.getElementById("leversGrid");
+  const tableCountLabel = document.getElementById("tableCountLabel");
+  const postingsTbody = document.getElementById("postingsTbody");
+
+  let sortKey = "md";
+  let sortDir = "desc";
+
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function fmtUsd(val) {
+    if (val == null || !isFinite(val)) return "N/A";
+    return "$" + Math.round(val).toLocaleString("en-US");
+  }
+
+  function fmtK(val) {
+    if (val == null || !isFinite(val)) return "N/A";
+    const k = val / 1000;
+    return "$" + (Math.abs(k - Math.round(k)) < 0.05 ? Math.round(k) : k.toFixed(1)) + "k";
+  }
+
+  function roundTo1000(val) {
+    return Math.round(val / 1000) * 1000;
+  }
+
+  function roundTo500(val) {
+    return Math.round(val / 500) * 500;
+  }
+
+  function quantile(sortedArr, p) {
+    const n = sortedArr.length;
+    if (!n) return 0;
+    if (n === 1) return sortedArr[0];
+    const idx = (n - 1) * p;
+    const lo = Math.floor(idx);
+    const hi = Math.ceil(idx);
+    if (lo === hi) return sortedArr[lo];
+    const frac = idx - lo;
+    return Math.round(sortedArr[lo] + (sortedArr[hi] - sortedArr[lo]) * frac);
+  }
+
+  function piecewisePercentile(offer, p25, median, p75) {
+    const loSpan = Math.max(median - p25, 5000);
+    const hiSpan = Math.max(p75 - median, 5000);
+    const p05 = Math.max(25000, p25 - Math.round(loSpan * 1.25));
+    const p95 = p75 + Math.round(hiSpan * 1.25);
+    let pct = 50;
+    if (offer <= p05) {
+      const floor = Math.max(15000, Math.floor(p05 * 0.65));
+      if (offer <= floor) return 0;
+      pct = 5.0 * (offer - floor) / Math.max(p05 - floor, 1);
+    } else if (offer <= p25) {
+      pct = 5.0 + 20.0 * (offer - p05) / Math.max(p25 - p05, 1);
+    } else if (offer <= median) {
+      pct = 25.0 + 25.0 * (offer - p25) / Math.max(median - p25, 1);
+    } else if (offer <= p75) {
+      pct = 50.0 + 25.0 * (offer - median) / Math.max(p75 - median, 1);
+    } else if (offer <= p95) {
+      pct = 75.0 + 20.0 * (offer - p75) / Math.max(p95 - p75, 1);
+    } else {
+      const ceil = p95 + hiSpan;
+      if (offer >= ceil) return 100;
+      pct = 95.0 + 5.0 * (offer - p95) / Math.max(ceil - p95, 1);
+    }
+    return Math.max(0, Math.min(100, Math.round(pct)));
+  }
+
+  function empiricalPercentile(offer, sortedMids) {
+    const n = sortedMids.length;
+    if (!n) return 50;
+    let below = 0;
+    let equal = 0;
+    for (let i = 0; i < n; i++) {
+      if (sortedMids[i] < offer) below += 1;
+      else if (sortedMids[i] === offer) equal += 1;
+    }
+    const raw = ((below + 0.5 * equal) / n) * 100;
+    return Math.max(0, Math.min(100, Math.round(raw)));
+  }
+
+  function classifyVerdict(offer, p25, median, p75, p90) {
+    if (offer < p25) return "Below P25";
+    if (offer < median) return "P25–Median";
+    if (offer <= p75) return "Median–P75";
+    if (offer <= p90) return "Top Quartile (P75–P90)";
+    return "Top Decile (Above P90)";
+  }
+
+  function computeCounterBand(offer, p25, median, p75, p90) {
+    let lo, hi, rationale;
+    if (offer < p25) {
+      lo = roundTo1000(p25);
+      hi = roundTo1000(median);
+      rationale = "Offer sits below P25 for this slice. Anchor counter-offer inside the P25–Median market band using comparable disclosed ranges below.";
+    } else if (offer < median) {
+      lo = roundTo1000(median);
+      hi = roundTo1000(Math.max(median + 10000, p75));
+      rationale = "Offer is inside the lower half of the IQR. Counter toward Median–P75 by citing verified production ownership and track-specific levers.";
+    } else if (offer < p75) {
+      lo = roundTo1000(Math.max(offer * 1.05, median + 8000));
+      hi = roundTo1000(Math.max(p75, lo + 10000));
+      rationale = "Offer is above Median. A targeted 5%–10% base lift toward P75 (or sign-on cash if base band is capped) is supported by upper-quartile postings.";
+    } else {
+      lo = roundTo1000(Math.max(offer * 1.04, p75));
+      hi = roundTo1000(Math.max(p90, offer * 1.09));
+      if (hi <= lo) hi = lo + 10000;
+      rationale = "Offer is already top-quartile (at or above P75). Focus negotiation on P90 base ceiling, sign-on bonus, or RSU/equity refreshers.";
+    }
+    return { lo: lo, hi: hi, rationale: rationale };
+  }
+
+  function getFilteredPostings() {
+    const track = trackSelect.value;
+    const sen = senioritySelect.value;
+    const wm = workModeSelect.value;
+    return ALL_POSTINGS.filter(function (p) {
+      if (track !== "All" && p.f !== track) return false;
+      if (sen !== "All" && p.s !== sen) return false;
+      if (wm !== "All" && p.w !== wm) return false;
+      return true;
+    });
+  }
+
+  function computeBenchmark(filtered) {
+    const track = trackSelect.value;
+    const sen = senioritySelect.value;
+    const wm = workModeSelect.value;
+    const n = filtered.length;
+
+    if (n >= 4) {
+      const mids = filtered.map(function (p) { return p.md; }).sort(function (a, b) { return a - b; });
+      const p25 = quantile(mids, 0.25);
+      const median = quantile(mids, 0.50);
+      const p75 = quantile(mids, 0.75);
+      const p90 = quantile(mids, 0.90);
+      return {
+        basis: "observed",
+        n: n,
+        mids: mids,
+        min: mids[0],
+        max: mids[mids.length - 1],
+        p25: p25,
+        median: median,
+        p75: p75,
+        p90: p90,
+        note: "Observed directly from " + n + " live USD-disclosed postings matching your selected filters."
+      };
+    }
+
+    // Calibrated fallback when N < 4 (mirrors src/all_market_ai_jobs/comp.py)
+    const multMap = DATA.seniority_multipliers || {};
+    const mult = sen !== "All" && multMap[sen] ? multMap[sen] : 1.0;
+    const trackObj = track !== "All" ? TRACK_BY_ID[track] : null;
+    const baseRef = trackObj ? trackObj.calibrated_senior_median : (DATA.overall_median_usd || 195000);
+    const median = roundTo500(baseRef * mult);
+    const p25 = roundTo500(median * 0.82);
+    const p75 = roundTo500(median * 1.18);
+    const p90 = roundTo500(median * 1.34);
+    const mids = filtered.map(function (p) { return p.md; }).sort(function (a, b) { return a - b; });
+    const filterDesc = [
+      track === "All" ? "All Tracks" : track,
+      sen === "All" ? "All Seniority" : sen,
+      wm === "All" ? "All Work Modes" : wm
+    ].join(" · ");
+
+    return {
+      basis: "calibrated",
+      n: n,
+      mids: mids,
+      min: Math.min(p25 - 25000, mids.length ? mids[0] : p25 - 25000),
+      max: Math.max(p90 + 25000, mids.length ? mids[mids.length - 1] : p90 + 25000),
+      p25: p25,
+      median: median,
+      p75: p75,
+      p90: p90,
+      note: "Small-sample fallback: " + n + " live USD posting" + (n === 1 ? "" : "s") +
+        " matched (" + filterDesc + "). Showing corpus-calibrated anchors (" + mult.toFixed(2) + "x seniority factor) to avoid small-sample noise."
+    };
+  }
+
+  function renderDistributionBar(bench, offer, pct) {
+    const scaleMin = Math.max(25000, Math.min(bench.min, bench.p25 - 15000, offer ? offer - 10000 : bench.min));
+    const scaleMax = Math.max(bench.max, bench.p90 + 15000, offer ? offer + 10000 : bench.max);
+    const span = Math.max(scaleMax - scaleMin, 10000);
+
+    function pos(val) {
+      const pctPos = ((val - scaleMin) / span) * 100;
+      return Math.max(1, Math.min(99, pctPos)).toFixed(2) + "%";
+    }
+
+    const iqrLeft = ((bench.p25 - scaleMin) / span) * 100;
+    const iqrWidth = Math.max(2, ((bench.p75 - bench.p25) / span) * 100);
+    const upperLeft = ((bench.p75 - scaleMin) / span) * 100;
+    const upperWidth = Math.max(1.5, ((bench.p90 - bench.p75) / span) * 100);
+
+    distScaleNote.textContent = "Scale: " + fmtK(scaleMin) + " – " + fmtK(scaleMax) + " base midpoint";
+
+    let pinHtml = "";
+    if (offer && isFinite(offer)) {
+      pinHtml =
+        '<div class="offer-pin" style="left:' + pos(offer) + ';">' +
+          '<div class="offer-pin-tag">Offer ' + fmtK(offer) + ' &middot; P' + pct + '</div>' +
+          '<div class="offer-pin-stem"></div>' +
+          '<div class="offer-pin-dot"></div>' +
+        '</div>';
+    }
+
+    distBarStage.innerHTML =
+      '<div class="bar-track">' +
+        '<div class="bar-iqr" style="left:' + Math.max(0, iqrLeft).toFixed(2) + '%;width:' + Math.min(100, iqrWidth).toFixed(2) + '%;"></div>' +
+        '<div class="bar-upper" style="left:' + Math.max(0, upperLeft).toFixed(2) + '%;width:' + Math.min(100, upperWidth).toFixed(2) + '%;"></div>' +
+        '<div class="bar-tick" style="left:' + pos(bench.p25) + ';"><div class="bar-tick-label">P25<br>' + fmtK(bench.p25) + '</div></div>' +
+        '<div class="bar-tick median" style="left:' + pos(bench.median) + ';"><div class="bar-tick-label">Median<br>' + fmtK(bench.median) + '</div></div>' +
+        '<div class="bar-tick" style="left:' + pos(bench.p75) + ';"><div class="bar-tick-label">P75<br>' + fmtK(bench.p75) + '</div></div>' +
+        '<div class="bar-tick" style="left:' + pos(bench.p90) + ';"><div class="bar-tick-label">P90<br>' + fmtK(bench.p90) + '</div></div>' +
+        pinHtml +
+      '</div>';
+  }
+
+  function renderHistogram(bench, offer) {
+    if (!bench.mids.length) {
+      histWrap.innerHTML =
+        '<div class="hist-title">Observed Posting Distribution</div>' +
+        '<div class="panel-sub">No live USD postings match this exact filter combination. Broaden Seniority or Work Mode to inspect live salary clusters.</div>';
+      return;
+    }
+
+    const lo = Math.floor(bench.mids[0] / 25000) * 25000;
+    const hi = Math.ceil(bench.mids[bench.mids.length - 1] / 25000) * 25000;
+    const range = Math.max(hi - lo, 25000);
+    const binSize = range > 300000 ? 75000 : (range > 175000 ? 50000 : 25000);
+    const bins = [];
+    for (let start = lo; start < hi; start += binSize) {
+      bins.push({ start: start, end: start + binSize, count: 0 });
+    }
+    if (!bins.length) {
+      bins.push({ start: lo, end: lo + binSize, count: 0 });
+    }
+
+    bench.mids.forEach(function (m) {
+      let idx = Math.floor((m - lo) / binSize);
+      if (idx < 0) idx = 0;
+      if (idx >= bins.length) idx = bins.length - 1;
+      bins[idx].count += 1;
+    });
+
+    let maxCount = 1;
+    bins.forEach(function (b) { if (b.count > maxCount) maxCount = b.count; });
+
+    const rowsHtml = bins.map(function (b, idx) {
+      const widthPct = Math.round((b.count / maxCount) * 100);
+      const inBin = offer && isFinite(offer) && (
+        (offer >= b.start && offer < b.end) ||
+        (idx === bins.length - 1 && offer >= b.start && offer <= b.end)
+      );
+      return (
+        '<div class="hist-row' + (inBin ? ' has-offer' : '') + '">' +
+          '<div class="hist-label">' + fmtK(b.start) + '–' + fmtK(b.end) + '</div>' +
+          '<div class="hist-bar-bg"><div class="hist-bar-fill" style="width:' + widthPct + '%;"></div></div>' +
+          '<div class="hist-count">' + b.count + '</div>' +
+        '</div>'
+      );
+    }).join("");
+
+    histWrap.innerHTML =
+      '<div class="hist-title">Live Posting Midpoint Clusters (N = ' + bench.mids.length + ') &middot; Rust Bar = Your Offer Bin</div>' +
+      '<div class="hist-rows">' + rowsHtml + '</div>';
+  }
+
+  function renderTable(filtered) {
+    const q = (tableSearch.value || "").trim().toLowerCase();
+    let rows = filtered;
+    if (q) {
+      rows = filtered.filter(function (p) {
+        return (
+          p.c.toLowerCase().indexOf(q) !== -1 ||
+          p.t.toLowerCase().indexOf(q) !== -1 ||
+          p.l.toLowerCase().indexOf(q) !== -1 ||
+          p.f.toLowerCase().indexOf(q) !== -1
+        );
+      });
+    }
+
+    const sorted = rows.slice().sort(function (a, b) {
+      const av = a[sortKey];
+      const bv = b[sortKey];
+      let cmp = 0;
+      if (typeof av === "number" && typeof bv === "number") {
+        cmp = av - bv;
+      } else {
+        cmp = String(av || "").localeCompare(String(bv || ""), undefined, { sensitivity: "base" });
+      }
+      return sortDir === "asc" ? cmp : -cmp;
+    });
+
+    tableCountLabel.textContent = sorted.length + " posting" + (sorted.length === 1 ? "" : "s") +
+      (q ? " matching search" : " in active slice");
+
+    // Update sort indicators
+    document.querySelectorAll("th[data-sort]").forEach(function (th) {
+      const ind = th.querySelector(".sort-ind");
+      if (!ind) return;
+      if (th.getAttribute("data-sort") === sortKey) {
+        ind.textContent = sortDir === "asc" ? "▲" : "▼";
+      } else {
+        ind.textContent = "";
+      }
+    });
+
+    if (!sorted.length) {
+      postingsTbody.innerHTML =
+        '<tr><td colspan="8" class="empty-state">No live USD-disclosed postings match the current filters.</td></tr>';
+      return;
+    }
+
+    postingsTbody.innerHTML = sorted.map(function (p) {
+      const bandText = p.mn === p.mx ? fmtUsd(p.mn) : (fmtUsd(p.mn) + " – " + fmtUsd(p.mx));
+      const linkCell = p.u
+        ? '<a class="ext-link" href="' + escapeHtml(p.u) + '" target="_blank" rel="noopener noreferrer">View &nearr;</a>'
+        : '<span class="panel-sub">&mdash;</span>';
+      return (
+        '<tr>' +
+          '<td><strong>' + escapeHtml(p.c) + '</strong></td>' +
+          '<td>' + escapeHtml(p.t) + (p.l ? '<div class="panel-sub">' + escapeHtml(p.l) + '</div>' : '') + '</td>' +
+          '<td><span class="track-tag">' + escapeHtml(p.f) + '</span></td>' +
+          '<td>' + escapeHtml(p.s) + '</td>' +
+          '<td><span class="mode-tag">' + escapeHtml(p.w) + '</span></td>' +
+          '<td class="num">' + bandText + '</td>' +
+          '<td class="num"><strong>' + fmtUsd(p.md) + '</strong></td>' +
+          '<td>' + linkCell + '</td>' +
+        '</tr>'
+      );
+    }).join("");
+  }
+
+  function renderAll() {
+    const filtered = getFilteredPostings();
+    const bench = computeBenchmark(filtered);
+    const rawOffer = parseInt(offerInput.value, 10);
+    const offer = isFinite(rawOffer) && rawOffer > 0 ? rawOffer : null;
+
+    const pct = offer !== null
+      ? (bench.basis === "observed"
+          ? empiricalPercentile(offer, bench.mids)
+          : piecewisePercentile(offer, bench.p25, bench.median, bench.p75))
+      : null;
+
+    const deltaUsd = offer !== null ? offer - bench.median : null;
+    const deltaPct = offer !== null ? ((deltaUsd / Math.max(bench.median, 1)) * 100) : null;
+    const verdict = offer !== null ? classifyVerdict(offer, bench.p25, bench.median, bench.p75, bench.p90) : "Enter Base Offer";
+
+    sliceSummary.textContent = "N = " + bench.n + " live USD postings (" +
+      (bench.basis === "observed" ? "observed slice" : "calibrated fallback") + ")";
+
+    basisNote.innerHTML = "<strong>Basis:</strong> " + escapeHtml(bench.note);
+
+    const deltaStr = deltaUsd !== null
+      ? ((deltaUsd >= 0 ? "+" : "-") + fmtUsd(Math.abs(deltaUsd)) + " (" + (deltaPct >= 0 ? "+" : "") + deltaPct.toFixed(1) + "% vs. Median)")
+      : "Enter a USD base offer above";
+
+    kpiGrid.innerHTML =
+      '<div class="kpi-card highlight">' +
+        '<div class="kpi-label">Offer Percentile</div>' +
+        '<div class="kpi-value">' + (pct !== null ? "P" + pct : "&mdash;") + '</div>' +
+        '<div class="kpi-sub">' + escapeHtml(deltaStr) + '</div>' +
+      '</div>' +
+      '<div class="kpi-card">' +
+        '<div class="kpi-label">Sample Size (N)</div>' +
+        '<div class="kpi-value">' + bench.n + '</div>' +
+        '<div class="kpi-sub">of ' + ALL_POSTINGS.length + ' live USD bands</div>' +
+      '</div>' +
+      '<div class="kpi-card">' +
+        '<div class="kpi-label">P25 Base Midpoint</div>' +
+        '<div class="kpi-value">' + fmtUsd(bench.p25) + '</div>' +
+        '<div class="kpi-sub">25th percentile</div>' +
+      '</div>' +
+      '<div class="kpi-card">' +
+        '<div class="kpi-label">Median (P50)</div>' +
+        '<div class="kpi-value">' + fmtUsd(bench.median) + '</div>' +
+        '<div class="kpi-sub">50th percentile</div>' +
+      '</div>' +
+      '<div class="kpi-card">' +
+        '<div class="kpi-label">P75 Base Midpoint</div>' +
+        '<div class="kpi-value">' + fmtUsd(bench.p75) + '</div>' +
+        '<div class="kpi-sub">75th percentile</div>' +
+      '</div>' +
+      '<div class="kpi-card">' +
+        '<div class="kpi-label">P90 Base Midpoint</div>' +
+        '<div class="kpi-value">' + fmtUsd(bench.p90) + '</div>' +
+        '<div class="kpi-sub">90th percentile</div>' +
+      '</div>';
+
+    renderDistributionBar(bench, offer, pct);
+    renderHistogram(bench, offer);
+
+    if (offer !== null) {
+      const counter = computeCounterBand(offer, bench.p25, bench.median, bench.p75, bench.p90);
+      counterBox.innerHTML =
+        '<div class="counter-left">' +
+          '<div class="counter-eyebrow">Suggested Negotiation Counter-Band (Base USD)</div>' +
+          '<div class="counter-band">' + fmtUsd(counter.lo) + ' &ndash; ' + fmtUsd(counter.hi) + '</div>' +
+          '<p class="counter-rationale">' + escapeHtml(counter.rationale) + '</p>' +
+        '</div>' +
+        '<span class="verdict-badge">' + escapeHtml(verdict) + '</span>';
+    } else {
+      counterBox.innerHTML =
+        '<div class="counter-left">' +
+          '<div class="counter-eyebrow">Suggested Negotiation Counter-Band</div>' +
+          '<div class="counter-band">' + fmtUsd(bench.median) + ' &ndash; ' + fmtUsd(bench.p75) + '</div>' +
+          '<p class="counter-rationale">Enter your base salary offer above to compute a tailored percentile rank and counter-band.</p>' +
+        '</div>' +
+        '<span class="verdict-badge">Target IQR</span>';
+    }
+
+    const track = trackSelect.value;
+    const levers = (track !== "All" && TRACK_BY_ID[track] && TRACK_BY_ID[track].levers)
+      ? TRACK_BY_ID[track].levers
+      : (DATA.all_tracks_levers || []);
+
+    leversGrid.innerHTML = levers.map(function (lv) {
+      return (
+        '<div class="lever-card">' +
+          '<span class="lever-signal">' + escapeHtml(lv.signal) + '</span>' +
+          '<h3 class="lever-title">' + escapeHtml(lv.title) + '</h3>' +
+          '<p class="lever-body">' + escapeHtml(lv.rationale) + '</p>' +
+        '</div>'
+      );
+    }).join("");
+
+    // Update active quick-offer chip
+    document.querySelectorAll(".chip-btn[data-offer]").forEach(function (btn) {
+      const val = parseInt(btn.getAttribute("data-offer"), 10);
+      btn.classList.toggle("active", offer === val);
+    });
+
+    renderTable(filtered);
+  }
+
+  trackSelect.addEventListener("change", renderAll);
+  senioritySelect.addEventListener("change", renderAll);
+  workModeSelect.addEventListener("change", renderAll);
+  offerInput.addEventListener("input", renderAll);
+  tableSearch.addEventListener("input", function () { renderTable(getFilteredPostings()); });
+
+  document.querySelectorAll(".chip-btn[data-offer]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      offerInput.value = btn.getAttribute("data-offer");
+      renderAll();
+    });
+  });
+
+  resetBtn.addEventListener("click", function () {
+    trackSelect.value = "All";
+    senioritySelect.value = "All";
+    workModeSelect.value = "All";
+    offerInput.value = "200000";
+    tableSearch.value = "";
+    sortKey = "md";
+    sortDir = "desc";
+    renderAll();
+  });
+
+  document.querySelectorAll("th[data-sort]").forEach(function (th) {
+    th.addEventListener("click", function () {
+      const key = th.getAttribute("data-sort");
+      if (sortKey === key) {
+        sortDir = sortDir === "asc" ? "desc" : "asc";
+      } else {
+        sortKey = key;
+        sortDir = (key === "md" || key === "mn") ? "desc" : "asc";
+      }
+      renderTable(getFilteredPostings());
+    });
+  });
+
+  if (printBtn) {
+    printBtn.addEventListener("click", function () { window.print(); });
+  }
+
+  // Support optional URL hash like #JF05
+  const hashTrack = (window.location.hash || "").replace(/^#/, "").toUpperCase();
+  if (hashTrack && TRACK_BY_ID[hashTrack]) {
+    trackSelect.value = hashTrack;
+  }
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

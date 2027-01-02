@@ -2144,6 +2144,7 @@ footer.site-foot {
       <a href="#velocity">Velocity &amp; History</a>
       <a href="#postings">Live Postings</a>
       <a href="#coverage">Coverage &amp; Receipts</a>
+      <a href="comp-benchmark.html">Comp Benchmark</a>
       <a href="interviews.html">12-Track Interview Simulator</a>
       <a href="digest.html">Market Pulse Digest</a>
       <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle color theme">Theme: Light</button>
@@ -4562,6 +4563,12 @@ def render_open_data_bar(manifest_path: Path = MANIFEST_PATH) -> str:
         '<span class="dl-info">'
         '<span class="dl-name">12-Track Interview Simulator</span>'
         '<span class="dl-meta">JF01–JF12 · 5-round drill packs</span>'
+        "</span></a>"
+        '<a class="dl-card" href="comp-benchmark.html">'
+        '<span class="dl-badge">COMP</span>'
+        '<span class="dl-info">'
+        '<span class="dl-name">Compensation Benchmark</span>'
+        '<span class="dl-meta">Live USD salary bands &amp; percentiles</span>'
         "</span></a>"
         "</div>"
         "</aside>"
